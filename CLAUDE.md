@@ -132,7 +132,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 
 - Public open data only. Ask before combining it with any non-public source.
 - Search queries sent to the servers leave the user's machine. The skills tell the agent to keep private details out of search terms.
-- This repo is public: no tokens, personal paths, personal details or client information in any file, including this one and DEVLOG.md.
+- This repo is public: no tokens, personal paths, personal details or client information in any file, including this one and DEVLOG.md. The one exception is the author credit at the top of README.md (name, work email, website).
 
 ## Reference
 
