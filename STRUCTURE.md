@@ -67,8 +67,10 @@ cityskills/
 │                                quick install: the npx command pinned to the CURRENT TAG, plus "add both servers using
 │                                the values in .mcp.json" and "works without a Socrata token";
 │                                "Full instructions: INSTALL.md"; "Adapting and updating: ADAPTING.md";
-│                                privacy (search terms leave your machine); credits and licenses (BetaNYC registry and
-│                                its CC BY-SA 4.0 data, npstorey's server under MIT, the set's own license).
+│                                privacy (search terms leave your machine); following development (links to INSTALL.md,
+│                                DEVLOG.md and STRUCTURE.md; kept after v1); credits and licenses (BetaNYC registry and
+│                                its CC BY-SA 4.0 data, npstorey's server under MIT, the set's own license, and the
+│                                project structure credit to Yan Holtz's dataviz-skills).
 │                                THE ONLY FILE THAT HOLDS THE REAL RELEASE TAG: every other doc writes <tag> and says
 │                                "use the tag shown in the README", so a release updates the tag in one place.
 │                                Images come from images/ with relative links (D-019). Until v1 ships, it says the set

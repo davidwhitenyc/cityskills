@@ -1,10 +1,10 @@
 # Installing cityskills
 
 <!-- DRAFT, not yet ready for users. This is the full guide; README.md carries only the essentials and links here.
-     Replace before publishing: <owner> (the GitHub account).
-     Change every vX.Y.Z to <tag> plus "use the tag shown in the README": README.md is the only file with the real tag.
-     "Adding your own skills" and "Updating to a new version" move to ADAPTING.md (marked below).
-     Items marked TODO need confirming. -->
+     <tag> stays as written: README.md is the only file with the real release tag (D-011).
+     TODO: one example prompt per skill (step 5), once the skills are defined.
+     TODO: verify the Socrata token steps against Socrata's current docs.
+     ADAPTING.md doesn't exist yet; the links to it resolve once it does. -->
 
 The cityskills skills work as a set, on top of two MCP servers:
 
@@ -13,11 +13,13 @@ The cityskills skills work as a set, on top of two MCP servers:
 
 The skills work with any agent that supports Agent Skills (`SKILL.md`) and MCP. You install them by **copying them into your project**. They then belong to you: you can edit them, add your own, and choose when to take updates.
 
+Wherever this guide says `<tag>`, use the release tag shown in the [README](README.md).
+
 ## Before you start
 
 - **Node.js 22 or newer.** Both servers run locally through `npx`.
-- **A Socrata app token is optional.** Everything works without one; the only difference is a lower rate limit. To use your own, see [Using your own Socrata app token](#using-your-own-socrata-app-token-optional) after step 2.
-- **Review before installing.** Skills steer your agent, and the two servers are third-party code that runs on your machine. Read `skills/` and `.mcp.json` first.
+- **A Socrata app token is optional.** Everything works without one; the only difference is a lower rate limit. See [Using your own Socrata app token](#using-your-own-socrata-app-token-optional).
+- **Review before installing.** Skills steer your agent, and the two servers are third-party code that runs on your machine. Read `skills/` and `.mcp.json` at the release tag first.
 - **Know your agent's skills folder.** Claude Code reads `.claude/skills/`; many other agents read `.agents/skills/`. Check your agent's docs if unsure.
 
 ## Install into a project
@@ -26,28 +28,32 @@ Run these from your project's root folder.
 
 ### 1. Copy the skills
 
-**With npx** (it knows where each agent keeps skills):
+**With npx:**
 
 ```bash
-npx skills add <owner>/cityskills@vX.Y.Z --copy -a <agent>
+npx skills add davidwhitenyc/cityskills@<tag> --copy -a <agent>
 ```
 
-- For `<agent>`, use your agent's name from the [skills CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Repeat `-a` if you use more than one agent.
+- For `<agent>`, use your agent's name from the [skills CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Repeat `-a` for each agent you use. Without `-a`, the CLI may install two separate copies of every skill.
 - Keep `--copy`: it installs real files you can edit, not links.
+- Check that the CLI's summary shows `@ <tag>`. If it doesn't, your copy of the CLI is too old; run `npx skills@latest add …` instead.
+- The CLI also creates `skills-lock.json` in your project root, recording what it installed.
 
-**With git:** clone the release and copy **everything** in `skills/` into your agent's skills folder:
+**With git:** clone the release outside your project, then copy **everything** in its `skills/` folder into your agent's skills folder:
 
 ```bash
-git clone --depth 1 --branch vX.Y.Z https://github.com/<owner>/cityskills.git
+git clone --depth 1 --branch <tag> https://github.com/davidwhitenyc/cityskills.git /tmp/cityskills
+mkdir -p <skills folder>
+cp -R /tmp/cityskills/skills/. <skills folder>/
 ```
 
-Copy every folder, because the skills depend on `cityskills-core`.
+Copy every folder, because the skills depend on `cityskills-core`. You can delete `/tmp/cityskills` once you've finished step 2.
 
 ### 2. Add the MCP servers
 
-Add the two servers to your agent's MCP settings, using the exact values in our [`.mcp.json`](.mcp.json): command, arguments, pinned versions, environment variables.
+Add the two servers to your agent's MCP settings, using the exact values in our [`.mcp.json`](.mcp.json): command, arguments and pinned versions.
 
-- **If your agent reads a project `.mcp.json`** (Claude Code does): copy ours into your project root. If you already have one, add our two entries to its `"mcpServers"` block instead of overwriting it.
+- **If your agent reads a project `.mcp.json`:** copy ours into your project root. If you already have one, add our two entries to its `"mcpServers"` block instead of overwriting it.
 - **Otherwise:** enter the same values wherever your agent keeps MCP settings (see its docs). Each server's README also explains its setup.
 
 Our `.mcp.json` has no token in it and works as-is, anonymously.
@@ -56,56 +62,42 @@ Our `.mcp.json` has no token in it and works as-is, anonymously.
 
 Without a token, Socrata portals apply a stricter anonymous rate limit. With one, you get a higher limit. Nothing else changes.
 
-1. **Get a token.** Sign in to the portal (e.g. data.cityofnewyork.us) and create a free app token in your account's developer settings.
+1. **Get a token.** Sign in to a Socrata portal (e.g. data.cityofnewyork.us) and create a free app token in your account's developer settings.
 2. **Store it in an environment variable** named `SOCRATA_APP_TOKEN`, e.g. in your shell profile.
 3. **Add an `env` block with `SOCRATA_APP_TOKEN` to the `socrata` server** in your MCP settings (our entry has no `env` block). Point it at the environment variable, using your agent's syntax for that (see its docs).
 4. **Never write the token itself into a file you commit**, such as a project `.mcp.json`. If your agent can't refer to environment variables in project settings, add the Socrata server to your **user-level** MCP settings instead, which aren't committed.
 
 Things to know:
 
-- The token must not contain spaces. The server sends it exactly as given.
+- Make sure the token has no spaces before or after it. The server sends it exactly as given.
 - Teammates who clone your project don't get your token. Each person adds their own, or works without one.
 - Even with a token, the dataset row counts returned by the server's metrics lookup are fetched anonymously (a quirk of the server).
 
-### 3. Commit
+### 3. Create your profile (optional)
 
-Commit the skills folder and your MCP settings file. Teammates who clone your project then get both.
+The profile tells the skills about your organization or project goals, so their work fits what you're doing.
 
-### 4. Check it works
+Copy `cityskills-core/assets/profile.example.md` from your skills folder to **`cityskills-profile.md` in your project root**, and fill it in. Updates never touch it, because it lives outside the skills folder.
 
-Restart your agent and confirm both servers are connected (e.g. `/mcp` in Claude Code). Then try a request the skills are designed for.
+The profile stays on your machine. The skills use it to decide what to look for, but never send its contents as search terms. Commit it if you're happy for everyone with access to your project to read it; leave it uncommitted if your project is public and the profile isn't.
+
+### 4. Commit
+
+Commit your skills folder, your MCP settings file, `skills-lock.json` (if you used npx) and, if you chose to, `cityskills-profile.md`. Teammates who clone your project then get the same setup.
+
+### 5. Check it works
+
+Restart your agent and check that both servers are connected (see your agent's docs). Then try a request the skills are designed for.
 <!-- TODO: one example prompt per skill. -->
-
-### 5. Set up your profile (optional)
-
-Copy `cityskills-core/profile.example.md` to `profile.md` in the same folder, fill it in, and commit it. Updates never overwrite `profile.md`.
 
 ## Install for yourself, in every project
 
-Same steps, but copy into your agent's **personal** skills folder (with npx, add `-g`) and add the servers to your agent's user-level MCP settings. This works for one person; nothing is shared with your team.
+Same steps, but copy into your agent's **personal** skills folder (with npx, add `-g`) and add the servers to your agent's user-level MCP settings. The profile still goes in each project's root. This works for one person; nothing is shared with your team.
 
-<!-- MOVES TO ADAPTING.md: this section and "Updating to a new version". Leave a one-line link to ADAPTING.md here. -->
+## Adapting and updating
 
-## Adding your own skills
-
-1. Start from [`templates/skill/`](https://github.com/<owner>/cityskills/tree/main/templates/skill).
-2. Save your skill in your skills folder.
-3. List it in the **"my skills"** section of your `profile.md`.
-
-Never start your own skill names with `cityskills-`; updates could overwrite them. See ADAPTING.md.
-
-## Updating to a new version
-
-Updates are never automatic. To hear about new releases, use **Watch → Custom → Releases** on GitHub.
-
-1. **Commit or stash your changes.** Updating overwrites the `cityskills-*` folders.
-2. **Read the release notes in CHANGELOG.md**, especially "Affects custom skills" and "Action required."
-3. **Repeat step 1** with the new tag.
-4. **Run `git diff`.** Keep the changes you want, and restore any edits you'd made to `cityskills-*` files.
-5. **Do any "Action required" items**, such as deleting a renamed skill's old folder or updating a server version in your MCP settings. Edit your MCP settings by hand rather than copying our `.mcp.json` over them, so your token entry (if you added one) stays put.
-6. **Try a request for each of your own skills**, if you have any, to check they still work, then commit.
-
-Your own skill folders and `profile.md` are never touched.
+- **Updating replaces every `cityskills-*` folder.** Commit your work first. Updates are never automatic; the full steps are in [ADAPTING.md](ADAPTING.md).
+- **To add your own skills or change ours**, see [ADAPTING.md](ADAPTING.md). Never start your own skill names with `cityskills-`, or an update could overwrite them.
 
 ## Not supported
 
