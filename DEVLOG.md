@@ -7,18 +7,18 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 ## Now
 
-**Focus:** setting up the repo, then planning the work (no skills are being written yet).
-**Next:**
-1. `git init`, first commit, create the GitHub repo.
-2. Write the work plan from now to v1.
+**Focus:** planning the work to v1 (no skills are being written yet).
 
-**Blocked on (author's decisions):** what the skills are (names, count, purpose); NYC-only vs all-NY scope; Claude.ai support (provisionally out of scope).
-
-**Still to verify:**
-- Whether `npx skills update` overwrites files the user edited, whether `--prune` removes renamed skills, and what `npx skills check` reports.
-- The full tool parameter schemas for both servers, from source, before writing `mcp-tools.md`; including what `how_to_query` returns.
-
-**Drafting order once the skills are defined:** the hub's SKILL.md → `mcp-tools.md` (verified against source) → `handoff.md` → `profile.example.md` → `templates/skill/SKILL.template.md` and `README.template.md` → `.mcp.json` → ADAPTING.md (including the versioning promise).
+**Road to v1:**
+1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
+2. **Author's decisions** (block steps 4–6): what the skills are (names, count, purpose); NYC-only vs all-NY scope; Claude.ai support (provisionally out).
+3. **Verification** (not blocked; can run now):
+   - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
+   - `npx skills`: whether `update` overwrites edited files, whether `--prune` removes renamed skills, what `check` reports.
+4. **Hub and contract files**, in drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → `profile.example.md` → `templates/skill/*.template.md` → `.mcp.json` → ADAPTING.md (with the versioning promise). Plus the hub's LICENSE copy and VERSION.
+5. **The skills:** SKILL.md and README.md for each `cityskills-<name>`.
+6. **Root docs:** README.md, INSTALL.md (finish the draft), AGENTS.md, CHANGELOG.md.
+7. **Release v1.0.0:** pre-release checklist (STRUCTURE.md note 3), manual install test, trial requests, tag, `gh release create`.
 
 ## Decisions
 
@@ -117,3 +117,4 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 - Removed the local copy of the example project; it remains public at github.com/holtzy/dataviz-skills. Turned the planning folder into the repo (D-016): renamed the drafts to `STRUCTURE.md` and `INSTALL.md`, added `.gitignore`, rewrote CLAUDE.md for the repo.
 - Pre-publication check: tested `.gitignore` against simulated future files (added `.env.*`); scanned every file for personal or sensitive content (none found). Chose the licence (D-017) and added `LICENSE`.
 - Named the project cityskills, also used as the skill prefix (D-018).
+- Created the public GitHub repo and pushed the first commit. Drafted the road to v1 in "Now".
