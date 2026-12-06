@@ -221,6 +221,7 @@ The layout of the repo *is* the install, so check these rules by hand before eve
 11. No symlinks anywhere in the repo, because they break when cloned on Windows.
 12. Every skill folder has a `SKILL.md` and a `README.md`, and is listed in the root README, AGENTS.md and the hub's workflow map. When a skill's description changes, its AGENTS.md "When to use" text is updated to match.
 13. `.mcp.json` pins exact server versions and has no `SOCRATA_APP_TOKEN` entry.
+14. No `.gitkeep` files left in `skills/` (placeholders from development; everything in `skills/` is copied to users).
 
 A quick manual install test before tagging: copy `skills/*` into an empty project's skills folder, open a few skills, and confirm their links resolve.
 
