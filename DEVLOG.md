@@ -1,0 +1,119 @@
+# cityskills devlog
+
+How this skill set is being designed and built: current focus, the decisions behind it, and a dated log.
+For what changed in each release, see CHANGELOG.md.
+
+Conventions: ISO dates. Decisions are numbered permanently and never edited after acceptance; a changed mind is a new decision that supersedes the old one. Log entries are append-only, newest first. Only "Now" is edited in place.
+
+## Now
+
+**Focus:** setting up the repo, then planning the work (no skills are being written yet).
+**Next:**
+1. `git init`, first commit, create the GitHub repo.
+2. Write the work plan from now to v1.
+
+**Blocked on (author's decisions):** what the skills are (names, count, purpose); NYC-only vs all-NY scope; Claude.ai support (provisionally out of scope).
+
+**Still to verify:**
+- Whether `npx skills update` overwrites files the user edited, whether `--prune` removes renamed skills, and what `npx skills check` reports.
+- The full tool parameter schemas for both servers, from source, before writing `mcp-tools.md`; including what `how_to_query` returns.
+
+**Drafting order once the skills are defined:** the hub's SKILL.md → `mcp-tools.md` (verified against source) → `handoff.md` → `profile.example.md` → `templates/skill/SKILL.template.md` and `README.template.md` → `.mcp.json` → ADAPTING.md (including the versioning promise).
+
+## Decisions
+
+Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-018 · The set is named cityskills · 2026-12-06 · Accepted
+**Decision:** the project, the repo and the skill-folder prefix are all `cityskills`. The hub is `cityskills-core`; every other skill is `cityskills-<name>`.
+**Rejected:** using cityskills only as the project name and choosing a separate, shorter prefix (two names to explain, and the connection between repo and skills less obvious).
+**Consequences:** the prefix is fixed once v1 ships, because renaming it breaks every install. `cityskills-core` is 15 characters, well within the spec's 64. The name suggests a city focus; the NYC-only vs all-NY scope decision is still open, and an all-NY set would need to explain the name.
+
+### D-017 · MIT licence, copyright held personally · 2026-12-06 · Accepted
+**Context:** users copy the skills into their own (often private) projects, adapt them and commit them. The licence should make that frictionless and keep credit on the copies.
+**Decision:** MIT, "Copyright (c) 2026 David White". `LICENSE` at the root; a copy in `skills/<set>-core/LICENSE` when the hub is created, so it travels with every install; `license: MIT` in every SKILL.md's frontmatter. Any file that quotes BetaNYC registry content stays CC BY-SA 4.0, with its own `LICENSE.txt` and credit in that folder.
+**Rejected:** Apache-2.0 (its patent grant adds length and a NOTICE convention for no benefit to prose instructions); CC BY 4.0 or an MIT + CC BY dual licence (Creative Commons advises against CC for software; two licences means a rule for which applies where); CC BY-SA 4.0 (share-alike on distribution adds friction and uncertainty for organizations adapting the skills).
+**Consequences:** the only condition on users is keeping the notice, which the hub's LICENSE copy already satisfies.
+
+### D-016 · The planning folder becomes the repo · 2026-12-06 · Accepted
+**Context:** D-012 planned a separate product repo built from private planning files. With the example project removed and CLAUDE.md and the devlog public (D-013, D-014), nothing private remains in the planning folder.
+**Decision:** the planning folder is renamed and becomes the repo. The structure plan is kept as a committed root `STRUCTURE.md` (the reference for structural questions and home of the pre-release checklist). The install draft becomes `INSTALL.md` in place, marked as a draft. `.gitignore` covers `skills/*/profile.md`, `.claude/settings.local.json`, `.env` and `.DS_Store`.
+**Rejected:** a separate repo seeded by copying (more steps, and the planning history wouldn't be public); `docs/structure.md` (a folder for one file, as with D-014).
+**Consequences:** the whole design history is public from the first commit. Supersedes D-012.
+
+### D-015 · No default Socrata portal; the server is named `socrata` · 2026-12-06 · Accepted
+**Context:** in socrata-mcp-server 0.9.2, `DATA_PORTAL_URL` only sets a default portal for calls that name none. `get_data` takes `domain` and `fetch` accepts `dataset:<host>:<id>`; `search` has no portal argument and is refused without a default. The registry's handoff always names the portal (`query_with: { mcp: "socrata", domain, dataset_id }`; `how_to_query` says "use the socrata MCP's get_data tool with domain='…'").
+**Decision:** the shipped `.mcp.json` leaves `DATA_PORTAL_URL` unset, so the Socrata entry has no `env` block at all. The entry is named `socrata`, matching the registry's handoff text. Every Socrata call in the skills passes `domain` explicitly.
+**Rejected:** defaulting to `data.cityofnewyork.us` (the server README's example). A call that forgets `domain` would silently go to NYC, return "not found" for another portal's dataset, and the agent might conclude the data doesn't exist; the tool descriptions would also steer agents toward NYC. Defaulting to `data.ny.gov` has the same flaw. Holds for either scope: NYC-relevant data also lives on data.ny.gov.
+**Consequences:** a forgotten `domain` fails loudly, with an error saying how to fix it. The `search` tool is unavailable; skills use `get_data` with `type: "catalog"` and a `domain` (the server's own suggestion) or the registry's `search_datasets`. People using the Socrata server outside the skills can set `DATA_PORTAL_URL` in their own MCP settings. `mcp-tools.md` explains why our config differs from the server README.
+
+### D-014 · Adopt a devlog · 2026-12-06 · Accepted
+**Context:** the project is developed in public, and decisions and next steps need a home that Claude and readers can both find.
+**Decision:** one `DEVLOG.md` at the repo root with three sections: Now (edited in place), Decisions (numbered, never edited after acceptance), Log (dated, append-only). Started in the planning folder and moved into the new repo as one of its first files.
+**Rejected:** a folder of decision records (too much ceremony for a solo, simple project); GitHub Issues for next steps (outside the repo and `git diff`; may be added later for public feedback); keeping history in CLAUDE.md (would push it past the recommended 200 lines).
+**Consequences:** the devlog is public, so it never holds tokens, personal details or client information. CLAUDE.md states current rules and cites decision numbers; the reasoning lives here.
+
+### D-013 · CLAUDE.md is committed; no CLAUDE.local.md · 2026-12-06 · Accepted
+**Context:** the author wants to use CLAUDE.md while developing and to show the work.
+**Decision:** the new repo has a committed root `CLAUDE.md` holding current, project-level rules only, under 200 lines (Claude Code memory docs). There is no `CLAUDE.local.md`; personal preferences stay in the author's user-level instructions.
+**Consequences:** the release process becomes public (supersedes D-008). Claude Code reads CLAUDE.md instead of the root AGENTS.md in this repo; AGENTS.md still serves other agents.
+
+### D-012 · This planning work is separate from the product repo · 2026-12-06 · Superseded by D-016
+**Decision:** the planning folder holds plans and drafts; the skill set is built in a new repo created from them. The planning folder is not published as-is.
+
+### D-011 · Install docs: README essentials, INSTALL.md, ADAPTING.md · 2026-12-06 · Accepted
+**Context:** the draft install guide was ~110 lines and overlapped with ADAPTING.md.
+**Decision:** README.md carries the essentials (requirements, one install command, links) and is the only file holding the real release tag; other docs write `<tag>`. INSTALL.md is the full setup guide. Adding your own skills and updating move to ADAPTING.md.
+**Rejected:** everything in the README (pushes the skill list and credits far down); a separate guide that repeats the real tag (two places to update per release, and they drift).
+
+### D-010 · No evals or CI in the first version · 2026-12-06 · Accepted
+**Decision:** no `evals/` and no `.github/workflows/`. The clone-and-copy rules become a manual pre-release checklist, and the GitHub release is made by hand with `gh release create`.
+**Consequences:** checks depend on discipline. Revisit if releases become frequent or a co-maintainer joins.
+
+### D-009 · Every skill folder has a README.md · 2026-12-06 · Accepted
+**Decision:** SKILL.md is for agents; README.md is for people (what the skill does, what it needs, credits). The spec's optional `scripts/`, `references/` and `assets/` folders appear only when a skill uses them. Users get a `README.template.md` alongside `SKILL.template.md`.
+**Consequences:** one more file per skill to keep consistent; it is copied to users and replaced on update like the rest of a `<set>-*` folder.
+
+### D-008 · No public maintainer guide · ≤ 2026-12-06 · Superseded by D-013
+**Decision:** the release process lives in a private maintainer file; the versioning promise to users lives in ADAPTING.md.
+
+### D-007 · The Socrata app token is optional · ≤ 2026-12-06 · Accepted
+**Context:** the server sends `X-App-Token` only when `SOCRATA_APP_TOKEN` is set and non-empty (verified in `src/utils/api.ts`, v0.9.2).
+**Decision:** the shipped `.mcp.json` has no token entry and works anonymously. Users who want a higher rate limit add their own, following INSTALL.md.
+
+### D-006 · Agent-neutral support policy · ≤ 2026-12-06 · Accepted
+**Decision:** one install sequence for any agent; portable frontmatter only; no per-agent folder tables, setup docs or commands. One allowed hint: "Claude Code reads `.claude/skills/`; many other agents read `.agents/skills/`."
+**Consequences:** each agent's own docs cover agent-specific setup.
+
+### D-005 · Install by copying, not a plugin · ≤ 2026-12-06 · Accepted
+**Context:** users must be able to adapt the skills and add their own next to them.
+**Decision:** users copy `skills/*` at a release tag into their project (git or `npx skills add … --copy`), add the servers to their MCP settings, and commit. Updates are opt-in: re-copy at a new tag and review `git diff`.
+**Rejected:** a Claude Code plugin. Updates install into a cache folder, so users' skills and profile can't sit alongside ours or link to the hub; changing one of our skills would mean a renamed copy; plugins work only in Claude Code.
+**Consequences:** no token prompt and no managed updates.
+
+### D-004 · Server configs ship as a project-level `.mcp.json` · ≤ 2026-12-06 · Accepted
+**Decision:** `.mcp.json` is the official record of server versions and settings for every agent: exact versions pinned, no token, no paths specific to this repo.
+
+### D-003 · One user template: the profile · ≤ 2026-12-06 · Accepted
+**Decision:** `profile.example.md` in the hub; users copy it to `profile.md` and list their own skills in its "my skills" section, never by editing the hub.
+
+### D-002 · One file for all MCP details · ≤ 2026-12-06 · Accepted
+**Decision:** `skills/<set>-core/references/mcp-tools.md` is the only file that names MCP tools, and covers which server to use for what.
+
+### D-001 · The skills install as one set, with a hub · ≤ 2026-12-06 · Accepted
+**Decision:** the skills work together. Shared material lives in `skills/<set>-core/`, a normal skill that is the entry point. Every skill opens by pointing to the hub and ends with comes-after / goes-to.
+
+## Log
+
+### 2026-12-06
+- Reviewed both servers' source at their pinned versions (socrata-mcp-server 0.9.2, ny-data-registry-mcp 0.4.0).
+  - Socrata: `DATA_PORTAL_URL` is optional. `get_data` takes a `domain` per call; `search` takes none and is refused when no default portal is set. Open: whether `.mcp.json` sets it.
+  - Registry: also harvests ArcGIS, GeoBlackLight and other non-Socrata sources, so some results can't be queried through the Socrata server. It has more tools than first noted (`list_sources_for_place`, `how_to_query`, `check_source`, `registry_info`, `list_topics`, `whats_changed`, `about_betanyc`, `about_data`). `how_to_query` not yet read.
+- Compared the draft structure with a published skill repo (holtzy/dataviz-skills) as an exemplar for layout. Adopted its README-per-skill pattern (D-009); kept our tag-pinned, agent-neutral install.
+- Simplified the first version: dropped evals and CI (D-010); split the install docs (D-011).
+- Separated planning from the product repo (D-012); chose a committed CLAUDE.md with no local file (D-013); started this devlog (D-014).
+- Read the registry's handoff code. It always passes the Socrata domain and 4x4 explicitly, and refers to the Socrata server as "the `socrata` MCP". Settled `DATA_PORTAL_URL`: unset, server named `socrata` (D-015).
+- ArcGIS answered: the registry says "No MCP queries ArcGIS services yet" and returns the layer's FeatureServer URL instead. `mcp-tools.md` needs a rule for those results.
+- Removed the local copy of the example project; it remains public at github.com/holtzy/dataviz-skills. Turned the planning folder into the repo (D-016): renamed the drafts to `STRUCTURE.md` and `INSTALL.md`, added `.gitignore`, rewrote CLAUDE.md for the repo.
+- Pre-publication check: tested `.gitignore` against simulated future files (added `.env.*`); scanned every file for personal or sensitive content (none found). Chose the licence (D-017) and added `LICENSE`.
+- Named the project cityskills, also used as the skill prefix (D-018).

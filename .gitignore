@@ -1,0 +1,12 @@
+# A user's filled-in profile is personal; only profile.example.md ships.
+skills/*/profile.md
+
+# Personal Claude Code settings for this project.
+.claude/settings.local.json
+
+# Local secrets, such as a Socrata app token used while testing (any .env variant).
+.env
+.env.*
+
+# macOS folder metadata.
+.DS_Store

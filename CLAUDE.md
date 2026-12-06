@@ -1,0 +1,138 @@
+# CLAUDE.md: cityskills
+
+A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP servers, published as a starter kit. Users **keep the two servers** and **write or adapt their own skills** on top of them. One maintainer. Pre-v1: most planned files don't exist yet.
+
+## Start of every session
+
+1. Read the **"Now"** section of `DEVLOG.md`: current focus, next steps, blockers, things still to verify.
+2. For structural questions, `STRUCTURE.md` is the reference (file tree, design notes, pre-release checklist in note 3).
+3. When I make a decision or finish a step, draft the `DEVLOG.md` entry (next D-number: context, decision, rejected, consequences; or a dated Log line) for me to approve. Never edit an accepted decision; supersede it. Update "Now" in place.
+
+## Repo files right now
+
+- `CLAUDE.md` (this file): current rules only. Keep it under 200 lines; reasoning goes in the devlog.
+- `DEVLOG.md`: Now / Decisions (D-001…) / Log.
+- `STRUCTURE.md`: the planned tree and notes. Update it when a decision changes the structure.
+- `INSTALL.md`: draft install guide; its header comment lists what's left.
+- `.gitignore`, `LICENSE` (MIT).
+
+## How to work with me
+
+1. **Don't decide what the skills do.** I decide their nature, names and scope. Keep structural advice structural and use placeholders (`<skill-a>`, `<skill-b>`) until I've defined something.
+2. **Don't add infrastructure I didn't ask for.** When offering a mechanism, say what it costs relative to the goal (users adapting the skills; me not maintaining agent-specific options).
+3. **Explain before producing files.** Recommend an option, but leave the choice to me.
+4. **Verify before writing syntax.** Check official docs (Claude Code, MCP, npx skills, Agent Skills spec) or the server source before writing commands or config, and cite the page.
+5. **Keep the tree comments in `STRUCTURE.md` detailed.** Shortening them reduces their usefulness.
+6. **Keep it simple for now.** No evals and no CI in the first version (D-010).
+
+## The servers
+
+| Server | Role | Notes |
+|---|---|---|
+| [BetaNYC ny-data-registry-mcp](https://github.com/BetaNYC/ny-data-registry-mcp) | Discovery across 224 NY data portals, from a harvested metadata index | v0.4.0 · local stdio via npx · no key · registry data CC BY-SA 4.0 · tools include `find_sources`, `list_sources_for_place`, `how_to_query`, `check_source`, `registry_info`, `search_datasets`, `list_topics`, `get_dataset_columns`, `find_joinable`, `whats_new`, `whats_changed`, `about_betanyc`, `about_data` |
+| [npstorey socrata-mcp-server](https://github.com/npstorey/socrata-mcp-server) | Live metadata, metrics and SoQL queries on Socrata portals | v0.9.2 · MIT · `npx socrata-mcp-server --stdio` · Node 22+ · tools `get_data` (`type`: catalog / metadata / query / metrics), `search`, `fetch` · named `socrata` in `.mcp.json`, no `env` block (D-015) · optional `SOCRATA_APP_TOKEN` |
+
+## Decisions in force (reasoning in DEVLOG.md)
+
+- **D-001** The skills install as one set. Shared material lives in the hub, `skills/cityskills-core/`: a normal skill and the entry point (no `disable-model-invocation`).
+- **D-002** `skills/cityskills-core/references/mcp-tools.md` is the only file that names MCP tools, and covers which server to use for what. Don't split it.
+- **D-003** One profile template, `profile.example.md` in the hub; users copy it to `profile.md` and list their own skills in its "my skills" section.
+- **D-004** Server configs ship as a project-level `.mcp.json`: the official record of versions and settings for every agent.
+- **D-005** No plugin. Users copy `skills/*` at a release tag into their project and commit; updates are opt-in re-copies reviewed with `git diff`.
+- **D-006** Agent-neutral: one install sequence for any agent; portable frontmatter only (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`); no per-agent folder tables, setup docs or commands. The one allowed hint: "Claude Code reads `.claude/skills/`; many other agents read `.agents/skills/`."
+- **D-007** The Socrata token is optional; `.mcp.json` has no token entry. Users who want one follow INSTALL.md.
+- **D-009** Every skill folder has `SKILL.md` (for agents) and `README.md` (for people). `scripts/`, `references/`, `assets/` only when used.
+- **D-010** No evals or CI yet. Rules are checked by hand before release.
+- **D-011** README.md has the essentials and is the only file with the real release tag; INSTALL.md is the full setup guide; ADAPTING.md covers adding your own skills and updating.
+- **D-013** This file is committed and public; no CLAUDE.local.md.
+- **D-014** DEVLOG.md records focus, decisions and a dated log.
+- **D-015** No default Socrata portal; every Socrata call passes `domain`. The server is named `socrata`.
+- **D-016** This repo grew out of the planning folder; STRUCTURE.md is committed.
+- **D-017** MIT licence, copyright David White. `license: MIT` in every SKILL.md; the hub carries a copy of LICENSE. Quoted BetaNYC registry content stays CC BY-SA 4.0 with its own `LICENSE.txt` in that folder.
+- **D-018** The set is named cityskills: the repo name and the prefix on every skill folder (`cityskills-core`, `cityskills-<name>`). Fixed after v1.
+
+## Design rules
+
+**Ownership.** Users own their own skill folders (anything without the `cityskills-` prefix) and `profile.md`. I own every `cityskills-*` folder and the server entries in `.mcp.json`. Updates replace only my files. Users register their skills in their profile, never by editing the hub.
+
+**Clone-and-copy requirements** (checked by hand before each release; full checklist in `STRUCTURE.md` note 3):
+
+- `skills/` holds only skill folders, and nothing for development only.
+- No link leaves `skills/`, apart from `../` links between skills.
+- No build step. No symlinks.
+- Releases are tags; never install from `main`.
+- LICENSE and VERSION live in the hub.
+- `.mcp.json` works unchanged in another project.
+- `profile.md` is gitignored.
+- The user templates are named `SKILL.template.md` and `README.template.md`.
+- Every skill uses the `cityskills-` prefix.
+
+**Contract files** (users' skills depend on them): `skills/cityskills-core/SKILL.md`, `references/handoff.md`, `references/mcp-tools.md`, `profile.example.md`.
+
+**How the skills connect:** every skill opens with "read the `cityskills-core` skill first" and ends with a comes-after / goes-to section.
+
+## Release process
+
+**Versioning.** One version for the set, in `skills/cityskills-core/VERSION`, matching the top CHANGELOG entry. Never move or reuse a tag.
+
+| Bump | When |
+|---|---|
+| **Major** | A skill was renamed or removed; a contract file changed in a way that can break users' skills; or a server change requires users to change their setup |
+| **Minor** | A new skill, new guidance, newly documented tools, or a server version bump that needs no other change |
+| **Patch** | Wording fixes and corrections that don't change behavior |
+
+**CHANGELOG entry format.** Leave out empty sections, but always include "Affects custom skills" and "Action required" when they apply.
+
+```markdown
+## [X.Y.Z] - YYYY-MM-DD
+### Added
+- `cityskills-<skill>`: what it covers and what requests it handles (so users can spot overlap with their own skills)
+### Changed
+### Fixed
+### Affects custom skills
+- contract-file changes and whether existing custom skills keep working
+### Action required
+- e.g. delete `<skills-folder>/cityskills-<old-name>/` (re-copying never removes folders)
+- e.g. in your MCP settings, change `socrata-mcp-server@0.9.2` to `@0.9.3`
+```
+
+**Steps.**
+
+1. Branch and make the change. **Keep the diff small:** no reformatting, rewrapping or reordering of text you aren't changing. Users read every release as a `git diff`.
+2. Run the pre-release checklist (`STRUCTURE.md` note 3), including the manual install test: copy `skills/*` into an empty project and confirm the links resolve.
+3. Try a few requests on the changed skills to confirm they still trigger and work.
+4. Merge to `main`.
+5. Bump `VERSION` and add the CHANGELOG entry, in one commit.
+6. `git tag vX.Y.Z && git push origin vX.Y.Z`, then `gh release create vX.Y.Z --verify-tag --title vX.Y.Z --notes-file <notes.md>`, where `<notes.md>` holds that version's CHANGELOG entry.
+7. Update the tag in README.md (the only file with the real tag; other docs say `<tag>`).
+
+**Bumping an MCP server version.**
+
+1. Read the server's changes since the pinned version.
+2. Bump the version in `.mcp.json`.
+3. Check every tool in `mcp-tools.md` against the new version.
+4. Try requests that use each changed tool, across more than one skill.
+5. Major release if tools were renamed or removed or users must change their setup; otherwise minor.
+6. Always add an "Action required" line telling users to update their MCP settings.
+
+## Known server quirks (for `mcp-tools.md`)
+
+- `get_data` with `type: "metrics"` fetches its row count without the token.
+- A token made only of spaces is sent as-is, because it isn't trimmed.
+- The registry's index is a harvested snapshot. Confirm freshness live through Socrata.
+- No default portal (D-015): pass `domain` on every `get_data` call, or a `dataset:<host>:<id>` ID to `fetch`. `search` is refused; use `get_data` with `type: "catalog"` and a `domain`, or the registry's `search_datasets`. Explain in `mcp-tools.md` why our config differs from the server README's NYC example.
+- Registry → Socrata handoff: `search_datasets` with `detail: "full"` and `how_to_query` give the domain and 4x4 for "the `socrata` MCP"; results carry `query_with`.
+- ArcGIS results can't be queried by any MCP yet; the registry returns the FeatureServer URL. `mcp-tools.md` needs a rule for them.
+
+## Data and privacy
+
+- Public open data only. Ask before combining it with any non-public source.
+- Search queries sent to the servers leave the user's machine. The skills tell the agent to keep private details out of search terms.
+- This repo is public: no tokens, personal paths, personal details or client information in any file, including this one and DEVLOG.md.
+
+## Reference
+
+- Agent Skills spec: https://agentskills.io/specification
+- Claude Code: https://code.claude.com/docs/en/skills, https://code.claude.com/docs/en/mcp, https://code.claude.com/docs/en/memory
+- npx skills CLI: https://github.com/vercel-labs/skills (`docs/creating-skills.md` for discovery rules)
+- Layout exemplar: https://github.com/holtzy/dataviz-skills (MIT)
