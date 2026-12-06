@@ -1,6 +1,6 @@
 # cityskills: agent index
 
-This repository contains the cityskills agent skills, for New York open data. If your tool does not load `SKILL.md` files automatically, use this index: read `skills/cityskills-core/SKILL.md` first; then, when a task matches one of the descriptions below, read that skill's `SKILL.md` and follow its instructions.
+This repository contains the cityskills agent skills, for New York open data. Some tools don't discover `SKILL.md` files on their own. If yours doesn't, start with `skills/cityskills-core/SKILL.md`, then match the task to a row below and follow that skill's `SKILL.md`.
 
 The skills use two MCP servers; their settings are in [`.mcp.json`](.mcp.json).
 
