@@ -219,7 +219,7 @@ The layout of the repo *is* the install, so check these rules by hand before eve
 9. The user templates are named `SKILL.template.md` and `README.template.md`, in the hub's `assets/`.
 10. Every skill uses the `cityskills-` prefix.
 11. No symlinks anywhere in the repo, because they break when cloned on Windows.
-12. Every skill folder has a `SKILL.md` and a `README.md`, and is listed in the root README, AGENTS.md and the hub's workflow map.
+12. Every skill folder has a `SKILL.md` and a `README.md`, and is listed in the root README, AGENTS.md and the hub's workflow map. When a skill's description changes, its AGENTS.md "When to use" text is updated to match.
 13. `.mcp.json` pins exact server versions and has no `SOCRATA_APP_TOKEN` entry.
 
 A quick manual install test before tagging: copy `skills/*` into an empty project's skills folder, open a few skills, and confirm their links resolve.
