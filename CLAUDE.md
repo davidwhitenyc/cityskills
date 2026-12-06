@@ -52,9 +52,9 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - **D-019** README images live in a root `images/` folder, referenced with relative links. In v1, only the root README has images.
 - **D-020** The templates for users' skills (`SKILL.template.md`, `README.template.md`) live in the hub's `assets/`, so they travel with every install. No root `templates/` folder.
 - **D-021** The profile holds the user's organization or project goals, nothing else. Users copy `assets/profile.example.md` in the hub to `cityskills-profile.md` at their project root. Users' skills aren't registered anywhere; each declares its place in its comes-after / goes-to section. The profile's contents never go into a server query.
-- **D-024** npx is documented only as `npx skills add <owner>/cityskills@<tag> --copy -a <agent>` (install and re-install; `-g` for personal), linking to the CLI's agent list; users check the summary shows `@ <tag>`; `skills-lock.json` is mentioned. The git route stays. Tags keep the `vX.Y.Z` form. ADAPTING.md's update section opens with a warning (commit first; updating replaces every `cityskills-*` folder); no git tutorials.
 - **D-023** AGENTS.md is a fallback index for tools that don't load `SKILL.md` and work from this repo: read `cityskills-core` first, then one row per skill.
-
+- **D-024** npx is documented only as `npx skills add <owner>/cityskills@<tag> --copy -a <agent>` (install and re-install; `-g` for personal), linking to the CLI's agent list; users check the summary shows `@ <tag>`; `skills-lock.json` is mentioned. The git route stays. Tags keep the `vX.Y.Z` form. ADAPTING.md's update section opens with a warning (commit first; updating replaces every `cityskills-*` folder); no git tutorials.
+- **D-025** Scope: New York City's five boroughs, defined by subject not portal (NYC Open Data, data.ny.gov and other sources covering the city). Place-specific guidance and release testing are NYC only.
 ## Design rules
 
 **Ownership.** Users own their own skill folders (anything without the `cityskills-` prefix) and `cityskills-profile.md` at their project root. I own every `cityskills-*` folder and the server entries in `.mcp.json`. Updates replace only my files. Users' skills declare their place in their own comes-after / goes-to sections, never by editing the hub.

@@ -11,7 +11,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
-2. **Author's decisions** (block steps 4–6): what the skills are (names, count, purpose); NYC-only vs all-NY scope; Claude.ai support (provisionally out).
+2. **Author's decisions** (block steps 4–6): what the skills are (names, count, purpose); Claude.ai support (provisionally out). Scope decided: NYC only (D-025).
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
@@ -23,6 +23,12 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-025 · Scope: New York City only · 2026-12-06 · Accepted
+**Context:** both servers are statewide: the registry covers all 224 New York portals, and the Socrata server works on any portal named with `domain`. Scope therefore decides where the skills carry place-specific knowledge (identifiers, boundaries, agencies, portal quirks) and what is tested before each release, not what the tools can reach.
+**Decision:** cityskills covers New York City's five boroughs. Scope is defined by subject, not portal: data about NYC, from whichever portal publishes it (NYC Open Data, data.ny.gov and other registry sources covering the city). Place-specific guidance and release testing are NYC only.
+**Rejected:** all of New York State (heterogeneous portals, shallow place guidance, a far larger testing promise, and a name that needs explaining); statewide mechanics with NYC-depth guidance (two levels of quality to label and explain); NYC Open Data alone (misses NYC data published on data.ny.gov, against D-015's reasoning).
+**Consequences:** the name fits without explanation (closes D-018's open point). Widening scope later is a minor release; narrowing would have been breaking. How the skills handle requests about places outside NYC is a hub rule, decided with the other server rules (decision 6). D-015 stands: NYC data spans more than one portal, so there's still no default portal.
 
 ### D-024 · The npx command names the agent · 2026-12-06 · Accepted
 **Context:** D-022 documented `npx skills add <owner>/cityskills@<tag> --copy`. Testing skills 1.10.1 showed that without `-a` the CLI always includes the `.agents/skills` agents, so with `--copy` a Claude Code user gets two independent copies of every skill. Re-running `add` replaces each skill folder entirely (edits and stray files are deleted; other folders are untouched). Every project install also writes `skills-lock.json`.
@@ -160,3 +166,4 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 - Wrote the pre-v1 README (no setup steps until v1 is tagged) and revised INSTALL.md to match D-019 to D-024: profile at the project root, npx with `-a` and the `@ <tag>` check, git clone outside the project, adapting and updating moved to ADAPTING.md.
 - Drafted ADAPTING.md and switched the docs to a singular author voice. Wrote AGENTS.md (D-023) with the hub's row, a pointer to `.mcp.json`, and a one-line pointer to CLAUDE.md for agents maintaining the repo (a pointer, not a second rule file, so within D-023).
 - Added CHANGELOG.md (no entries until 1.0.0). Wrote `.mcp.json` after launching both servers with the pinned commands and listing their tools (registry 0.4.0: all 13 tools; socrata 0.9.2: `get_data`, `search`, `fetch`). The registry entry is named `ny-data-registry-mcp`, matching BetaNYC's README; renaming it after v1 would break users' setups. Found that the registry needs Node 22.16+ and downloads a nightly-refreshed index to `~/.cache`, so the pinned version doesn't pin the data; updated the docs and server quirks.
+- Listed the remaining author decisions in dependency order: scope, audience, the skills, how they connect, profile fields, server rules, Claude.ai, pre-release, hero image. Decided scope: NYC only, defined by subject rather than portal (D-025).
