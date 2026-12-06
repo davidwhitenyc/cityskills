@@ -45,7 +45,7 @@ For each of my skills you want to change, choose one:
 Updates are never automatic. To hear about new releases, use **Watch → Custom → Releases** on GitHub.
 
 1. **Commit your work.**
-2. **Read the release's entry in [CHANGELOG.md](CHANGELOG.md)**, especially "Affects custom skills" and "Action required".
+2. **Read the entries in [CHANGELOG.md](CHANGELOG.md) for every version since yours**, especially "Affects custom skills" and "Action required".
 3. **Install again at the new tag**, the same way you installed: re-run the npx command with the new tag, or clone the new tag and copy `skills/` again ([INSTALL.md, step 1](INSTALL.md#1-copy-the-skills)).
 4. **Run `git diff`.** Put back any edits you'd made to my skills that you want to keep.
 5. **Do any "Action required" items.** For example:
