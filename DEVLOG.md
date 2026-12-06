@@ -14,7 +14,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 2. **Author's decisions** (block steps 4–6): what the skills are (names, count, purpose); NYC-only vs all-NY scope; Claude.ai support (provisionally out).
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
-   - `npx skills add` (D-022): whether `@<tag>` pinning works, and what `add` does when the folders already exist.
+   - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
 4. **Hub and contract files**, in drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → the profile example and templates in the hub's `assets/` → `.mcp.json` → ADAPTING.md (with the versioning promise). Plus the hub's LICENSE copy and VERSION.
 5. **The skills:** SKILL.md and README.md for each `cityskills-<name>`.
 6. **Root docs:** README.md, INSTALL.md (finish the draft), AGENTS.md, CHANGELOG.md.
@@ -24,13 +24,19 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
 
+### D-024 · The npx command names the agent · 2026-12-06 · Accepted
+**Context:** D-022 documented `npx skills add <owner>/cityskills@<tag> --copy`. Testing skills 1.10.1 showed that without `-a` the CLI always includes the `.agents/skills` agents, so with `--copy` a Claude Code user gets two independent copies of every skill. Re-running `add` replaces each skill folder entirely (edits and stray files are deleted; other folders are untouched). Every project install also writes `skills-lock.json`.
+**Decision:** INSTALL.md documents `npx skills add <owner>/cityskills@<tag> --copy -a <agent>`, linking to the CLI's agent list for names (repeat `-a` for more than one agent; add `-g` for a personal install). It tells users to check that the summary shows `@ <tag>`, and mentions `skills-lock.json`. Updates re-run the same command, after the commit-first warning from D-022. `update`, `--prune` and `check` stay undocumented.
+**Rejected:** omitting `-a` (duplicate copies); pinning the CLI version, e.g. `skills@1.10.1` (another version to maintain; the `@ <tag>` check catches the old-CLI case).
+**Consequences:** tags must keep the `vX.Y.Z` form; a single-number tag would be read as a skill name. Supersedes D-022.
+
 ### D-023 · AGENTS.md is a fallback index · 2026-12-06 · Accepted
 **Context:** in the copy model, a root AGENTS.md never reaches users' projects. The layout exemplar (holtzy/dataviz-skills) uses its AGENTS.md as an index for tools that don't load `SKILL.md` on their own.
 **Decision:** AGENTS.md is that index: read `cityskills-core` first, then a table of the skills (when to use, link to each SKILL.md). Its audience is tools working from this repo (a clone or the GitHub URL), not users' projects.
 **Rejected:** dropping it (loses a cheap fallback); using it for maintainer instructions aimed at non-Claude agents (CLAUDE.md holds those; two rule files would drift).
 **Consequences:** one row per skill, already required by checklist item 12. A non-Claude agent working on this repo reads it as an index, not as rules.
 
-### D-022 · npx for installing only; updates come with a warning, not git guidance · 2026-12-06 · Accepted
+### D-022 · npx for installing only; updates come with a warning, not git guidance · 2026-12-06 · Superseded by D-024
 **Context:** D-005 allows installing with git or `npx skills add … --copy`. How `npx skills update`, `--prune` and `check` behave is unverified, and teaching users git is out of scope.
 **Decision:** npx is documented only as `npx skills add <owner>/cityskills@<tag> --copy`, for installing and, at a new tag, re-installing. `update`, `--prune` and `check` are not documented. The git route stays. ADAPTING.md's update section opens with a warning: updating replaces every `cityskills-*` folder; commit first; put edits to our skills back from `git diff`; or copy a skill to a name without the prefix to own it outright (it then gets no updates).
 **Rejected:** dropping npx (users would have to find their agent's skills folder themselves, and Node 22 is required anyway); documenting the full npx command set (unverified, and more to keep current); a vendor-branch update route (teaches git).
@@ -150,3 +156,4 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 - Created the public GitHub repo and pushed the first commit. Drafted the road to v1 in "Now".
 - Reviewed the file tree against the copy-install model and the exemplar's README and AGENTS.md. Added `images/` (D-019); moved the templates and profile example into the hub's `assets/` (D-020); redefined the profile and moved it to the project root (D-021); narrowed npx to installing (D-022); kept AGENTS.md as an index (D-023).
 - Compared the maintainer's repo with a user's installed project. The hub README is the only doc for people that reaches users, so it carries the update reminder and links to ADAPTING.md on `main`. Corrected the `.mcp.json` note: skills don't load in this repo, so testing needs a separate test project.
+- Checked `npx skills` 1.10.1 (source at commit `71e158f`, plus test installs of dummy skills with telemetry off). `@vX.Y.Z` pins a tag (`isVersionPin` in `src/sources/parser.ts`); without `-a`, `--copy` writes duplicate copies to `.claude/skills/` and `.agents/skills/`; re-running `add` replaces each skill folder entirely and leaves other folders alone (`cleanAndCreateDirectory` in `src/agents/installer.ts`); project installs write `skills-lock.json`. The command now names the agent (D-024).

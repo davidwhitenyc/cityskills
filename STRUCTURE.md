@@ -19,7 +19,7 @@
 
 ## How the set is distributed
 
-The repo is a **starter kit**. Users copy the contents of `skills/` (at a release tag) into their own project's skills folder, either with `git clone` + `cp` or with `npx skills add <owner>/cityskills@<tag> --copy` (the only npx command documented, D-022). They also merge `.mcp.json` into their project, and may create `cityskills-profile.md` at their project root from the hub's `assets/profile.example.md` (D-021). From then on the files belong to the user's project and are tracked in its git history. Updates are opt-in: commit first, re-copy at a newer tag and review `git diff`.
+The repo is a **starter kit**. Users copy the contents of `skills/` (at a release tag) into their own project's skills folder, either with `git clone` + `cp` or with `npx skills add <owner>/cityskills@<tag> --copy -a <agent>` (the only npx command documented, D-024). They also merge `.mcp.json` into their project, and may create `cityskills-profile.md` at their project root from the hub's `assets/profile.example.md` (D-021). From then on the files belong to the user's project and are tracked in its git history. Updates are opt-in: commit first, re-copy at a newer tag and review `git diff`.
 
 ## File tree
 
@@ -75,8 +75,8 @@ cityskills/
 │                                is pre-release and not ready to install, and has no install command
 ├── INSTALL.md                   The full install guide (exists as a draft; its header comment lists what's left to do).
 │                                Sections: before you start (review before installing; where agents keep skills, the one
-│                                allowed hint); copy the skills (npx `add …@<tag> --copy` only, D-022, and git, both
-│                                with <tag>); add the MCP servers (merging into an existing .mcp.json; other agents use
+│                                allowed hint); copy the skills (npx `add …@<tag> --copy -a <agent>` only, D-024,
+│                                and git, both with <tag>); add the MCP servers (merging into an existing .mcp.json; other agents use
 │                                the same values); using your own Socrata app token (optional); commit; check it works;
 │                                create cityskills-profile.md at your project root (optional, D-021); install for
 │                                yourself in every project; not supported (Claude.ai and web chat apps).
