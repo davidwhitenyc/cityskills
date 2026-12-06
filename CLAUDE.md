@@ -36,7 +36,6 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 
 - **D-001** The skills install as one set. Shared material lives in the hub, `skills/cityskills-core/`: a normal skill and the entry point (no `disable-model-invocation`).
 - **D-002** `skills/cityskills-core/references/mcp-tools.md` is the only file that names MCP tools, and covers which server to use for what. Don't split it.
-- **D-003** One profile template, `profile.example.md` in the hub; users copy it to `profile.md` and list their own skills in its "my skills" section.
 - **D-004** Server configs ship as a project-level `.mcp.json`: the official record of versions and settings for every agent.
 - **D-005** No plugin. Users copy `skills/*` at a release tag into their project and commit; updates are opt-in re-copies reviewed with `git diff`.
 - **D-006** Agent-neutral: one install sequence for any agent; portable frontmatter only (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`); no per-agent folder tables, setup docs or commands. The one allowed hint: "Claude Code reads `.claude/skills/`; many other agents read `.agents/skills/`."
@@ -50,10 +49,15 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - **D-016** This repo grew out of the planning folder; STRUCTURE.md is committed.
 - **D-017** MIT licence, copyright David White. `license: MIT` in every SKILL.md; the hub carries a copy of LICENSE. Quoted BetaNYC registry content stays CC BY-SA 4.0 with its own `LICENSE.txt` in that folder.
 - **D-018** The set is named cityskills: the repo name and the prefix on every skill folder (`cityskills-core`, `cityskills-<name>`). Fixed after v1.
+- **D-019** README images live in a root `images/` folder, referenced with relative links. In v1, only the root README has images.
+- **D-020** The templates for users' skills (`SKILL.template.md`, `README.template.md`) live in the hub's `assets/`, so they travel with every install. No root `templates/` folder.
+- **D-021** The profile holds the user's organization or project goals, nothing else. Users copy `assets/profile.example.md` in the hub to `cityskills-profile.md` at their project root. Users' skills aren't registered anywhere; each declares its place in its comes-after / goes-to section. The profile's contents never go into a server query.
+- **D-022** npx is documented only as `npx skills add <owner>/cityskills@<tag> --copy` (install and re-install); the git route stays. ADAPTING.md's update section opens with a warning (commit first; updating replaces every `cityskills-*` folder); no git tutorials.
+- **D-023** AGENTS.md is a fallback index for tools that don't load `SKILL.md` and work from this repo: read `cityskills-core` first, then one row per skill.
 
 ## Design rules
 
-**Ownership.** Users own their own skill folders (anything without the `cityskills-` prefix) and `profile.md`. I own every `cityskills-*` folder and the server entries in `.mcp.json`. Updates replace only my files. Users register their skills in their profile, never by editing the hub.
+**Ownership.** Users own their own skill folders (anything without the `cityskills-` prefix) and `cityskills-profile.md` at their project root. I own every `cityskills-*` folder and the server entries in `.mcp.json`. Updates replace only my files. Users' skills declare their place in their own comes-after / goes-to sections, never by editing the hub.
 
 **Clone-and-copy requirements** (checked by hand before each release; full checklist in `STRUCTURE.md` note 3):
 
@@ -63,11 +67,11 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - Releases are tags; never install from `main`.
 - LICENSE and VERSION live in the hub.
 - `.mcp.json` works unchanged in another project.
-- `profile.md` is gitignored.
-- The user templates are named `SKILL.template.md` and `README.template.md`.
+- `cityskills-profile.md` is gitignored.
+- The user templates are named `SKILL.template.md` and `README.template.md`, in the hub's `assets/`.
 - Every skill uses the `cityskills-` prefix.
 
-**Contract files** (users' skills depend on them): `skills/cityskills-core/SKILL.md`, `references/handoff.md`, `references/mcp-tools.md`, `profile.example.md`.
+**Contract files** (users' skills depend on them): `skills/cityskills-core/SKILL.md`, `references/handoff.md`, `references/mcp-tools.md`, `assets/profile.example.md`.
 
 **How the skills connect:** every skill opens with "read the `cityskills-core` skill first" and ends with a comes-after / goes-to section.
 

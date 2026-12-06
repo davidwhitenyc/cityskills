@@ -14,8 +14,8 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 2. **Author's decisions** (block steps 4–6): what the skills are (names, count, purpose); NYC-only vs all-NY scope; Claude.ai support (provisionally out).
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
-   - `npx skills`: whether `update` overwrites edited files, whether `--prune` removes renamed skills, what `check` reports.
-4. **Hub and contract files**, in drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → `profile.example.md` → `templates/skill/*.template.md` → `.mcp.json` → ADAPTING.md (with the versioning promise). Plus the hub's LICENSE copy and VERSION.
+   - `npx skills add` (D-022): whether `@<tag>` pinning works, and what `add` does when the folders already exist.
+4. **Hub and contract files**, in drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → the profile example and templates in the hub's `assets/` → `.mcp.json` → ADAPTING.md (with the versioning promise). Plus the hub's LICENSE copy and VERSION.
 5. **The skills:** SKILL.md and README.md for each `cityskills-<name>`.
 6. **Root docs:** README.md, INSTALL.md (finish the draft), AGENTS.md, CHANGELOG.md.
 7. **Release v1.0.0:** pre-release checklist (STRUCTURE.md note 3), manual install test, trial requests, tag, `gh release create`.
@@ -23,6 +23,36 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-023 · AGENTS.md is a fallback index · 2026-12-06 · Accepted
+**Context:** in the copy model, a root AGENTS.md never reaches users' projects. The layout exemplar (holtzy/dataviz-skills) uses its AGENTS.md as an index for tools that don't load `SKILL.md` on their own.
+**Decision:** AGENTS.md is that index: read `cityskills-core` first, then a table of the skills (when to use, link to each SKILL.md). Its audience is tools working from this repo (a clone or the GitHub URL), not users' projects.
+**Rejected:** dropping it (loses a cheap fallback); using it for maintainer instructions aimed at non-Claude agents (CLAUDE.md holds those; two rule files would drift).
+**Consequences:** one row per skill, already required by checklist item 12. A non-Claude agent working on this repo reads it as an index, not as rules.
+
+### D-022 · npx for installing only; updates come with a warning, not git guidance · 2026-12-06 · Accepted
+**Context:** D-005 allows installing with git or `npx skills add … --copy`. How `npx skills update`, `--prune` and `check` behave is unverified, and teaching users git is out of scope.
+**Decision:** npx is documented only as `npx skills add <owner>/cityskills@<tag> --copy`, for installing and, at a new tag, re-installing. `update`, `--prune` and `check` are not documented. The git route stays. ADAPTING.md's update section opens with a warning: updating replaces every `cityskills-*` folder; commit first; put edits to our skills back from `git diff`; or copy a skill to a name without the prefix to own it outright (it then gets no updates).
+**Rejected:** dropping npx (users would have to find their agent's skills folder themselves, and Node 22 is required anyway); documenting the full npx command set (unverified, and more to keep current); a vendor-branch update route (teaches git).
+**Consequences:** the npx verification narrows to two questions: whether `@<tag>` pinning works, and what `add` does when the folders already exist.
+
+### D-021 · The profile holds the user's context and lives at the project root · 2026-12-06 · Accepted
+**Context:** D-003 made `profile.md`, inside the hub, a register of users' skills plus an undefined "context" section. That put a user's file inside a folder that updates replace. The register also duplicated each skill's own comes-after / goes-to section and would drift.
+**Decision:** the profile holds information about the user's organization or project goals, and nothing else. Users copy `skills/cityskills-core/assets/profile.example.md` to `cityskills-profile.md` at their project root. The hub reads it if it exists, continues with defaults if not, and offers to create it. Users' skills aren't registered anywhere: each declares its place in its comes-after / goes-to section. The profile shapes the work; its contents never go into a server query.
+**Rejected:** keeping it in the hub (needs an exception to "updates replace every `cityskills-*` folder", and is lost if a user deletes the folder before re-copying); a non-prefixed folder in the skills directory (a folder with no SKILL.md); a "my skills" section, required or optional (duplicates each skill's own section and drifts).
+**Consequences:** no update can touch the profile, and it's committed with the user's project. One profile per project, even with global installs. The hub's workflow map lists only the set's own skills. Contract files change: `profile.example.md` moves to `assets/`, and the hub's SKILL.md defines how the profile is read. This repo's `.gitignore` ignores `cityskills-profile.md`, so a test profile is never committed. Supersedes D-003.
+
+### D-020 · Templates for users' skills live in the hub's `assets/` · 2026-12-06 · Accepted
+**Context:** the planned root `templates/skill/` folder sat outside `skills/`, so neither copying `skills/*` nor npx delivered it. The Agent Skills spec names templates as an example of `assets/`.
+**Decision:** `SKILL.template.md` and `README.template.md` move to `skills/cityskills-core/assets/`, and the root `templates/` folder is dropped. The hub's SKILL.md points agents there when a user asks to add a skill.
+**Rejected:** a root `templates/` folder (never reaches users, so ADAPTING.md would need a "fetch them from GitHub at `<tag>`" step); a separate templates skill (a skill with nothing for agents to do).
+**Consequences:** the templates travel with every install and are replaced on update like the rest of the hub. Their `.template.md` names keep tools from treating them as a skill or a README.
+
+### D-019 · README images live in a root `images/` folder · 2026-12-06 · Accepted
+**Context:** the README needs images, and no planned folder fits: `skills/` is copied to users, the spec reserves a skill's `assets/` for files the skill uses, and `.github/` suggests the CI that D-010 ruled out.
+**Decision:** a root `images/` folder, referenced from README.md with relative links. In v1, images appear only in the root README.
+**Rejected:** inside `skills/` (copied to every user); `.github/` (looks like CI); `docs/images/` (a folder tree for one purpose).
+**Consequences:** images never reach users and render at any tag. Separate light and dark images (`<picture>`) mean two files per image, so decide before making one. Images in a skill's README would have to live in that skill's folder and would be copied to every user.
 
 ### D-018 · The set is named cityskills · 2026-12-06 · Accepted
 **Decision:** the project, the repo and the skill-folder prefix are all `cityskills`. The hub is `cityskills-core`; every other skill is `cityskills-<name>`.
@@ -94,7 +124,7 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 ### D-004 · Server configs ship as a project-level `.mcp.json` · ≤ 2026-12-06 · Accepted
 **Decision:** `.mcp.json` is the official record of server versions and settings for every agent: exact versions pinned, no token, no paths specific to this repo.
 
-### D-003 · One user template: the profile · ≤ 2026-12-06 · Accepted
+### D-003 · One user template: the profile · ≤ 2026-12-06 · Superseded by D-021
 **Decision:** `profile.example.md` in the hub; users copy it to `profile.md` and list their own skills in its "my skills" section, never by editing the hub.
 
 ### D-002 · One file for all MCP details · ≤ 2026-12-06 · Accepted
@@ -118,3 +148,4 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 - Pre-publication check: tested `.gitignore` against simulated future files (added `.env.*`); scanned every file for personal or sensitive content (none found). Chose the licence (D-017) and added `LICENSE`.
 - Named the project cityskills, also used as the skill prefix (D-018).
 - Created the public GitHub repo and pushed the first commit. Drafted the road to v1 in "Now".
+- Reviewed the file tree against the copy-install model and the exemplar's README and AGENTS.md. Added `images/` (D-019); moved the templates and profile example into the hub's `assets/` (D-020); redefined the profile and moved it to the project root (D-021); narrowed npx to installing (D-022); kept AGENTS.md as an index (D-023).

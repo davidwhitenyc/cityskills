@@ -1,5 +1,5 @@
-# A user's filled-in profile is personal; only profile.example.md ships.
-skills/*/profile.md
+# The maintainer's test profile; only assets/profile.example.md ships (D-021).
+cityskills-profile.md
 
 # Personal Claude Code settings for this project.
 .claude/settings.local.json

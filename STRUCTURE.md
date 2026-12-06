@@ -7,7 +7,7 @@
 - The skills are installed **as a set** and **work together** as one system (D-001).
 - Shared material lives in one place: a hub skill (D-001).
 - All MCP details are consolidated in one file (D-002).
-- There is one profile template for users (D-003), plus starter templates for their own skills (D-009).
+- There is one profile template for users (D-021), plus starter templates for their own skills (D-020); both live in the hub's `assets/`.
 - The server configs ship with the repo (D-004).
 - Users keep the **two MCP servers named below** and **write or adapt their own skills** on top of them.
 - **No Claude Code plugin** (D-005, note 1).
@@ -19,16 +19,19 @@
 
 ## How the set is distributed
 
-The repo is a **starter kit**. Users copy the contents of `skills/` (at a release tag) into their own project's skills folder, either with `git clone` + `cp` or with `npx skills add … --copy`. They also merge `.mcp.json` into their project. From then on the files belong to the user's project and are tracked in its git history. Updates are opt-in: re-copy at a newer tag and review `git diff`.
+The repo is a **starter kit**. Users copy the contents of `skills/` (at a release tag) into their own project's skills folder, either with `git clone` + `cp` or with `npx skills add <owner>/cityskills@<tag> --copy` (the only npx command documented, D-022). They also merge `.mcp.json` into their project, and may create `cityskills-profile.md` at their project root from the hub's `assets/profile.example.md` (D-021). From then on the files belong to the user's project and are tracked in its git history. Updates are opt-in: commit first, re-copy at a newer tag and review `git diff`.
 
 ## File tree
 
 ```
 cityskills/
 │
-├── .gitignore                   skills/*/profile.md (never ship a filled-in profile), .DS_Store,
-│                                .claude/settings.local.json (personal Claude Code settings), .env (local secrets, e.g.
-│                                a Socrata token used while testing)
+├── .gitignore                   cityskills-profile.md (the maintainer's test profile; a user's profile lives in their
+│                                own project and is never shipped from here), .DS_Store, .claude/settings.local.json
+│                                (personal Claude Code settings), .env and .env.* (local secrets, e.g. a Socrata token
+│                                used while testing)
+├── .claude/                     Local only: holds the maintainer's gitignored settings.local.json. Nothing in it is
+│                                committed or shipped
 ├── CLAUDE.md                    COMMITTED and public (D-013): the maintainer's instructions for Claude sessions in this
 │                                repo. Current rules only: how to work, decisions as rules citing their D-numbers,
 │                                design rules, release process, server quirks. Under 200 lines (Claude Code memory docs).
@@ -51,7 +54,9 @@ cityskills/
 │                                The Socrata entry is named `socrata`, matching the registry's handoff text ("the
 │                                `socrata` MCP"), and has NO env block: DATA_PORTAL_URL is left unset, so there's no
 │                                default portal and every call must name its portal with `domain` (D-015).
-│                                Users who want their own Socrata token add it themselves (see note 8)
+│                                Users who want their own Socrata token add it themselves (see note 8).
+│                                It also loads both servers in the maintainer's own sessions in this repo, which is how
+│                                the skills are tested, so it stays at the root
 │
 ├── README.md                    The landing page: the ESSENTIALS only, with links to INSTALL.md and ADAPTING.md.
 │                                Sections: what the set is and that it works as one set (naming both servers, with links);
@@ -63,45 +68,63 @@ cityskills/
 │                                privacy (search terms leave your machine); credits and licenses (BetaNYC registry and
 │                                its CC BY-SA 4.0 data, npstorey's server under MIT, the set's own license).
 │                                THE ONLY FILE THAT HOLDS THE REAL RELEASE TAG: every other doc writes <tag> and says
-│                                "use the tag shown in the README", so a release updates the tag in one place
+│                                "use the tag shown in the README", so a release updates the tag in one place.
+│                                Images come from images/ with relative links (D-019). Until v1 ships, it says the set
+│                                is pre-release and not ready to install, and has no install command
 ├── INSTALL.md                   The full install guide (exists as a draft; its header comment lists what's left to do).
 │                                Sections: before you start (review before installing; where agents keep skills, the one
-│                                allowed hint); copy the skills (npx and git, both with <tag>); add the MCP servers
-│                                (merging into an existing .mcp.json; other agents use the same values); using your own
-│                                Socrata app token (optional); commit; check it works; set up your profile; install for
+│                                allowed hint); copy the skills (npx `add …@<tag> --copy` only, D-022, and git, both
+│                                with <tag>); add the MCP servers (merging into an existing .mcp.json; other agents use
+│                                the same values); using your own Socrata app token (optional); commit; check it works;
+│                                create cityskills-profile.md at your project root (optional, D-021); install for
 │                                yourself in every project; not supported (Claude.ai and web chat apps).
 │                                Covers GETTING SET UP only; adding skills and updating live in ADAPTING.md
 ├── ADAPTING.md                  For users, LIVING WITH THE SKILLS after install: writing their own skills on the two
-│                                servers (from templates/skill/, listed in profile.md, never the cityskills- prefix), editing
-│                                ours, the ownership rule, updating to a new version (the step-by-step process, moved
-│                                here from the install guide), and the VERSIONING PROMISE (what major/minor/patch mean
-│                                for custom skills; the "Affects custom skills" and "Action required" sections)
-├── AGENTS.md                    For agents that don't read SKILL.md on their own: "start with skills/cityskills-core/SKILL.md"
+│                                servers (scaffolded from the hub's assets/ templates, never the cityskills- prefix; each
+│                                declares its place in its comes-after / goes-to section, with no registration anywhere),
+│                                editing ours or copying one to a name without the prefix to own it outright, the
+│                                ownership rule, updating to a new version (the step-by-step process, moved here from
+│                                the install guide: re-run npx at the new tag, or re-copy with git), opening with the
+│                                warning: updating replaces every cityskills-* folder, commit first, put edits back from
+│                                git diff; no git tutorials (D-022), and the VERSIONING PROMISE (what major/minor/patch
+│                                mean for custom skills; the "Affects custom skills" and "Action required" sections)
+├── AGENTS.md                    A fallback INDEX (D-023) for tools that don't load SKILL.md on their own and are working
+│                                from this repo (a clone or the GitHub URL). Never copied into users' projects. Says
+│                                "read skills/cityskills-core/SKILL.md first", then a table: skill / when to use /
+│                                link to its SKILL.md. One row per skill (note 3, item 12)
 ├── CHANGELOG.md                 One version for the set; includes a section on changes that affect users' own skills
 ├── LICENSE                      MIT, Copyright (c) 2026 David White (D-017). A copy also goes in the hub, because the root
 │                                file isn't copied. Files quoting BetaNYC registry content stay CC BY-SA 4.0 and get their
 │                                own LICENSE.txt with the credit, in that skill's folder
-│
-├── templates/
-│   └── skill/                   Starter kit for users' own skills. NOT inside skills/, so it is never installed
-│       ├── SKILL.template.md    Not named SKILL.md, so no tool mistakes it for a skill. Fixed parts are filled in:
-│       │                        frontmatter, "read the cityskills-core skill first", pointer to mcp-tools.md,
-│       │                        comes-after / goes-to section
-│       └── README.template.md   Starter README for users' own skills (what it does, what it needs, credits). Not named
-│                                README.md, so GitHub doesn't display it as this folder's own README
+├── images/                      Images for the ROOT README only (D-019). Outside skills/, so never copied to users.
+│                                Referenced with relative links, so they render at any tag. Images in a skill's README
+│                                would have to live in that skill's folder and be copied to every user, so v1 has none
 │
 ├── skills/                      SKILL FOLDERS ONLY: users copy everything in here, so nothing else belongs here
 │   │
 │   ├── cityskills-core/         The hub. Every other skill depends on it
-│   │   ├── SKILL.md             Entry point: the workflow map (our skills + the skills listed in the user's profile),
-│   │   │                        the rules for using the MCP servers, where the profile is
+│   │   ├── SKILL.md             Entry point: the workflow map (the set's own skills; users' skills declare their place
+│   │   │                        in their own comes-after / goes-to sections), the rules for using the MCP servers,
+│   │   │                        reading the profile (cityskills-profile.md at the project root, if present; continue
+│   │   │                        with defaults if not and offer to create it; NEVER put its contents into a server
+│   │   │                        query), and adding a skill (scaffold it from assets/)
 │   │   ├── README.md            For PEOPLE, not agents (see note 9): what the hub is and why every other skill needs it,
-│   │   │                        how to set up profile.md, the ownership rule (which files updates replace), link to
-│   │   │                        ADAPTING.md. GitHub shows it when someone opens the folder
+│   │   │                        how to set up cityskills-profile.md at the project root, the ownership rule (which files
+│   │   │                        updates replace), link to ADAPTING.md. GitHub shows it when someone opens the folder
 │   │   ├── LICENSE              Travels with the copied skills
 │   │   ├── VERSION              The one place the set's version lives (e.g. 1.2.0)
-│   │   ├── profile.example.md   THE one template. Users copy it to profile.md in this same folder.
-│   │   │                        Sections: the user's context + "my skills" (each added skill and where it fits)
+│   │   ├── assets/
+│   │   │   ├── profile.example.md   THE profile template (D-021). Users copy it to cityskills-profile.md at their
+│   │   │   │                        PROJECT ROOT, not in the skills folder, where no update can touch it. Holds the
+│   │   │   │                        user's organization or project goals; no "my skills" section. Tells users it stays
+│   │   │   │                        on their machine but shapes what agents search for, and that a pointer to their
+│   │   │   │                        own CLAUDE.md or AGENTS.md is enough if they already describe this there
+│   │   │   ├── SKILL.template.md    Starter for users' own skills (D-020). Not named SKILL.md, so no tool mistakes it
+│   │   │   │                        for a skill. Fixed parts filled in: frontmatter, "read the cityskills-core skill
+│   │   │   │                        first", pointer to mcp-tools.md, comes-after / goes-to section. The hub points
+│   │   │   │                        agents here when a user asks to add a skill
+│   │   │   └── README.template.md   Starter README for users' own skills (what it does, what it needs, credits). Not
+│   │   │                            named README.md, so GitHub doesn't show it as this folder's README
 │   │   └── references/
 │   │       ├── mcp-tools.md     The ONLY file that names MCP tools. Starts with which server to use for what,
 │   │       │                    then every tool on both servers (parameters, return fields, quirks),
@@ -165,11 +188,11 @@ Copying the skills into the user's project solves all four. What's lost: Claude 
 | Owned by the user | Owned by you, the author (replaced on update) |
 |---|---|
 | Their own skill folders (anything without the `cityskills-` prefix) | Every `cityskills-*` folder, including the hub |
-| `skills/cityskills-core/profile.md` (gitignored in your repo, so never shipped) | `.mcp.json` entries for the two servers |
+| `cityskills-profile.md` at their project root (D-021; gitignored in your repo, so never shipped) | `.mcp.json` entries for the two servers |
 
 - **An update replaces only your files.** Users' folders are never touched, because `cp` writes only to folders with your names and never deletes.
-- **Users list their own skills in their profile**, not in the hub. The hub reads the profile and adds those skills to its workflow map.
-- **Users may edit your files.** If they do, they reconcile those edits with `git diff` on each update. ADAPTING.md says this plainly.
+- **Users' skills declare their own place** in their comes-after / goes-to sections. Nothing registers them in the hub or the profile (D-021).
+- **Users may edit your files.** If they do, they commit before each update and reconcile those edits with `git diff` afterwards, or copy the skill to a name without the prefix to own it outright. ADAPTING.md says this plainly, as a warning, without teaching git (D-022).
 - **Users must never use the `cityskills-` prefix for their own skills.** Otherwise an update could overwrite them.
 
 ### 3. Requirements for installing by clone and copy
@@ -183,8 +206,8 @@ The layout of the repo *is* the install, so check these rules by hand before eve
 5. The license travels with the skills (`skills/cityskills-core/LICENSE` and `license:` in each SKILL.md's frontmatter).
 6. The version travels with the skills (`skills/cityskills-core/VERSION`).
 7. `.mcp.json` works unchanged in another project.
-8. A filled-in `profile.md` is never committed.
-9. The user templates are named `SKILL.template.md` and `README.template.md`.
+8. A filled-in `cityskills-profile.md` is never committed.
+9. The user templates are named `SKILL.template.md` and `README.template.md`, in the hub's `assets/`.
 10. Every skill uses the `cityskills-` prefix.
 11. No symlinks anywhere in the repo, because they break when cloned on Windows.
 12. Every skill folder has a `SKILL.md` and a `README.md`, and is listed in the root README, AGENTS.md and the hub's workflow map.
@@ -199,13 +222,13 @@ Users' skills depend on some of your files, so changing them can break users' sk
 - `skills/cityskills-core/SKILL.md`: how the workflow map and profile are read
 - `references/handoff.md`
 - `references/mcp-tools.md`
-- `profile.example.md`: section names and fields
+- `assets/profile.example.md`: section names and fields
 
 Changes to these follow the versioning promise in ADAPTING.md and are listed under "Affects custom skills" in the CHANGELOG. The release steps live in the committed `CLAUDE.md` (D-013), so they're public without being a separate guide. Add a fuller maintainer guide only if a co-maintainer joins or organizations start maintaining forks.
 
 ### 5. How the skills work together
 
-- The hub's SKILL.md holds the workflow map. It covers your skills plus the skills listed in the profile.
+- The hub's SKILL.md holds the workflow map. It covers the set's own skills; users' skills declare their place in their own comes-after / goes-to sections (D-021).
 - Every skill opens by sending the agent to the hub and ends with comes-after / goes-to.
 - `handoff.md` defines the format results take between skills.
 - MCP tool names appear only in `mcp-tools.md` (checked by hand before release; see note 3).
@@ -274,4 +297,4 @@ Rules:
 - **Only include the optional folders you need.** An empty `scripts/` or `assets/` folder tells users nothing.
 - **Everything in a skill folder is copied to users**, because there's no build step. Nothing for development only (tests, scratch files) belongs there.
 - **The READMEs in `cityskills-*` folders belong to you**, like every other file there, and are replaced on update. Users who want notes on their own skills write a README in those skills' folders.
-- **`templates/skill/` gets a `README.template.md`** next to `SKILL.template.md`, so users' own skills follow the same pattern. It isn't named README.md, so GitHub doesn't show it as the template folder's README.
+- **The hub's `assets/` holds a `README.template.md`** next to `SKILL.template.md` (D-020), so users' own skills follow the same pattern. It isn't named README.md, so GitHub doesn't show it as the folder's README.
