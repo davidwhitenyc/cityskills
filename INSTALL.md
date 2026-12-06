@@ -51,12 +51,12 @@ Copy every folder, because the skills depend on `cityskills-core`. You can delet
 
 ### 2. Add the MCP servers
 
-Add the two servers to your agent's MCP settings, using the exact values in our [`.mcp.json`](.mcp.json): command, arguments and pinned versions.
+Add the two servers to your agent's MCP settings, using the exact values in my [`.mcp.json`](.mcp.json): command, arguments and pinned versions.
 
-- **If your agent reads a project `.mcp.json`:** copy ours into your project root. If you already have one, add our two entries to its `"mcpServers"` block instead of overwriting it.
+- **If your agent reads a project `.mcp.json`:** copy mine into your project root. If you already have one, add my two entries to its `"mcpServers"` block instead of overwriting it.
 - **Otherwise:** enter the same values wherever your agent keeps MCP settings (see its docs). Each server's README also explains its setup.
 
-Our `.mcp.json` has no token in it and works as-is, anonymously.
+My `.mcp.json` has no token in it and works as-is, anonymously.
 
 ### Using your own Socrata app token (optional)
 
@@ -64,7 +64,7 @@ Without a token, Socrata portals apply a stricter anonymous rate limit. With one
 
 1. **Get a token.** Sign in to a Socrata portal (e.g. data.cityofnewyork.us) and create a free app token in your account's developer settings.
 2. **Store it in an environment variable** named `SOCRATA_APP_TOKEN`, e.g. in your shell profile.
-3. **Add an `env` block with `SOCRATA_APP_TOKEN` to the `socrata` server** in your MCP settings (our entry has no `env` block). Point it at the environment variable, using your agent's syntax for that (see its docs).
+3. **Add an `env` block with `SOCRATA_APP_TOKEN` to the `socrata` server** in your MCP settings (my entry has no `env` block). Point it at the environment variable, using your agent's syntax for that (see its docs).
 4. **Never write the token itself into a file you commit**, such as a project `.mcp.json`. If your agent can't refer to environment variables in project settings, add the Socrata server to your **user-level** MCP settings instead, which aren't committed.
 
 Things to know:
@@ -97,7 +97,7 @@ Same steps, but copy into your agent's **personal** skills folder (with npx, add
 ## Adapting and updating
 
 - **Updating replaces every `cityskills-*` folder.** Commit your work first. Updates are never automatic; the full steps are in [ADAPTING.md](ADAPTING.md).
-- **To add your own skills or change ours**, see [ADAPTING.md](ADAPTING.md). Never start your own skill names with `cityskills-`, or an update could overwrite them.
+- **To add your own skills or change mine**, see [ADAPTING.md](ADAPTING.md). Never start your own skill names with `cityskills-`, or an update could overwrite them.
 
 ## Not supported
 

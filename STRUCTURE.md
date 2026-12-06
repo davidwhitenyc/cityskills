@@ -86,7 +86,7 @@ cityskills/
 ├── ADAPTING.md                  For users, LIVING WITH THE SKILLS after install: writing their own skills on the two
 │                                servers (scaffolded from the hub's assets/ templates, never the cityskills- prefix; each
 │                                declares its place in its comes-after / goes-to section, with no registration anywhere),
-│                                editing ours or copying one to a name without the prefix to own it outright, the
+│                                editing the cityskills-* skills or copying one to a name without the prefix to own it outright, the
 │                                ownership rule, updating to a new version (the step-by-step process, moved here from
 │                                the install guide: re-run npx at the new tag, or re-copy with git), opening with the
 │                                warning: updating replaces every cityskills-* folder, commit first, put edits back from
@@ -194,14 +194,14 @@ Copying the skills into the user's project solves all four. What's lost: Claude 
 
 ### 2. The ownership rule
 
-| Owned by the user | Owned by you, the author (replaced on update) |
+| Owned by the user | Owned by me, the author (replaced on update) |
 |---|---|
 | Their own skill folders (anything without the `cityskills-` prefix) | Every `cityskills-*` folder, including the hub |
-| `cityskills-profile.md` at their project root (D-021; gitignored in your repo, so never shipped) | `.mcp.json` entries for the two servers |
+| `cityskills-profile.md` at their project root (D-021; gitignored in my repo, so never shipped) | `.mcp.json` entries for the two servers |
 
-- **An update replaces only your files.** Users' folders are never touched, because `cp` writes only to folders with your names and never deletes.
+- **An update replaces only my files.** Users' folders are never touched, because `cp` writes only to folders with my names and never deletes.
 - **Users' skills declare their own place** in their comes-after / goes-to sections. Nothing registers them in the hub or the profile (D-021).
-- **Users may edit your files.** If they do, they commit before each update and reconcile those edits with `git diff` afterwards, or copy the skill to a name without the prefix to own it outright. ADAPTING.md says this plainly, as a warning, without teaching git (D-022).
+- **Users may edit my files.** If they do, they commit before each update and reconcile those edits with `git diff` afterwards, or copy the skill to a name without the prefix to own it outright. ADAPTING.md says this plainly, as a warning, without teaching git (D-022).
 - **Users must never use the `cityskills-` prefix for their own skills.** Otherwise an update could overwrite them.
 
 ### 3. Requirements for installing by clone and copy
@@ -226,7 +226,7 @@ A quick manual install test before tagging: copy `skills/*` into an empty projec
 
 ### 4. Contract files
 
-Users' skills depend on some of your files, so changing them can break users' skills even though no user file changed:
+Users' skills depend on some of my files, so changing them can break users' skills even though no user file changed:
 
 - `skills/cityskills-core/SKILL.md`: how the workflow map and profile are read
 - `references/handoff.md`
@@ -303,7 +303,7 @@ Rules:
 
 - **SKILL.md is for agents; README.md is for people.** The same split as the layout exemplar, https://github.com/holtzy/dataviz-skills. Instructions never go in the README, and credits or promotion never go in SKILL.md.
 - **File references stay one level deep** from SKILL.md, using relative paths from the skill root (spec). The one exception is the `../cityskills-core/` link to the hub.
-- **Only include the optional folders you need.** An empty `scripts/` or `assets/` folder tells users nothing.
+- **Only include the optional folders a skill needs.** An empty `scripts/` or `assets/` folder tells users nothing.
 - **Everything in a skill folder is copied to users**, because there's no build step. Nothing for development only (tests, scratch files) belongs there.
-- **The READMEs in `cityskills-*` folders belong to you**, like every other file there, and are replaced on update. Users who want notes on their own skills write a README in those skills' folders.
+- **The READMEs in `cityskills-*` folders belong to me**, like every other file there, and are replaced on update. Users who want notes on their own skills write a README in those skills' folders.
 - **The hub's `assets/` holds a `README.template.md`** next to `SKILL.template.md` (D-020), so users' own skills follow the same pattern. It isn't named README.md, so GitHub doesn't show it as the folder's README.

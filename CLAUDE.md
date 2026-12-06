@@ -124,7 +124,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - `get_data` with `type: "metrics"` fetches its row count without the token.
 - A token made only of spaces is sent as-is, because it isn't trimmed.
 - The registry's index is a harvested snapshot. Confirm freshness live through Socrata.
-- No default portal (D-015): pass `domain` on every `get_data` call, or a `dataset:<host>:<id>` ID to `fetch`. `search` is refused; use `get_data` with `type: "catalog"` and a `domain`, or the registry's `search_datasets`. Explain in `mcp-tools.md` why our config differs from the server README's NYC example.
+- No default portal (D-015): pass `domain` on every `get_data` call, or a `dataset:<host>:<id>` ID to `fetch`. `search` is refused; use `get_data` with `type: "catalog"` and a `domain`, or the registry's `search_datasets`. Explain in `mcp-tools.md` why my config differs from the server README's NYC example.
 - Registry → Socrata handoff: `search_datasets` with `detail: "full"` and `how_to_query` give the domain and 4x4 for "the `socrata` MCP"; results carry `query_with`.
 - ArcGIS results can't be queried by any MCP yet; the registry returns the FeatureServer URL. `mcp-tools.md` needs a rule for them.
 
