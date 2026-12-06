@@ -149,3 +149,4 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 - Named the project cityskills, also used as the skill prefix (D-018).
 - Created the public GitHub repo and pushed the first commit. Drafted the road to v1 in "Now".
 - Reviewed the file tree against the copy-install model and the exemplar's README and AGENTS.md. Added `images/` (D-019); moved the templates and profile example into the hub's `assets/` (D-020); redefined the profile and moved it to the project root (D-021); narrowed npx to installing (D-022); kept AGENTS.md as an index (D-023).
+- Compared the maintainer's repo with a user's installed project. The hub README is the only doc for people that reaches users, so it carries the update reminder and links to ADAPTING.md on `main`. Corrected the `.mcp.json` note: skills don't load in this repo, so testing needs a separate test project.

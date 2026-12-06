@@ -55,8 +55,10 @@ cityskills/
 │                                `socrata` MCP"), and has NO env block: DATA_PORTAL_URL is left unset, so there's no
 │                                default portal and every call must name its portal with `domain` (D-015).
 │                                Users who want their own Socrata token add it themselves (see note 8).
-│                                It also loads both servers in the maintainer's own sessions in this repo, which is how
-│                                the skills are tested, so it stays at the root
+│                                It also loads both servers in the maintainer's own sessions in this repo, for trying
+│                                tools directly, so it stays at the root. The skills themselves don't load here (agents
+│                                don't read skills/): testing them needs a separate test project, outside this repo,
+│                                with skills/* copied into its skills folder
 │
 ├── README.md                    The landing page: the ESSENTIALS only, with links to INSTALL.md and ADAPTING.md.
 │                                Sections: what the set is and that it works as one set (naming both servers, with links);
@@ -110,7 +112,12 @@ cityskills/
 │   │   │                        query), and adding a skill (scaffold it from assets/)
 │   │   ├── README.md            For PEOPLE, not agents (see note 9): what the hub is and why every other skill needs it,
 │   │   │                        how to set up cityskills-profile.md at the project root, the ownership rule (which files
-│   │   │                        updates replace), link to ADAPTING.md. GitHub shows it when someone opens the folder
+│   │   │                        updates replace), a short update reminder (commit before updating; updating replaces
+│   │   │                        every cityskills-* folder), and a link to ADAPTING.md. It is the ONLY doc for people
+│   │   │                        that reaches users' projects, so the reminder must live here. The link is a full GitHub
+│   │   │                        URL to ADAPTING.md on main (a relative link would leave skills/; a tag would be a
+│   │   │                        second place holding the real tag, against D-011). GitHub shows it when someone opens
+│   │   │                        the folder
 │   │   ├── LICENSE              Travels with the copied skills
 │   │   ├── VERSION              The one place the set's version lives (e.g. 1.2.0)
 │   │   ├── assets/
