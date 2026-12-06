@@ -63,7 +63,7 @@ cityskills/
 ├── README.md                    The landing page: the ESSENTIALS only, with links to INSTALL.md and ADAPTING.md.
 │                                Sections: what the set is and that it works as one set (naming both servers, with links);
 │                                available skills (one line each, linking to each skill folder's README, hub first);
-│                                requirements in one line (Node 22+, an agent that supports Agent Skills and MCP);
+│                                requirements in one line (Node 22.16+, an agent that supports Agent Skills and MCP);
 │                                quick install: the npx command pinned to the CURRENT TAG, plus "add both servers using
 │                                the values in .mcp.json" and "works without a Socrata token";
 │                                "Full instructions: INSTALL.md"; "Adapting and updating: ADAPTING.md";

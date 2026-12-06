@@ -29,7 +29,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 
 | Server | Role | Notes |
 |---|---|---|
-| [BetaNYC ny-data-registry-mcp](https://github.com/BetaNYC/ny-data-registry-mcp) | Discovery across 224 NY data portals, from a harvested metadata index | v0.4.0 · local stdio via npx · no key · registry data CC BY-SA 4.0 · tools include `find_sources`, `list_sources_for_place`, `how_to_query`, `check_source`, `registry_info`, `search_datasets`, `list_topics`, `get_dataset_columns`, `find_joinable`, `whats_new`, `whats_changed`, `about_betanyc`, `about_data` |
+| [BetaNYC ny-data-registry-mcp](https://github.com/BetaNYC/ny-data-registry-mcp) | Discovery across 224 NY data portals, from a harvested metadata index | v0.4.0 · `npx -y @betanyc/ny-data-registry-mcp@0.4.0` · Node 22.16+ · named `ny-data-registry-mcp` in `.mcp.json` · no key · registry data CC BY-SA 4.0 · tools include `find_sources`, `list_sources_for_place`, `how_to_query`, `check_source`, `registry_info`, `search_datasets`, `list_topics`, `get_dataset_columns`, `find_joinable`, `whats_new`, `whats_changed`, `about_betanyc`, `about_data` |
 | [npstorey socrata-mcp-server](https://github.com/npstorey/socrata-mcp-server) | Live metadata, metrics and SoQL queries on Socrata portals | v0.9.2 · MIT · `npx socrata-mcp-server --stdio` · Node 22+ · tools `get_data` (`type`: catalog / metadata / query / metrics), `search`, `fetch` · named `socrata` in `.mcp.json`, no `env` block (D-015) · optional `SOCRATA_APP_TOKEN` |
 
 ## Decisions in force (reasoning in DEVLOG.md)
@@ -124,6 +124,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - `get_data` with `type: "metrics"` fetches its row count without the token.
 - A token made only of spaces is sent as-is, because it isn't trimmed.
 - The registry's index is a harvested snapshot. Confirm freshness live through Socrata.
+- The registry downloads its index (~19 MB, ~110 MB unzipped) to `~/.cache/betanyc/ny-data-registry/` on first start and refreshes it from BetaNYC's nightly build when it's over 5 days old. Pinning the package version doesn't pin the index, so search results can differ between users on the same cityskills version.
 - No default portal (D-015): pass `domain` on every `get_data` call, or a `dataset:<host>:<id>` ID to `fetch`. `search` is refused; use `get_data` with `type: "catalog"` and a `domain`, or the registry's `search_datasets`. Explain in `mcp-tools.md` why my config differs from the server README's NYC example.
 - Registry → Socrata handoff: `search_datasets` with `detail: "full"` and `how_to_query` give the domain and 4x4 for "the `socrata` MCP"; results carry `query_with`.
 - ArcGIS results can't be queried by any MCP yet; the registry returns the FeatureServer URL. `mcp-tools.md` needs a rule for them.

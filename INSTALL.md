@@ -17,7 +17,8 @@ Wherever this guide says `<tag>`, use the release tag shown in the [README](READ
 
 ## Before you start
 
-- **Node.js 22 or newer.** Both servers run locally through `npx`.
+- **Node.js 22.16 or newer.** Both servers run locally through `npx`; the registry server needs 22.16 for its built-in search.
+- **About 130 MB of disk space.** On first start, the registry server downloads its dataset index (about 19 MB, 110 MB unzipped) to `~/.cache/betanyc/ny-data-registry/`, and refreshes it every few days. It also saves search results as CSV files there.
 - **A Socrata app token is optional.** Everything works without one; the only difference is a lower rate limit. See [Using your own Socrata app token](#using-your-own-socrata-app-token-optional).
 - **Review before installing.** Skills steer your agent, and the two servers are third-party code that runs on your machine. Read `skills/` and `.mcp.json` at the release tag first.
 - **Know your agent's skills folder.** Claude Code reads `.claude/skills/`; many other agents read `.agents/skills/`. Check your agent's docs if unsure.
