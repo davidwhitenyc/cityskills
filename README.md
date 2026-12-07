@@ -6,6 +6,8 @@ By **David White** · [david.white@changemakerdata.nyc](mailto:david.white@chang
 
 Agent skills for New York City open data, built on two MCP servers: [BetaNYC's ny-data-registry-mcp](https://github.com/BetaNYC/ny-data-registry-mcp), which finds datasets across New York's data portals, and [socrata-mcp-server](https://github.com/npstorey/socrata-mcp-server), which reads live metadata and runs queries on Socrata portals.
 
+Made for organizers, advocates and data teams working for civic change, from community groups to unions and nonprofits. The skills help them use public data to strengthen their communities and tell the story of the data to the public, stakeholders and officials.
+
 Each skill is a `SKILL.md` file in the open Agent Skills format, usable by any agent that supports skills and MCP. You copy them into your project, where they belong to you: use them as they are, adapt them, or add your own alongside them.
 
 > **Not released yet.** cityskills is in development and not ready to install. Setup instructions will appear here when v1.0.0 is tagged.

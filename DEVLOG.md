@@ -11,7 +11,8 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
-2. **Author's decisions** (block steps 4–6): what the skills are (names, count, purpose); Claude.ai support (provisionally out). Scope decided: NYC only (D-025).
+2. **Author's decisions** (block steps 4–6): what the skills are (names, count, purpose); Claude.ai support (provisionally out). Scope decided: NYC only (D-025). Audience decided (D-026).
+   - Still to decide, in order: how the skills connect; profile fields; server rules for the hub (including rules for combining public data with an organization's own data, for public data that names individuals, and for requests about places outside NYC); pre-release tag and VERSION; hero image (single, or light and dark).
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
@@ -23,6 +24,12 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-026 · Audience: people doing data work for civic change · 2026-12-06 · Accepted
+**Context:** the skills' purpose, tone and profile fields depend on who uses them. Using them requires a coding agent with MCP and Node 22.16+, which sets a technical floor.
+**Decision:** cityskills is for people doing data work for civic change: data staff, analysts, organizers, advocates and trainers at community groups, advocacy organizations, nonprofits, unions and the vendors who support them, who use public data to understand their communities, plan their work and tell the story of the data to the public, stakeholders and officials. Technical skill varies across this group, so the skills must serve experienced data staff and less technical users alike. The skills are nonpartisan: they work only with public data and take no side.
+**Rejected:** a general open-data audience (journalists, researchers, the public), because a focused audience lets the skills speak to real practitioner tasks.
+**Consequences:** the setup (coding agent, MCP, Node) suits data staff more than organizers; less technical users will often depend on a data person to install it. The profile's organization and project goals may be confidential, which raises the stakes of D-021's privacy rule.
 
 ### D-025 · Scope: New York City only · 2026-12-06 · Accepted
 **Context:** both servers are statewide: the registry covers all 224 New York portals, and the Socrata server works on any portal named with `domain`. Scope therefore decides where the skills carry place-specific knowledge (identifiers, boundaries, agencies, portal quirks) and what is tested before each release, not what the tools can reach.
@@ -167,3 +174,4 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 - Drafted ADAPTING.md and switched the docs to a singular author voice. Wrote AGENTS.md (D-023) with the hub's row, a pointer to `.mcp.json`, and a one-line pointer to CLAUDE.md for agents maintaining the repo (a pointer, not a second rule file, so within D-023).
 - Added CHANGELOG.md (no entries until 1.0.0). Wrote `.mcp.json` after launching both servers with the pinned commands and listing their tools (registry 0.4.0: all 13 tools; socrata 0.9.2: `get_data`, `search`, `fetch`). The registry entry is named `ny-data-registry-mcp`, matching BetaNYC's README; renaming it after v1 would break users' setups. Found that the registry needs Node 22.16+ and downloads a nightly-refreshed index to `~/.cache`, so the pinned version doesn't pin the data; updated the docs and server quirks.
 - Listed the remaining author decisions in dependency order: scope, audience, the skills, how they connect, profile fields, server rules, Claude.ai, pre-release, hero image. Decided scope: NYC only, defined by subject rather than portal (D-025).
+- Decided the audience: people doing data work for civic change, with varied technical skill; the skills are nonpartisan (D-026). Rewrote the README's audience lines in neutral terms.
