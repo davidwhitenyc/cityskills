@@ -7,7 +7,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 ## Now
 
-**Focus:** the author's decisions are made and the root files are drafted. Next: the server tool check (step 3), then the hub's files (step 4).
+**Focus:** the decisions are made, the root files are drafted and the hub is complete. Next: the three skills (step 5), starting with wonderings.
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
@@ -15,7 +15,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 3. **Verification** (not blocked; can run now):
    - ~~Full tool parameter schemas for both servers from source, including what `how_to_query` returns.~~ Done 2026-12-06.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
-4. **Hub and contract files**, in drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → in the hub's `assets/`: `profile.example.md`, `notes.example.md`, `SKILL.template.md`, `README.template.md` → the hub's README.md and LICENSE copy. Done already: `.mcp.json`, VERSION (`0.0.0`).
+4. ~~**Hub and contract files**~~ Done 2026-12-06. In drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → in the hub's `assets/`: `profile.example.md`, `notes.example.md`, `SKILL.template.md`, `README.template.md` → the hub's README.md and LICENSE copy. Done already: `.mcp.json`, VERSION (`0.0.0`).
 5. **The skills:** SKILL.md and README.md for `cityskills-wonderings`, `cityskills-missingness` and `cityskills-framing`.
 6. **Root docs:** drafted: README.md, INSTALL.md, ADAPTING.md, AGENTS.md, CHANGELOG.md. Still to finish: their TODOs (example prompts, Socrata token steps, template and handoff details), skill links and AGENTS.md rows once the skills exist, and the hero image.
 7. **Release v1.0.0:** pre-release checklist (STRUCTURE.md note 3), manual install test, trial requests, tag, `gh release create`.
@@ -263,3 +263,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Wrote `references/mcp-tools.md` from the schema check: which server for what, every tool on both servers, common sequences, and what counts as a search term (free text sent to a server must come from "Search terms"; public identifiers such as domains, dataset IDs, topics, NYC place names and dates need not).
 - Wrote `references/handoff.md`: the notes file's five sections and who writes each, numbered questions (Q1, Q2…) that tie the sections together, the Search terms rules, Data map lines that carry their own citation, and where users' skills add sections. The Data map's status values are left to the missingness skill's design.
 - Wrote the hub's four assets: `profile.example.md` (the six D-029 headings), `notes.example.md` (the five D-028 headings), `SKILL.template.md` and `README.template.md`. Guidance sits in comments, so an unfilled section can't be mistaken for real content.
+- Wrote the hub's README.md (for people: the two project-root files, ownership, the update reminder, the ADAPTING.md link) and copied LICENSE into the hub. The hub is complete.
