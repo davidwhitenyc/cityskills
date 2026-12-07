@@ -13,11 +13,11 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
 2. ~~**Author's decisions.**~~ Done 2026-12-06. Decided: chat apps out of scope (D-031); scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029); server rules for the hub (D-030); no pre-release, VERSION 0.0.0 until 1.0.0 (D-032); hero image, one opaque PNG (D-033). All listed author decisions are made.
 3. **Verification** (not blocked; can run now):
-   - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
+   - Full tool parameter schemas for both servers from source, including what `how_to_query` returns. (Both servers' launch commands and tool names are already verified.)
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
-4. **Hub and contract files**, in drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → the profile example and templates in the hub's `assets/` → `.mcp.json` → ADAPTING.md (with the versioning promise). Plus the hub's LICENSE copy and VERSION.
-5. **The skills:** SKILL.md and README.md for each `cityskills-<name>`.
-6. **Root docs:** README.md, INSTALL.md (finish the draft), AGENTS.md, CHANGELOG.md.
+4. **Hub and contract files**, in drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → in the hub's `assets/`: `profile.example.md`, `notes.example.md`, `SKILL.template.md`, `README.template.md` → the hub's README.md and LICENSE copy. Done already: `.mcp.json`, VERSION (`0.0.0`).
+5. **The skills:** SKILL.md and README.md for `cityskills-wonderings`, `cityskills-missingness` and `cityskills-framing`.
+6. **Root docs:** drafted: README.md, INSTALL.md, ADAPTING.md, AGENTS.md, CHANGELOG.md. Still to finish: their TODOs (example prompts, Socrata token steps, template and handoff details), skill links and AGENTS.md rows once the skills exist, and the hero image.
 7. **Release v1.0.0:** pre-release checklist (STRUCTURE.md note 3), manual install test, trial requests, tag, `gh release create`.
 
 ## Decisions
