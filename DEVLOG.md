@@ -7,7 +7,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 ## Now
 
-**Focus:** the hub and all four skills are written. Next: finish the root docs' TODOs (step 6), then the release checks (step 7).
+**Focus:** everything is written and the pre-release checks pass. Waiting on the hero image before the v1.0.0 release; the desktop check and live trial requests are deferred.
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
@@ -18,7 +18,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 4. ~~**Hub and contract files**~~ Done 2026-12-06. In drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → in the hub's `assets/`: `profile.example.md`, `notes.example.md`, `SKILL.template.md`, `README.template.md` → the hub's README.md and LICENSE copy. Done already: `.mcp.json`, VERSION (`0.0.0`).
 5. ~~**The skills:**~~ Done 2026-12-06: `cityskills-wonderings`, `cityskills-missingness`, `cityskills-data-biography` (D-035), `cityskills-framing`.
 6. **Root docs:** drafted: README.md, INSTALL.md, ADAPTING.md, AGENTS.md, CHANGELOG.md. Still to finish: add the hero image (author).
-7. **Release v1.0.0:** pre-release checklist (STRUCTURE.md note 3), manual install test, trial requests, tag, `gh release create`.
+7. **Release v1.0.0:** done 2026-12-06: pre-release checklist, copy-install test, npx install from the commit SHA. Deferred: the desktop coding-mode check (D-031) and trial requests with a live agent. Waiting on: the hero image; only then bump VERSION to 1.0.0, write the CHANGELOG entry, tag, `gh release create`, and add the real tag and setup steps to the README.
 
 **After v1 (not blocking the release):**
 - Consider adding some of the six other BetaNYC servers the registry hands off to (D-034): NYC311 (`@betanyc/nyc-311-mcp`), NYC Council (`@betanyc/nyc-council-mcp`), NYS Senate (`@betanyc/nys-openlegislation-mcp`), NYC Comptroller (`@betanyc/nyc-checkbook-mcp`), NYC City Record (`@betanyc/nyc-record-mcp`) and MTA (`mta-mcp`). Each needs checking (package, version, keys, licence) and adds setup and testing; each addition is a minor release.
@@ -276,3 +276,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Wrote `cityskills-framing` (SKILL.md and README.md): reviews a draft or writes from the findings, in any form of data story; seven principles led by accuracy first (facts, numbers and harms never changed or softened). Its guidance is drawn from widely shared strengths-based practice, person-first language, naming systems rather than blaming individuals, and *Data Feminism*; SKILL.md avoids Asset-Framing's wording, which stays only in the README's credit and trademark notice. All four skills are written.
 - Rewrote the README in the author's voice (human stakes first, an inviting audience line, specific credits and thanks, a closing invitation), still neutral; linked the skill names. Added one example request per skill to INSTALL.md, removed ADAPTING.md's resolved TODOs, and refreshed the status lines in STRUCTURE.md and CLAUDE.md. Checking the Socrata token steps against Socrata's docs is still open (the fetch was blocked).
 - Verified INSTALL.md's Socrata token section against https://dev.socrata.com/docs/app-tokens.html: the rate-limit description holds (shared IP pool without a token; "we do not throttle API requests that are using an application token, unless … abusive or malicious"), and `X-App-Token` is the preferred method. "Free" and "developer settings" weren't on the page, so step 1 now says to register in your Socrata profile and links Socrata's own "Generating an App Token" article (which refused automated fetches).
+- Ran the pre-release checks without bumping the version. Automated checks on the committed files (STRUCTURE.md note 3, frontmatter rules, D-002, privacy) all pass; the one flag, the template's `../cityskills-core/` links, is by design. Copy-install test: the committed `skills/` plus a user skill made from the templates, in an empty project; every link resolves. npx test (D-032): `npx skills add davidwhitenyc/cityskills@eae2d37 --copy -a claude-code` installed all five skills, one copy each, every file, nothing from outside `skills/`, plus `skills-lock.json`. Deferred by the author: the desktop coding-mode check (D-031) and trying live requests. Hero image size confirmed from GitHub's docs: 1280 × 640 px, under 1 MB (D-033 aims under ~500 KB).
