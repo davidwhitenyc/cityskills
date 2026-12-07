@@ -7,7 +7,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 ## Now
 
-**Focus:** the decisions are made, the root files are drafted and the hub is complete. Next: the three skills (step 5), starting with wonderings.
+**Focus:** the hub and all four skills are written. Next: finish the root docs' TODOs (step 6), then the release checks (step 7).
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
@@ -16,7 +16,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
    - ~~Full tool parameter schemas for both servers from source, including what `how_to_query` returns.~~ Done 2026-12-06.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
 4. ~~**Hub and contract files**~~ Done 2026-12-06. In drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → in the hub's `assets/`: `profile.example.md`, `notes.example.md`, `SKILL.template.md`, `README.template.md` → the hub's README.md and LICENSE copy. Done already: `.mcp.json`, VERSION (`0.0.0`).
-5. **The skills:** SKILL.md and README.md for each. Done: `cityskills-wonderings`, `cityskills-missingness`, `cityskills-data-biography` (D-035). Still to write: `cityskills-framing`.
+5. ~~**The skills:**~~ Done 2026-12-06: `cityskills-wonderings`, `cityskills-missingness`, `cityskills-data-biography` (D-035), `cityskills-framing`.
 6. **Root docs:** drafted: README.md, INSTALL.md, ADAPTING.md, AGENTS.md, CHANGELOG.md. Still to finish: their TODOs (example prompts, Socrata token steps, template and handoff details), skill links and AGENTS.md rows once the skills exist, and the hero image.
 7. **Release v1.0.0:** pre-release checklist (STRUCTURE.md note 3), manual install test, trial requests, tag, `gh release create`.
 
@@ -273,3 +273,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Wrote `cityskills-wonderings` (SKILL.md and README.md): an inquiry conversation in five moves (story, wonder, why, shape and translate, choose and hand on) that ends with exploratory data questions and approved search terms in the data's own vocabulary. Extended `handoff.md`'s question format (Why, Data question, Measure, Compare with, Likely publishers). Checked the claim that dataset search is keyword-based against the servers' source: the registry adds stems, a 32-entry synonym list and 24 topics, so the README says search "works from the words you type" and credits that help. Added a "Why" section to the README and wonderings' row to AGENTS.md.
 - Wrote `cityskills-missingness` (SKILL.md and README.md): six statuses (Available, Available elsewhere, Has gaps, Not found, and two leads: Not published, Not collected) with how sure each can be; six kinds of gap; metadata checks plus aggregate summary queries; respectful wording about absence; a single neutral mention of asking the agency or a public records request. Its README credits *Data Feminism*. `handoff.md` now lists the statuses, completing the notes file's contract.
 - Added a fourth skill, `cityskills-data-biography` (D-035). A web search found no trademark on "data biography"; We All Count's site refused automated fetches, so the author checked its course page directly (no mark). Wrote its SKILL.md and README.md, added the "Data biographies" section to the notes file, and updated the main path everywhere.
+- Wrote `cityskills-framing` (SKILL.md and README.md): reviews a draft or writes from the findings, in any form of data story; seven principles led by accuracy first (facts, numbers and harms never changed or softened). Its guidance is drawn from widely shared strengths-based practice, person-first language, naming systems rather than blaming individuals, and *Data Feminism*; SKILL.md avoids Asset-Framing's wording, which stays only in the README's credit and trademark notice. All four skills are written.

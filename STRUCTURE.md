@@ -226,13 +226,15 @@ cityskills/
 │   │   ├── SKILL.md
 │   │   └── README.md
 │   │
-│   └── cityskills-framing/      (D-027) Helps users avoid deficit framing when they report on data. Guidance is written
-│       │                        in general terms from the broad asset-based approach, not from any single proprietary
-│       │                        framework. Same layout as wonderings: SKILL.md and README.md always; optional folders
-│       │                        only when needed. Its README credits two influences: Trabian Shorters' Asset-Framing®,
-│       │                        with a line saying the skill is not affiliated with or endorsed by him or BMe
-│       │                        Community, and Data Feminism by Catherine D'Ignazio and Lauren F. Klein. Never named
-│       │                        or described as "Asset-Framing" (a registered trademark)
+│   └── cityskills-framing/      (D-027) Helps users avoid deficit framing when they report on data, in any form of data
+│       │                        story (no prescribed story structure). Guidance is written in general terms from
+│       │                        widely shared strengths-based practice, person-first language, naming systems rather
+│       │                        than blaming individuals, and Data Feminism; not from any single proprietary framework,
+│       │                        and SKILL.md never names or echoes Asset-Framing (a registered trademark). Seven
+│       │                        principles, led by accuracy first: facts, numbers and harms are never changed or
+│       │                        softened. Same layout as wonderings. Its README credits strengths-based practice and
+│       │                        Data Feminism as the basis, and Trabian Shorters' Asset-Framing® as an inspiration, with
+│       │                        a line saying the skill is not affiliated with or endorsed by him or BMe Community
 │       ├── SKILL.md
 │       └── README.md
 ```
