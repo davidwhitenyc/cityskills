@@ -64,7 +64,7 @@ What the data looks like for each question. One block per question, with one lin
 - <source or layer> · <link or server name> · <status> · <one-line note>
 ```
 
-`<status>` uses the categories defined by the missingness skill. Every line names its portal, dataset ID or link, and as-of date, so the citation rule in `../SKILL.md` can be met from the notes alone.
+`<status>` is one of the missingness skill's categories: `Available`, `Available elsewhere`, `Has gaps (<kind>)`, `Not found`, `Not published (lead)` or `Not collected (lead)`. Kinds of gap: missing years, missing places, too coarse, empty fields, withheld, not updated. Every line names its portal, dataset ID or link, and as-of date, so the citation rule in `../SKILL.md` can be met from the notes alone.
 
 ### Framing notes
 
