@@ -7,7 +7,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 ## Now
 
-**Focus:** v1.0.0 is released. Next: the deferred checks (desktop coding mode loading `.mcp.json`, D-031; live trial requests), then the "After v1" list. Fixes from those go out as patch or minor releases.
+**Focus:** v1.0.1 is released (spelling fixes only; v1.0.0 has the same content otherwise). Next: the deferred checks (desktop coding mode loading `.mcp.json`, D-031; live trial requests), then the "After v1" list. Fixes from those go out as patch or minor releases.
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
@@ -284,3 +284,5 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Release commit for v1.0.1 (patch): American spelling throughout the skills and docs (license, behavior, neighborhood, labeled), 29 wording changes in 14 files. This log's earlier entries keep their original spelling. VERSION 1.0.1, CHANGELOG entry, README tag updated.
 - Reversed that release commit before any tag was made: the author meant the spelling fixes to be committed as a patch-level change, not released. VERSION back to 1.0.0, the README back to `@v1.0.0`, the unreleased 1.0.1 CHANGELOG entry removed. The spelling fixes stay on `main` and go out with the next release.
 - The author then chose to release the spelling fixes as v1.0.1 after all, so new installs get them. Release commit (VERSION, CHANGELOG, README tag) plus a local annotated tag `v1.0.1` whose message is the CHANGELOG entry, so publishing takes two short commands: `git push --follow-tags`, then `gh release create v1.0.1 --verify-tag --notes-from-tag -t v1.0.1`.
+- **Released v1.0.1.** GitHub release https://github.com/davidwhitenyc/cityskills/releases/tag/v1.0.1, created from the annotated tag with `--notes-from-tag`; the title and the CHANGELOG entry, including its `### Fixed` heading, came through correctly on the first try.
+- Rewrote CLAUDE.md's release steps to match how v1.0.1 went out: one release commit (VERSION, CHANGELOG entry, README tag), then a local annotated tag whose message is the CHANGELOG entry (`--cleanup=verbatim` keeps the `###` headings), then two short commands for the author to publish. The README tag now goes into the release commit for every release, not only v1.0.0, so the tagged README always shows its own install command. A release happens only when the author asks for one.
