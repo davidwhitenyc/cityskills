@@ -11,7 +11,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
-2. **Author's decisions** (block steps 4–6): what the skills are (names, count, purpose); Claude.ai support (provisionally out). Scope decided: NYC only (D-025). Audience decided (D-026).
+2. **Author's decisions** (block steps 4–6): Claude.ai support (provisionally out). Decided: scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027).
    - Still to decide, in order: how the skills connect; profile fields; server rules for the hub (including rules for combining public data with an organization's own data, for public data that names individuals, and for requests about places outside NYC); pre-release tag and VERSION; hero image (single, or light and dark).
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
@@ -24,6 +24,17 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-027 · The first three skills · 2026-12-06 · Accepted
+**Context:** with scope (D-025) and audience (D-026) settled, the author defined the skills for v1.
+**Decision:** v1 has three skills besides the hub:
+- `cityskills-wonderings`: helps users frame questions about their project in a way that helps them locate data.
+- `cityskills-missingness`: shows what data is available, what data has gaps and what is absent altogether; often the story of the data is that it is absent.
+- `cityskills-framing`: helps users avoid deficit framing when they report on data. Its guidance is written in general terms, from the broad asset-based approach, not from any single proprietary framework.
+
+Querying and analysing data is left to the agent's general ability, guided by the hub's server rules; there is no querying skill in v1.
+**Rejected:** naming the third skill `asset-framing`: Asset-Framing® is a registered trademark of Trabian Shorters, and naming a public tool after it would suggest affiliation with a method he licenses.
+**Consequences:** three new folders, each with SKILL.md and README.md, plus rows in the README, AGENTS.md and the hub's workflow map. `cityskills-framing`'s README credits two influences: Trabian Shorters' Asset-Framing® (with a line saying the skill is not affiliated with or endorsed by him or BMe Community) and *Data Feminism* by Catherine D'Ignazio and Lauren F. Klein. What missingness distinguishes (e.g. not found, not published, not collected) is settled when the skill is designed. How the skills connect, and whether users can start at any of them, is decision 4.
 
 ### D-026 · Audience: people doing data work for civic change · 2026-12-06 · Accepted
 **Context:** the skills' purpose, tone and profile fields depend on who uses them. Using them requires a coding agent with MCP and Node 22.16+, which sets a technical floor.
@@ -175,3 +186,4 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 - Added CHANGELOG.md (no entries until 1.0.0). Wrote `.mcp.json` after launching both servers with the pinned commands and listing their tools (registry 0.4.0: all 13 tools; socrata 0.9.2: `get_data`, `search`, `fetch`). The registry entry is named `ny-data-registry-mcp`, matching BetaNYC's README; renaming it after v1 would break users' setups. Found that the registry needs Node 22.16+ and downloads a nightly-refreshed index to `~/.cache`, so the pinned version doesn't pin the data; updated the docs and server quirks.
 - Listed the remaining author decisions in dependency order: scope, audience, the skills, how they connect, profile fields, server rules, Claude.ai, pre-release, hero image. Decided scope: NYC only, defined by subject rather than portal (D-025).
 - Decided the audience: people doing data work for civic change, with varied technical skill; the skills are nonpartisan (D-026). Rewrote the README's audience lines in neutral terms.
+- Defined the first three skills: wonderings, missingness and framing (D-027). Checked trabianshorters.com: the term appears as "Asset-Framing®", so the third skill is named `framing` and its guidance is written from the general asset-based idea, with Shorters and *Data Feminism* credited as influences.
