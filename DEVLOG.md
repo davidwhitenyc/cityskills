@@ -234,6 +234,9 @@ Querying and analysing data is left to the agent's general ability, guided by th
 
 ## Log
 
+### 2026-12-07
+- Fixed ADAPTING.md's "What version numbers mean": its list of files custom skills depend on left out `assets/notes.example.md`, which CLAUDE.md and the 1.0.0 CHANGELOG include. Patch-level wording fix, on `main` until the next release.
+
 ### 2026-12-06
 - Reviewed both servers' source at their pinned versions (socrata-mcp-server 0.9.2, ny-data-registry-mcp 0.4.0).
   - Socrata: `DATA_PORTAL_URL` is optional. `get_data` takes a `domain` per call; `search` takes none and is refused when no default portal is set. Open: whether `.mcp.json` sets it.
