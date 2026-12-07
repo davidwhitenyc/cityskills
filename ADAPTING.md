@@ -62,4 +62,4 @@ cityskills has one version number for the whole set, in `cityskills-core/VERSION
 | **Minor** (1.1.0) | New skills, new guidance or a server version bump. Nothing you rely on breaks. |
 | **Patch** (1.0.1) | Wording fixes and corrections. Nothing changes how the skills behave. |
 
-The files your own skills depend on are `cityskills-core/SKILL.md`, `references/mcp-tools.md`, `references/handoff.md` and `assets/profile.example.md`. Changes that could break your skills are always major, and every change to these files is listed under "Affects custom skills".
+The files your own skills depend on are `cityskills-core/SKILL.md`, `references/mcp-tools.md`, `references/handoff.md`, `assets/profile.example.md` and `assets/notes.example.md`. Changes that could break your skills are always major, and every change to these files is listed under "Affects custom skills".
