@@ -122,9 +122,9 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 2. Run the pre-release checklist (`STRUCTURE.md` note 3), including the manual install test: copy `skills/*` into an empty project and confirm the links resolve.
 3. Try a few requests on the changed skills to confirm they still trigger and work.
 4. Merge to `main`.
-5. Bump `VERSION` and add the CHANGELOG entry, in one commit.
-6. `git tag vX.Y.Z && git push origin vX.Y.Z`, then `gh release create vX.Y.Z --verify-tag --title vX.Y.Z --notes-file <notes.md>`, where `<notes.md>` holds that version's CHANGELOG entry.
-7. Update the tag in README.md (the only file with the real tag; other docs say `<tag>`).
+5. Release commit: bump `VERSION`, add the CHANGELOG entry, and update the tag in README.md (the only file with the real tag; other docs say `<tag>`), all in one commit, so the tagged README shows the right install command. Only when I explicitly ask for a release.
+6. Create an annotated tag locally whose message is that version's CHANGELOG entry: `awk '/^## \[X\.Y\.Z\]/{f=1;next} /^## \[/{f=0} f' CHANGELOG.md > /tmp/tagmsg.txt && git tag -a vX.Y.Z --cleanup=verbatim -F /tmp/tagmsg.txt` (`--cleanup=verbatim` keeps the `###` headings).
+7. I publish with two short commands: `git push --follow-tags`, then `gh release create vX.Y.Z --verify-tag --notes-from-tag -t vX.Y.Z`. Keep commands handed to me short enough not to wrap when pasted.
 
 **Bumping an MCP server version.**
 
