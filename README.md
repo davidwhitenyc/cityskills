@@ -4,7 +4,6 @@
      ![cityskills: Find NYC data, know its limits, tell your story.](images/hero.png)
      and delete images/.gitkeep in the same commit. -->
 
-
 By **David White** · [david.white@changemakerdata.nyc](mailto:david.white@changemakerdata.nyc) · [changemakerdata.nyc](https://changemakerdata.nyc)
 
 **Find NYC data, know its limits, tell your story.**
@@ -16,7 +15,7 @@ cityskills is a set of skills for AI agents. It's made for organizers, advocates
 ## What it helps you do
 
 1. **Start from your questions, not from a dataset.** *Wonderings* helps you turn what you want to know about your project into questions public data can answer, and points to where that data might be.
-2. **See what's there, and what isn't.** *Missingness* shows what data is available, where it has gaps and what is absent altogether. Often the story is in what's missing.
+2. **See what's there, and what isn't.** *Missingness* shows what data is available, where it has gaps and what is absent altogether. Often the story is in what isn't there.
 3. **Tell the story without deficit framing.** *Framing* helps you report what you find without reducing communities to their problems.
 
 Use them in that order or on their own. A fourth skill, *cityskills-core*, holds the rules they share; every skill starts there.

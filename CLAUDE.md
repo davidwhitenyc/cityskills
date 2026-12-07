@@ -13,7 +13,11 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - `CLAUDE.md` (this file): current rules only. Keep it under 200 lines; reasoning goes in the devlog.
 - `DEVLOG.md`: Now / Decisions (D-001…) / Log.
 - `STRUCTURE.md`: the planned tree and notes. Update it when a decision changes the structure.
-- `INSTALL.md`: draft install guide; its header comment lists what's left.
+- `README.md`: pre-v1 landing page (no setup steps until v1 is tagged; the only file that will hold the real tag).
+- `INSTALL.md`, `ADAPTING.md`: draft user guides; each header comment lists what's left.
+- `AGENTS.md`: fallback index (D-023). `CHANGELOG.md`: no entries until 1.0.0.
+- `.mcp.json`: both servers, pinned and verified.
+- `skills/cityskills-core/`: `VERSION` (`0.0.0`), plus empty `assets/` and `references/` (each holding a `.gitkeep`). `images/`: `.gitkeep` until the hero image arrives (D-033).
 - `.gitignore`, `LICENSE` (MIT).
 
 ## How to work with me
@@ -127,20 +131,21 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 5. Major release if tools were renamed or removed or users must change their setup; otherwise minor.
 6. Always add an "Action required" line telling users to update their MCP settings.
 
-## Known server quirks (for `mcp-tools.md`)
+## Server behaviour to document (for `mcp-tools.md`)
 
-- `get_data` with `type: "metrics"` fetches its row count without the token.
-- A token made only of spaces is sent as-is, because it isn't trimmed.
+- `get_data` with `type: "metrics"` fetches its row count anonymously, without the token.
+- The token is sent exactly as given, so it must have no surrounding spaces.
 - The registry's index is a harvested snapshot. Confirm freshness live through Socrata.
 - The registry downloads its index (~19 MB, ~110 MB unzipped) to `~/.cache/betanyc/ny-data-registry/` on first start and refreshes it from BetaNYC's nightly build when it's over 5 days old. Pinning the package version doesn't pin the index, so search results can differ between users on the same cityskills version.
 - No default portal (D-015): pass `domain` on every `get_data` call, or a `dataset:<host>:<id>` ID to `fetch`. `search` is refused; use `get_data` with `type: "catalog"` and a `domain`, or the registry's `search_datasets`. Explain in `mcp-tools.md` why my config differs from the server README's NYC example.
 - Registry → Socrata handoff: `search_datasets` with `detail: "full"` and `how_to_query` give the domain and 4x4 for "the `socrata` MCP"; results carry `query_with`.
-- ArcGIS results can't be queried by any MCP yet; the registry returns the FeatureServer URL. The rule is D-030 (d); `mcp-tools.md` documents the detail.
+- The registry notes that no MCP server queries ArcGIS services yet, and returns the FeatureServer URL instead. The rule is D-030 (d); `mcp-tools.md` documents the detail.
 
 ## Data and privacy
 
 - Public open data only. Ask before combining it with any non-public source.
 - Search queries sent to the servers leave the user's machine. The skills tell the agent to keep private details out of search terms.
+- The maintainers of both servers, BetaNYC and other data publishers may read this repo. Describe their tools and data factually and respectfully, as behaviour to know, never as faults or gaps in their work. Absence in public data is a property of the data, not a failing of whoever publishes it.
 - This repo is public: no tokens, personal paths, personal details or client information in any file, including this one and DEVLOG.md. The one exception is the author credit at the top of README.md (name, work email, website).
 
 ## Reference

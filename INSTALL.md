@@ -72,7 +72,7 @@ Things to know:
 
 - Make sure the token has no spaces before or after it. The server sends it exactly as given.
 - Teammates who clone your project don't get your token. Each person adds their own, or works without one.
-- Even with a token, the dataset row counts returned by the server's metrics lookup are fetched anonymously (a quirk of the server).
+- The server's metrics lookup fetches dataset row counts anonymously, so those counts use the anonymous rate limit even when you have a token.
 
 ### 3. Create your profile (optional)
 

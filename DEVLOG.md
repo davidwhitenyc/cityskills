@@ -7,11 +7,11 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 ## Now
 
-**Focus:** planning the work to v1 (no skills are being written yet).
+**Focus:** the author's decisions are made and the root files are drafted. Next: the server tool check (step 3), then the hub's files (step 4).
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
-2. **Author's decisions** (block steps 4–6). Decided: chat apps out of scope (D-031); scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029); server rules for the hub (D-030); no pre-release, VERSION 0.0.0 until 1.0.0 (D-032); hero image, one opaque PNG (D-033). All listed author decisions are made.
+2. ~~**Author's decisions.**~~ Done 2026-12-06. Decided: chat apps out of scope (D-031); scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029); server rules for the hub (D-030); no pre-release, VERSION 0.0.0 until 1.0.0 (D-032); hero image, one opaque PNG (D-033). All listed author decisions are made.
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
@@ -248,3 +248,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Checked Claude's docs on desktop apps. The chat side uploads skills one at a time (200-character descriptions) and skills "can't explicitly reference other skills"; a desktop coding mode loads project skills like any coding agent. Chat apps are out of scope (D-031); whether a desktop coding mode loads `.mcp.json` goes on the install test.
 - Decided no pre-release (D-032): the first tag is v1.0.0, tested beforehand by installing from the commit SHA with npx. Added the hub's VERSION file (`0.0.0`).
 - Decided the hero image (D-033) and the tagline "Find NYC data, know its limits, tell your story.", chosen over "see what's missing", which could read as blaming the agencies that publish the data.
+- Reworded the public docs so the servers and data publishers are described factually, never as at fault ("quirks" became "behaviour to document"; "what's missing" became "what isn't there"), and added that as a rule in CLAUDE.md. Brought CLAUDE.md's file list and this "Now" section up to date.
