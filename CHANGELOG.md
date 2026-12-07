@@ -9,11 +9,6 @@ Before updating, read the entry for every version between yours and the new one,
 
 What the version numbers promise is in [ADAPTING.md](ADAPTING.md#what-version-numbers-mean). Why things changed is in [DEVLOG.md](DEVLOG.md).
 
-## [1.0.1] - 2026-12-06
-
-### Fixed
-- American spelling throughout the skills and docs ("license", "behavior", "neighborhood", "labeled"). Wording only; nothing changes how the skills behave.
-
 ## [1.0.0] - 2026-12-06
 
 ### Added

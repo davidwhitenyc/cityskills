@@ -17,7 +17,7 @@ You'll need Node.js 22.16 or newer and an AI agent that supports skills and MCP.
 1. **Copy the skills into your project:**
 
    ```bash
-   npx skills add davidwhitenyc/cityskills@v1.0.1 --copy -a <agent>
+   npx skills add davidwhitenyc/cityskills@v1.0.0 --copy -a <agent>
    ```
 
    For `<agent>`, use your agent's name from the [skills CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
