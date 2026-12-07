@@ -11,8 +11,8 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
-2. **Author's decisions** (block steps 4–6). Decided: chat apps out of scope (D-031); scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029); server rules for the hub (D-030).
-   - Still to decide, in order: pre-release tag and VERSION; hero image (single, or light and dark).
+2. **Author's decisions** (block steps 4–6). Decided: chat apps out of scope (D-031); scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029); server rules for the hub (D-030); no pre-release, VERSION 0.0.0 until 1.0.0 (D-032).
+   - Still to decide: hero image (single, or light and dark).
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
@@ -24,6 +24,12 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-032 · No pre-release; VERSION is 0.0.0 until 1.0.0 · 2026-12-06 · Accepted
+**Context:** the first public run of the tag-pinned install could happen under the versioning promise. The skills CLI also pins to a full commit SHA (`isVersionPin` in `src/sources/parser.ts`, skills 1.10.1), so the real install can be tested without a tag.
+**Decision:** the first release is v1.0.0, with no release candidates or 0.x tags. Before tagging, the manual install test runs `npx skills add davidwhitenyc/cityskills@<full-commit-sha> --copy -a <agent>` against the commit to be tagged. `skills/cityskills-core/VERSION` holds `0.0.0` (unreleased) until it becomes `1.0.0` in the release commit.
+**Rejected:** `v0.x` tags (look like real releases and blur the versioning promise); release candidates `v1.0.0-rc.N` (extra release rounds; the commit-SHA test covers the main risk).
+**Consequences:** no pre-release steps in the release process. Problems found after v1.0.0 are fixed under the normal promise (patch or minor).
 
 ### D-031 · Chat apps are out of scope · 2026-12-06 · Accepted
 **Context:** Claude.ai and the chat side of desktop apps install skills one at a time as uploads (descriptions of 200 characters or fewer), and "skills can't explicitly reference other skills" (support.claude.com, "Creating custom skills"). They also have no project folder. Desktop apps that include a coding agent load project skills like any coding agent (code.claude.com/docs/en/desktop).
@@ -235,3 +241,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Decided the profile's six fields (D-029), with "How much detail" in place of a technical-level label.
 - Decided the six server rules the hub enforces (D-030): places outside NYC, combining with an organization's own data, data naming individuals, ArcGIS results, freshness checks and citing sources.
 - Checked Claude's docs on desktop apps. The chat side uploads skills one at a time (200-character descriptions) and skills "can't explicitly reference other skills"; a desktop coding mode loads project skills like any coding agent. Chat apps are out of scope (D-031); whether a desktop coding mode loads `.mcp.json` goes on the install test.
+- Decided no pre-release (D-032): the first tag is v1.0.0, tested beforehand by installing from the commit SHA with npx. Added the hub's VERSION file (`0.0.0`).

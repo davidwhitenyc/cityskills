@@ -134,7 +134,8 @@ cityskills/
 │   │   │                        second place holding the real tag, against D-011). GitHub shows it when someone opens
 │   │   │                        the folder
 │   │   ├── LICENSE              Travels with the copied skills
-│   │   ├── VERSION              The one place the set's version lives (e.g. 1.2.0)
+│   │   ├── VERSION              The one place the set's version lives (e.g. 1.2.0). Holds 0.0.0 (unreleased) until
+│   │   │                        the v1.0.0 release commit (D-032)
 │   │   ├── assets/
 │   │   │   ├── profile.example.md   THE profile template (D-021). Users copy it to cityskills-profile.md at their
 │   │   │   │                        PROJECT ROOT, not in the skills folder, where no update can touch it. Six headed
@@ -270,7 +271,7 @@ The layout of the repo *is* the install, so check these rules by hand before eve
 13. `.mcp.json` pins exact server versions and has no `SOCRATA_APP_TOKEN` entry.
 14. No `.gitkeep` files left in `skills/` (placeholders from development; everything in `skills/` is copied to users).
 
-A quick manual install test before tagging: copy `skills/*` into an empty project's skills folder, open a few skills, and confirm their links resolve. Also open that project in a desktop app's coding mode and check that it loads the project `.mcp.json` servers (unverified in the docs, D-031).
+A quick manual install test before tagging: copy `skills/*` into an empty project's skills folder, open a few skills, and confirm their links resolve. Then, in another empty project, run the real install against the commit about to be tagged: `npx skills add davidwhitenyc/cityskills@<full-commit-sha> --copy -a <agent>` (the CLI pins to a full SHA, D-032). Also open that project in a desktop app's coding mode and check that it loads the project `.mcp.json` servers (unverified in the docs, D-031).
 
 ### 4. Contract files
 
