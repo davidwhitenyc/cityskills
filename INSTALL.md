@@ -2,7 +2,6 @@
 
 <!-- DRAFT, not yet ready for users. This is the full guide; README.md carries only the essentials and links here.
      <tag> stays as written: README.md is the only file with the real release tag (D-011).
-     TODO: one example prompt per skill (step 5), once the skills are defined.
      TODO: verify the Socrata token steps against Socrata's current docs.
      ADAPTING.md doesn't exist yet; the links to it resolve once it does. -->
 
@@ -90,8 +89,14 @@ Once you start using the skills, they create **`cityskills-notes.md`** in your p
 
 ### 5. Check it works
 
-Restart your agent and check that both servers are connected (see your agent's docs). Then try a request the skills are designed for.
-<!-- TODO: one example prompt per skill. -->
+Restart your agent and check that both servers are connected (see your agent's docs). Then try a request like one of these:
+
+- **Wonderings:** "Our tenant association thinks heat complaints in our buildings are getting worse. Help us work out what to look into."
+- **Missingness:** "What data is there on street tree planting by community district in Brooklyn, and where are the gaps?"
+- **Data-biography:** "Write a data biography for the 311 service requests dataset."
+- **Framing:** "Review this paragraph from our report for deficit framing: …"
+
+Your agent should start with the `cityskills-core` skill, create `cityskills-notes.md` and tell you it has.
 
 ## Install for yourself, in every project
 

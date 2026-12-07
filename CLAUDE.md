@@ -17,7 +17,9 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - `INSTALL.md`, `ADAPTING.md`: draft user guides; each header comment lists what's left.
 - `AGENTS.md`: fallback index (D-023). `CHANGELOG.md`: no entries until 1.0.0.
 - `.mcp.json`: both servers, pinned and verified.
-- `skills/cityskills-core/`: `VERSION` (`0.0.0`), plus empty `assets/` and `references/` (each holding a `.gitkeep`). `images/`: `.gitkeep` until the hero image arrives (D-033).
+- `skills/cityskills-core/`: the hub, complete (SKILL.md, README.md, LICENSE, VERSION `0.0.0`, four assets, `references/mcp-tools.md` and `handoff.md`).
+- `skills/cityskills-wonderings/`, `cityskills-missingness/`, `cityskills-data-biography/`, `cityskills-framing/`: SKILL.md and README.md each.
+- `images/`: `.gitkeep` until the hero image arrives (D-033).
 - `.gitignore`, `LICENSE` (MIT).
 
 ## How to work with me

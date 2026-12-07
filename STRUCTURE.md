@@ -1,6 +1,6 @@
 # cityskills: repo structure
 
-**Status:** planned structure, revised 2026-12-06. The root files exist (several as drafts); the files inside `skills/` don't yet. This document is the plan they're built from. The set is named **cityskills** (D-018): the repo name and the prefix on every skill folder. It covers New York City (D-025), for people doing data work for civic change (D-026). The first three skills are named and defined in one line each (D-027); what goes inside each one is designed next. The reasoning behind each decision is in DEVLOG.md (cited as D-numbers).
+**Status:** planned structure, revised 2026-12-06. The root files exist (several as drafts), and so do the hub and all four skills. This document is the plan they're built from and the reference for changing them. The set is named **cityskills** (D-018): the repo name and the prefix on every skill folder. It covers New York City (D-025), for people doing data work for civic change (D-026). There are four skills besides the hub: wonderings, missingness, data-biography and framing (D-027, D-035). The reasoning behind each decision is in DEVLOG.md (cited as D-numbers).
 
 **The author's decisions:**
 
