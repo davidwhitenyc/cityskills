@@ -3,7 +3,7 @@
 How this skill set is being designed and built: current focus, the decisions behind it, and a dated log.
 For what changed in each release, see CHANGELOG.md.
 
-Conventions: ISO dates. Decisions are numbered permanently and never edited after acceptance; a changed mind is a new decision that supersedes the old one. Log entries are append-only, newest first. Only "Now" is edited in place.
+Conventions: ISO dates. Decisions are numbered permanently and never edited after acceptance; a changed mind is a new decision that supersedes the old one. Log entries are append-only: days newest first, entries within a day in the order they happened. Only "Now" is edited in place.
 
 ## Now
 
@@ -236,6 +236,7 @@ Querying and analysing data is left to the agent's general ability, guided by th
 
 ### 2026-12-07
 - Fixed ADAPTING.md's "What version numbers mean": its list of files custom skills depend on left out `assets/notes.example.md`, which CLAUDE.md and the 1.0.0 CHANGELOG include. Patch-level wording fix, on `main` until the next release.
+- Reworded the Log convention to match how entries are written: days newest first, entries within a day in the order they happened. The 2026-12-06 entries run in order, and some refer to the one before ("Reversed that release commit…").
 
 ### 2026-12-06
 - Reviewed both servers' source at their pinned versions (socrata-mcp-server 0.9.2, ny-data-registry-mcp 0.4.0).
