@@ -7,7 +7,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 ## Now
 
-**Focus:** everything is written and the pre-release checks pass. Waiting on the hero image before the v1.0.0 release; the desktop check and live trial requests are deferred.
+**Focus:** v1.0.0 release commit made; next, the author tags `v1.0.0` and creates the GitHub release. The desktop check and live trial requests are deferred.
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
@@ -18,7 +18,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 4. ~~**Hub and contract files**~~ Done 2026-12-06. In drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → in the hub's `assets/`: `profile.example.md`, `notes.example.md`, `SKILL.template.md`, `README.template.md` → the hub's README.md and LICENSE copy. Done already: `.mcp.json`, VERSION (`0.0.0`).
 5. ~~**The skills:**~~ Done 2026-12-06: `cityskills-wonderings`, `cityskills-missingness`, `cityskills-data-biography` (D-035), `cityskills-framing`.
 6. ~~**Root docs:**~~ Done 2026-12-06: README.md (with the hero image), INSTALL.md, ADAPTING.md, AGENTS.md, CHANGELOG.md.
-7. **Release v1.0.0:** done 2026-12-06: pre-release checklist, copy-install test, npx install from the commit SHA. Deferred: the desktop coding-mode check (D-031) and trial requests with a live agent. Waiting on: the hero image; only then bump VERSION to 1.0.0, write the CHANGELOG entry, tag, `gh release create`, and add the real tag and setup steps to the README.
+7. **Release v1.0.0:** done 2026-12-06: pre-release checklist, copy-install test, npx install from the commit SHA. Deferred: the desktop coding-mode check (D-031) and trial requests with a live agent. Release commit done 2026-12-06 (VERSION, CHANGELOG, README tag and setup steps). Still to run by the author: `git tag v1.0.0`, push the tag, `gh release create`.
 
 **After v1 (not blocking the release):**
 - Consider adding some of the six other BetaNYC servers the registry hands off to (D-034): NYC311 (`@betanyc/nyc-311-mcp`), NYC Council (`@betanyc/nyc-council-mcp`), NYS Senate (`@betanyc/nys-openlegislation-mcp`), NYC Comptroller (`@betanyc/nyc-checkbook-mcp`), NYC City Record (`@betanyc/nyc-record-mcp`) and MTA (`mta-mcp`). Each needs checking (package, version, keys, licence) and adds setup and testing; each addition is a minor release.
@@ -279,3 +279,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Ran the pre-release checks without bumping the version. Automated checks on the committed files (STRUCTURE.md note 3, frontmatter rules, D-002, privacy) all pass; the one flag, the template's `../cityskills-core/` links, is by design. Copy-install test: the committed `skills/` plus a user skill made from the templates, in an empty project; every link resolves. npx test (D-032): `npx skills add davidwhitenyc/cityskills@eae2d37 --copy -a claude-code` installed all five skills, one copy each, every file, nothing from outside `skills/`, plus `skills-lock.json`. Deferred by the author: the desktop coding-mode check (D-031) and trying live requests. Hero image size confirmed from GitHub's docs: 1280 × 640 px, under 1 MB (D-033 aims under ~500 KB).
 - Added the hero image as `images/cityskills-hero-image.png` (1280 × 640, 23 KB, solid black background) in place of D-033's planned `hero.png`. It shows the wordmark only, so its alt text is "cityskills" and the README's bold line carries the tagline; this avoids a screen reader reading the tagline twice. The Illustrator source (`images/*.ai`) is gitignored. Removed `images/.gitkeep`.
 - Final check before v1: pre-release checks, root-doc links and anchors, outdated wording, neutrality and respectful wording, sizes. All pass. Fixed two items: CLAUDE.md's outdated "most planned files don't exist yet", and the hub's rule 4 example "voter … lists", now "contact, member or donor lists" so the hub reads as neutral.
+- Release commit for v1.0.0: VERSION 1.0.0, the CHANGELOG 1.0.0 entry, the README's "Get started" with the real tag (replacing "Not released yet"), and the draft notes removed from INSTALL.md and ADAPTING.md. For this first release only, the README's real tag goes in before tagging (CLAUDE.md's step 7 puts it after), so the tagged README shows the install command.

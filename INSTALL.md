@@ -1,6 +1,6 @@
 # Installing cityskills
 
-<!-- DRAFT, not yet ready for users. This is the full guide; README.md carries only the essentials and links here.
+<!-- This is the full guide; README.md carries only the essentials and links here.
      <tag> stays as written: README.md is the only file with the real release tag (D-011). -->
 
 The cityskills skills work as a set, on top of two MCP servers:

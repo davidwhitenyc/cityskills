@@ -10,7 +10,21 @@ Every row in a city dataset is a person. A tenant who called about the heat. A f
 
 It's made for organizers, advocates and data teams working for civic change, from community groups to unions and nonprofits. You don't need to think of yourself as a "data person" (yet). If you know your community and want to find the evidence behind what you see, you have what you need to start.
 
-> **Not released yet.** cityskills is in development and not ready to install. Setup instructions will appear here when v1.0.0 is tagged.
+## Get started
+
+You'll need Node.js 22.16 or newer and an AI agent that supports skills and MCP.
+
+1. **Copy the skills into your project:**
+
+   ```bash
+   npx skills add davidwhitenyc/cityskills@v1.0.0 --copy -a <agent>
+   ```
+
+   For `<agent>`, use your agent's name from the [skills CLI agent list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+2. **Add the two servers** to your agent's MCP settings, using the values in [`.mcp.json`](.mcp.json). No Socrata token needed.
+3. **Commit,** then ask your agent something like: "Our tenant association thinks heat complaints in our buildings are getting worse. Help us work out what to look into."
+
+The full guide, including installing with git and using your own Socrata token, is in [INSTALL.md](INSTALL.md). To add your own skills or update later, see [ADAPTING.md](ADAPTING.md).
 
 ## Why
 
@@ -48,8 +62,9 @@ Only the search terms listed in your notes file are sent to public data portals,
 
 ## Following development
 
-- [INSTALL.md](INSTALL.md): the full install guide (draft)
-- [ADAPTING.md](ADAPTING.md): adding your own skills and updating (draft)
+- [INSTALL.md](INSTALL.md): the full install guide
+- [ADAPTING.md](ADAPTING.md): adding your own skills and updating
+- [CHANGELOG.md](CHANGELOG.md): what changed in each release
 - [DEVLOG.md](DEVLOG.md): current focus, decisions and a dated log
 - [STRUCTURE.md](STRUCTURE.md): the planned file layout
 
@@ -66,4 +81,4 @@ cityskills is MIT-licensed, copyright (c) 2026 David White. See [LICENSE](LICENS
 
 ---
 
-Find the data. Know its limits. Tell your story. **Watch this repo for the v1.0.0 release**, and if you try cityskills, I'd love to hear what you find.
+Find the data. Know its limits. Tell your story. **Give it a try**, and if you do, I'd love to hear what you find.

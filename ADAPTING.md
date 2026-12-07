@@ -1,7 +1,6 @@
 # Adapting and updating cityskills
 
-<!-- DRAFT, not yet ready for users.
-     <tag> stays as written: README.md is the only file with the real release tag (D-011). -->
+<!-- <tag> stays as written: README.md is the only file with the real release tag (D-011). -->
 
 Once installed, the skills belong to your project. This guide covers adding your own skills, changing mine, and taking updates. For installing, see [INSTALL.md](INSTALL.md).
 
