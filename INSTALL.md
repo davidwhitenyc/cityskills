@@ -80,13 +80,13 @@ The profile tells the skills about your organization or project goals, so their 
 
 Copy `cityskills-core/assets/profile.example.md` from your skills folder to **`cityskills-profile.md` in your project root**, and fill it in. Updates never touch it, because it lives outside the skills folder.
 
-The profile stays on your machine. The skills use it to decide what to look for, but never send its contents as search terms. Commit it if you're happy for everyone with access to your project to read it; leave it uncommitted if your project is public and the profile isn't.
+The profile is never sent to the data portals: the skills use it to decide what to look for, but only the search terms in your notes file go to the portals. Your AI agent does read it, so its own privacy terms apply. Commit it if you're happy for everyone with access to your project to read it; leave it uncommitted if your project is public and the profile isn't.
 
 ### 4. Commit
 
 Commit your skills folder, your MCP settings file, `skills-lock.json` (if you used npx) and, if you chose to, `cityskills-profile.md`. Teammates who clone your project then get the same setup.
 
-Once you start using the skills, they create **`cityskills-notes.md`** in your project root: a working file where they record your questions, the data they find and your framing notes. Like the profile, it may hold confidential project details, so committing it is your choice. Only its "Search terms" section is ever sent to the servers.
+Once you start using the skills, they create **`cityskills-notes.md`** in your project root: a working file where they record your questions, the data they find and your framing notes. Like the profile, it may hold confidential project details, so committing it is your choice. Only its "Search terms" section is ever sent to the servers; your AI agent reads the rest, under its own privacy terms.
 
 ### 5. Check it works
 

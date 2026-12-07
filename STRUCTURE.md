@@ -68,10 +68,12 @@ cityskills/
 │                                quick install: the npx command pinned to the CURRENT TAG, plus "add both servers using
 │                                the values in .mcp.json" and "works without a Socrata token";
 │                                "Full instructions: INSTALL.md"; "Adapting and updating: ADAPTING.md";
-│                                privacy (search terms leave your machine); following development (links to INSTALL.md,
+│                                privacy (only the notes file's search terms go to the portals; the agent reads the profile and
+│                                notes under its own privacy terms); following development (links to INSTALL.md,
 │                                DEVLOG.md and STRUCTURE.md; kept after v1); credits and licenses (BetaNYC registry and
 │                                its CC BY-SA 4.0 data, npstorey's server under MIT, the set's own license, and the
-│                                project structure credit to Yan Holtz's dataviz-skills).
+│                                project structure credit to Yan Holtz's dataviz-skills, and the influences: Data Feminism,
+│                                Democracy's Data, DataStory).
 │                                THE ONLY FILE THAT HOLDS THE REAL RELEASE TAG: every other doc writes <tag> and says
 │                                "use the tag shown in the README", so a release updates the tag in one place.
 │                                Images come from images/ with relative links (D-019). Until v1 ships, it says the set
@@ -131,8 +133,9 @@ cityskills/
 │   │   ├── assets/
 │   │   │   ├── profile.example.md   THE profile template (D-021). Users copy it to cityskills-profile.md at their
 │   │   │   │                        PROJECT ROOT, not in the skills folder, where no update can touch it. Holds the
-│   │   │   │                        user's organization or project goals; no "my skills" section. Tells users it stays
-│   │   │   │                        on their machine but shapes what agents search for, and that a pointer to their
+│   │   │   │                        user's organization or project goals; no "my skills" section. Tells users it is never
+│   │   │   │                        sent to the data portals but that their AI agent reads it (so the agent's own
+│   │   │   │                        privacy terms apply) and it shapes what the agent searches for, and that a pointer to their
 │   │   │   │                        own CLAUDE.md or AGENTS.md is enough if they already describe this there
 │   │   │   ├── notes.example.md     Starter for the WORKING FILE (D-028). The first skill that needs it copies it to
 │   │   │   │                        cityskills-notes.md at the user's PROJECT ROOT, automatically, one per project;
