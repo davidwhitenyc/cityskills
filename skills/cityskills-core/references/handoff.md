@@ -28,11 +28,18 @@ One entry per question, numbered so other sections can refer to it: `Q1`, `Q2`, 
 
 ```markdown
 ### Q1: <the question, in the user's words or close to them>
-- Place: <borough, district or neighbourhood; or "citywide">
+- Why: <what they want to do with the answer, and who needs to hear it>
+- Data question: <the exploratory form, e.g. "How many … per … by year, … to …?">
+- Measure: <what is counted or measured>
+- Place: <the area, and the level to break it down by: borough, community district, council district, census tract, building or lot; or "citywide">
 - Period: <the time span the question covers, if any>
+- Compare with: <another place, time or group, if any>
 - Topics: <one or more of the registry's 24 topics, if they fit>
+- Likely publishers: <agencies that might hold this; guesses for missingness to check>
 - Notes: <anything else that shapes the search>
 ```
+
+The search vocabulary for each question goes in "Search terms" once the user approves it, tagged with the question's number.
 
 ### Search terms
 

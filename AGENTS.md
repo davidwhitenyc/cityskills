@@ -7,5 +7,6 @@ The skills use two MCP servers; their settings are in [`.mcp.json`](.mcp.json).
 | Skill | When to use | Instructions |
 |---|---|---|
 | cityskills-core | Always first: the shared rules for both MCP servers and the map of how the skills fit together. | [skills/cityskills-core/SKILL.md](skills/cityskills-core/SKILL.md) |
+| cityskills-wonderings | Turning a concern, hunch or goal about NYC into a few exploratory data questions and search terms, through a short inquiry conversation. | [skills/cityskills-wonderings/SKILL.md](skills/cityskills-wonderings/SKILL.md) |
 
 To work on this repository itself rather than use the skills, follow [CLAUDE.md](CLAUDE.md).

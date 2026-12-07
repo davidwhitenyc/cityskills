@@ -12,9 +12,15 @@ cityskills is a set of skills for AI agents. It's made for organizers, advocates
 
 > **Not released yet.** cityskills is in development and not ready to install. Setup instructions will appear here when v1.0.0 is tagged.
 
+## Why
+
+Searching for public data works from the words you type. Portal search pages, the Socrata server and BetaNYC's registry all match your words against dataset titles, descriptions and tags; the registry also helps with word stems, a list of synonyms and 24 topics. That works well when you already know what the data is called. Most people start somewhere else: with a concern on their block, a hunch, or a goal for their group.
+
+cityskills starts where people start. It helps you work out what you want to know and why, translates that into questions and vocabulary a dataset search can act on, then helps you see what the data can and can't tell you, and tell the story well.
+
 ## What it helps you do
 
-1. **Start from your questions, not from a dataset.** *Wonderings* helps you turn what you want to know about your project into questions public data can answer, and points to where that data might be.
+1. **Start from your questions, not from a dataset.** *Wonderings* is a short conversation that helps you work out what you want to know and why, then turns it into exploratory questions (what to count, where, over what period, compared with what) and the words datasets actually use.
 2. **See what's there, and what isn't.** *Missingness* shows what data is available, where it has gaps and what is absent altogether. Often the story is in what isn't there.
 3. **Tell the story without deficit framing.** *Framing* helps you report what you find without reducing communities to their problems.
 
