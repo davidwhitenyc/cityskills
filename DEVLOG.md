@@ -13,16 +13,25 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
 2. ~~**Author's decisions.**~~ Done 2026-12-06. Decided: chat apps out of scope (D-031); scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029); server rules for the hub (D-030); no pre-release, VERSION 0.0.0 until 1.0.0 (D-032); hero image, one opaque PNG (D-033). All listed author decisions are made.
 3. **Verification** (not blocked; can run now):
-   - Full tool parameter schemas for both servers from source, including what `how_to_query` returns. (Both servers' launch commands and tool names are already verified.)
+   - ~~Full tool parameter schemas for both servers from source, including what `how_to_query` returns.~~ Done 2026-12-06.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
 4. **Hub and contract files**, in drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → in the hub's `assets/`: `profile.example.md`, `notes.example.md`, `SKILL.template.md`, `README.template.md` → the hub's README.md and LICENSE copy. Done already: `.mcp.json`, VERSION (`0.0.0`).
 5. **The skills:** SKILL.md and README.md for `cityskills-wonderings`, `cityskills-missingness` and `cityskills-framing`.
 6. **Root docs:** drafted: README.md, INSTALL.md, ADAPTING.md, AGENTS.md, CHANGELOG.md. Still to finish: their TODOs (example prompts, Socrata token steps, template and handoff details), skill links and AGENTS.md rows once the skills exist, and the hero image.
 7. **Release v1.0.0:** pre-release checklist (STRUCTURE.md note 3), manual install test, trial requests, tag, `gh release create`.
 
+**After v1 (not blocking the release):**
+- Consider adding some of the six other BetaNYC servers the registry hands off to (D-034): NYC311 (`@betanyc/nyc-311-mcp`), NYC Council (`@betanyc/nyc-council-mcp`), NYS Senate (`@betanyc/nys-openlegislation-mcp`), NYC Comptroller (`@betanyc/nyc-checkbook-mcp`), NYC City Record (`@betanyc/nyc-record-mcp`) and MTA (`mta-mcp`). Each needs checking (package, version, keys, licence) and adds setup and testing; each addition is a minor release.
+
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-034 · v1 ships with two servers; other BetaNYC servers come later · 2026-12-06 · Accepted
+**Context:** the registry's `how_to_query` can hand off to six other BetaNYC servers (`data/handoffs.json` at v0.4.0): NYC311, NYC Council, NYS Senate, NYC Comptroller, NYC City Record and MTA. Several fit the NYC civic audience, but each adds setup (some need API keys), testing and an `.mcp.json` entry.
+**Decision:** v1 ships with the two servers only. When `how_to_query` names another server, the hub tells the user it exists and is a separate install; missingness labels that data "available through another tool, not queryable here". Adding any of the six is listed under "After v1".
+**Rejected:** adding them before v1 (delays the release for unverified setup work).
+**Consequences:** each later addition is a minor release with an "Action required" line for the new MCP settings.
 
 ### D-033 · Hero image: one opaque PNG · 2026-12-06 · Accepted
 **Context:** D-019 left open whether the README image needs separate light and dark versions. The planned image is large text on a solid or simple background, in a cutout style.
@@ -249,3 +258,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Decided no pre-release (D-032): the first tag is v1.0.0, tested beforehand by installing from the commit SHA with npx. Added the hub's VERSION file (`0.0.0`).
 - Decided the hero image (D-033) and the tagline "Find NYC data, know its limits, tell your story.", chosen over "see what's missing", which could read as blaming the agencies that publish the data.
 - Reworded the public docs so the servers and data publishers are described factually, never as at fault ("quirks" became "behaviour to document"; "what's missing" became "what isn't there"), and added that as a rule in CLAUDE.md. Brought CLAUDE.md's file list and this "Now" section up to date.
+- Checked both servers' full tool schemas from their own `tools/list` replies at the pinned versions, and the registry's return shapes from source (v0.4.0, `e56e2a3`). Confirmed: only `search_datasets` with `detail: "full"` returns `query_with` (domain and 4x4); the Socrata server rewrites its tool descriptions to require `domain`. New: `portal` is an alias for `domain`; queries return at most 10,000 rows per call with `next_offset`; the registry's own instructions ask agents to cite `data_source`, use `about_data` for provenance and never call data official when BetaNYC modified or produced it; `list_sources_for_place` separates "no portal exists" from "not in the registry" (unchecked, not absent); `find_joinable` covers NYC keys (BBL, BIN, community and council district, tract, ZIP); `whats_changed` lists corrections. The registry also hands off to six other BetaNYC servers, deferred to after v1 (D-034).

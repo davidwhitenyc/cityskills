@@ -67,6 +67,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - **D-031** Supported: agents that load skills from a project folder and run local MCP servers (terminal or desktop). Chat apps, web or desktop, are out of scope.
 - **D-032** No pre-release: the first tag is v1.0.0. Before tagging, test with `npx skills add davidwhitenyc/cityskills@<full-commit-sha> --copy -a <agent>`. VERSION is `0.0.0` until the release commit.
 - **D-033** Hero image: one opaque PNG, `images/hero.png` (~1280 × 640, under ~500 KB, no transparency). Tagline and alt text: "Find NYC data, know its limits, tell your story."
+- **D-034** v1 ships with the two servers only. When `how_to_query` names another BetaNYC server (NYC311, Council, NYS Senate, Comptroller, City Record, MTA), the hub says it's a separate install; missingness labels it "available through another tool, not queryable here". Adding them is post-v1 (DEVLOG "After v1").
 ## Design rules
 
 **Ownership.** Users own their own skill folders (anything without the `cityskills-` prefix) and `cityskills-profile.md` and `cityskills-notes.md` at their project root. I own every `cityskills-*` folder and the server entries in `.mcp.json`. Updates replace only my files. Users' skills declare their place in their own comes-after / goes-to sections, never by editing the hub.
@@ -138,6 +139,8 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - The registry's index is a harvested snapshot. Confirm freshness live through Socrata.
 - The registry downloads its index (~19 MB, ~110 MB unzipped) to `~/.cache/betanyc/ny-data-registry/` on first start and refreshes it from BetaNYC's nightly build when it's over 5 days old. Pinning the package version doesn't pin the index, so search results can differ between users on the same cityskills version.
 - No default portal (D-015): pass `domain` on every `get_data` call, or a `dataset:<host>:<id>` ID to `fetch`. `search` is refused; use `get_data` with `type: "catalog"` and a `domain`, or the registry's `search_datasets`. Explain in `mcp-tools.md` why my config differs from the server README's NYC example.
+- `get_data` also accepts `portal` as an alias for `domain`; `mcp-tools.md` names only `domain`. Queries return at most 10,000 rows per call, with `next_offset`.
+- The registry's own instructions: cite each answer's `data_source`, use `about_data` for provenance, and never call data official when BetaNYC modified or produced it. The hub follows these exactly.
 - Registry → Socrata handoff: `search_datasets` with `detail: "full"` and `how_to_query` give the domain and 4x4 for "the `socrata` MCP"; results carry `query_with`.
 - The registry notes that no MCP server queries ArcGIS services yet, and returns the FeatureServer URL instead. The rule is D-030 (d); `mcp-tools.md` documents the detail.
 
