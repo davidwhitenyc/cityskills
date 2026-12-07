@@ -111,7 +111,11 @@ cityskills/
 │   │
 │   ├── cityskills-core/         The hub. Every other skill depends on it
 │   │   ├── SKILL.md             Entry point: the workflow map (the set's own skills; users' skills declare their place
-│   │   │                        in their own comes-after / goes-to sections), the rules for using the MCP servers,
+│   │   │                        in their own comes-after / goes-to sections), the rules for using the MCP servers
+│   │   │                        (D-030: outside-NYC requests, combining with an organization's own data only on
+│   │   │                        explicit confirmation, aggregate by default for data naming individuals, ArcGIS
+│   │   │                        results as "available but not queryable here", confirming freshness live through
+│   │   │                        Socrata, citing portal / dataset ID / as-of date; tool-level detail in mcp-tools.md),
 │   │   │                        reading the profile (cityskills-profile.md at the project root, if present; continue
 │   │   │                        with defaults if not and offer to create it; NEVER put its contents into a server
 │   │   │                        query; adjust detail to "How much detail", respect "Things to avoid", and let the

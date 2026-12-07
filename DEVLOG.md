@@ -11,8 +11,8 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
-2. **Author's decisions** (block steps 4–6): Claude.ai support (provisionally out). Decided: scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029).
-   - Still to decide, in order: server rules for the hub (including rules for combining public data with an organization's own data, for public data that names individuals, and for requests about places outside NYC); pre-release tag and VERSION; hero image (single, or light and dark).
+2. **Author's decisions** (block steps 4–6): Claude.ai support (provisionally out). Decided: scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029); server rules for the hub (D-030).
+   - Still to decide, in order: pre-release tag and VERSION; hero image (single, or light and dark).
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
@@ -24,6 +24,19 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-030 · Server rules the hub enforces · 2026-12-06 · Accepted
+**Context:** every skill shares the same standing rules for using the servers and handling what they return. They follow from scope (D-025), audience (D-026), the notes file (D-028) and known server limits.
+**Decision:** the hub's SKILL.md sets six rules for every skill:
+- **a. Places outside NYC:** say plainly that cityskills covers NYC; offer the registry's general help (which portal covers that place) without NYC-specific guidance; don't refuse outright.
+- **b. Combining with an organization's own data** (e.g. voter, member or donor lists): never without the user's explicit confirmation each time; when asked, say what will be combined and that it leaves the public-data scope.
+- **c. Public data that names individuals:** work at aggregate level by default (counts, rates, areas); show names only when the user asks, noting that the data is public but sensitive; never put named individuals in "Search terms".
+- **d. ArcGIS results:** report them with the FeatureServer link the registry gives; missingness labels them "available but not queryable here", not "absent".
+- **e. Freshness:** the registry's index is a snapshot; before relying on a dataset's freshness or existence, confirm it live through the Socrata server (last updated, row count). Missingness always confirms before calling something stale or absent.
+- **f. Citing sources:** every dataset mentioned names its portal, dataset ID and as-of date.
+
+**Rejected:** refusing out-of-scope places (the servers still work there); combining or naming individuals by default (conservative defaults suit an audience with mixed compliance obligations; users can still ask).
+**Consequences:** the rules live in the hub's SKILL.md (a contract file); tool-level detail for d and e lives in `mcp-tools.md`. Users' own skills inherit them by reading the hub first. Closes the ArcGIS question noted in CLAUDE.md's server quirks.
 
 ### D-029 · Profile fields · 2026-12-06 · Accepted
 **Context:** D-021 made the profile hold the user's organization or project goals; D-028 moved project work into `cityskills-notes.md`. The profile keeps only what is stable and shapes every session.
@@ -214,3 +227,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Decided how the skills connect (D-028): a main path that any skill can join, and a shared `cityskills-notes.md` working file, created automatically, whose "Search terms" section is the only thing sent to the servers. Updated STRUCTURE.md, CLAUDE.md, `.gitignore`, INSTALL.md and ADAPTING.md to match.
 - Rewrote the README to lead with the project's goals, audience and three skills; corrected the privacy wording in the README and INSTALL.md (the agent reads the profile and notes; only search terms go to the portals); added *Data Feminism*, *Democracy's Data* and *DataStory* as influences.
 - Decided the profile's six fields (D-029), with "How much detail" in place of a technical-level label.
+- Decided the six server rules the hub enforces (D-030): places outside NYC, combining with an organization's own data, data naming individuals, ArcGIS results, freshness checks and citing sources.

@@ -59,6 +59,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - **D-027** v1 skills besides the hub: `cityskills-wonderings` (frame project questions to locate data), `cityskills-missingness` (what data is available, has gaps, or is absent), `cityskills-framing` (avoid deficit framing in reporting; general asset-based guidance, not a proprietary framework; its README credits Trabian Shorters' Asset-Framing®, not affiliated, and *Data Feminism*). No querying skill: the agent queries, guided by the hub.
 - **D-028** Main path wonderings → missingness → framing; any skill can be used alone. Every skill reads and updates `cityskills-notes.md` at the project root (one per project, created automatically; sections Questions, Search terms, Data map, Framing notes, Log; format in `handoff.md`, starter in `assets/notes.example.md`). Only "Search terms" is sent to the servers.
 - **D-029** Profile sections (each optional, plain prose): Organization, Goals and issues, Focus area (the notes file wins on place), Audiences, How much detail, Things to avoid. The hub adjusts detail and respects "Things to avoid".
+- **D-030** Hub rules for every skill: (a) outside NYC, say so and offer only general registry help; (b) never combine with an organization's own data without explicit confirmation each time; (c) aggregate by default, names only on request, never in "Search terms"; (d) ArcGIS results reported with their FeatureServer link, "available but not queryable here"; (e) confirm freshness or existence live through Socrata before relying on the registry's snapshot; (f) cite portal, dataset ID and as-of date.
 ## Design rules
 
 **Ownership.** Users own their own skill folders (anything without the `cityskills-` prefix) and `cityskills-profile.md` and `cityskills-notes.md` at their project root. I own every `cityskills-*` folder and the server entries in `.mcp.json`. Updates replace only my files. Users' skills declare their place in their own comes-after / goes-to sections, never by editing the hub.
@@ -131,7 +132,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - The registry downloads its index (~19 MB, ~110 MB unzipped) to `~/.cache/betanyc/ny-data-registry/` on first start and refreshes it from BetaNYC's nightly build when it's over 5 days old. Pinning the package version doesn't pin the index, so search results can differ between users on the same cityskills version.
 - No default portal (D-015): pass `domain` on every `get_data` call, or a `dataset:<host>:<id>` ID to `fetch`. `search` is refused; use `get_data` with `type: "catalog"` and a `domain`, or the registry's `search_datasets`. Explain in `mcp-tools.md` why my config differs from the server README's NYC example.
 - Registry → Socrata handoff: `search_datasets` with `detail: "full"` and `how_to_query` give the domain and 4x4 for "the `socrata` MCP"; results carry `query_with`.
-- ArcGIS results can't be queried by any MCP yet; the registry returns the FeatureServer URL. `mcp-tools.md` needs a rule for them.
+- ArcGIS results can't be queried by any MCP yet; the registry returns the FeatureServer URL. The rule is D-030 (d); `mcp-tools.md` documents the detail.
 
 ## Data and privacy
 
