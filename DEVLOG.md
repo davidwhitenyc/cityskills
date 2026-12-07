@@ -27,6 +27,12 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
 
+### D-036 · Devlog rules: what earns a decision, amending, what the Log records · 2026-12-07 · Accepted
+**Context:** after v1, a review of the devlog found three problems. Decisions of very different weight got the same treatment (D-025 scope, D-033 hero image). D-033's text no longer matches the repo (the file name and alt text changed during implementation), and only the Log and CLAUDE.md's summary say so. Many Log lines repeat what the commits already say.
+**Decision:** a choice gets a D-number only when it would be costly to undo or someone would reasonably ask "why not X?"; smaller choices are Log lines. A change of direction is a new decision that supersedes the old one. A small change made during implementation is a Log line, plus "Amended by Log YYYY-MM-DD" on the old decision's status line. Log lines record findings and verification, not activity. The rules live in CLAUDE.md's "Start of every session".
+**Rejected:** editing decisions in place when details change (loses the history D-014 protects); one file per decision now (too much ceremony at 36 decisions; raise it if Decisions passes about 50).
+**Consequences:** refines D-014 and doesn't replace it. Earlier decisions aren't reclassified. D-033's status line gets "Amended by Log 2026-12-06" under the new rule.
+
 ### D-035 · A fourth skill: data-biography · 2026-12-06 · Accepted
 **Context:** once users have chosen datasets, knowing where each came from (who collected it, why, how, what it leaves out) helps them use it fairly and explain it honestly. The data biography comes from Heather Krause and We All Count, and fits *Data Feminism*'s attention to how data is made. A web search found no trademark on the term, and the author checked We All Count's course page: no mark.
 **Decision:** v1 adds `cityskills-data-biography`. The main path becomes wonderings → missingness → data-biography → framing, with a new link from data-biography back to missingness when a dataset can't support the question. The notes file gains a sixth section, `## Data biographies`, between Data map and Framing notes. Each biography answers nine questions written independently for cityskills (who, why, how, coverage, definitions, changes, before publication, whose view, fit), cites a source for each answer, and records unknowns as "Open question". Its README credits Heather Krause and We All Count, says the skill is not affiliated with or endorsed by them, and credits *Data Feminism*.
@@ -39,7 +45,7 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 **Rejected:** adding them before v1 (delays the release for unverified setup work).
 **Consequences:** each later addition is a minor release with an "Action required" line for the new MCP settings.
 
-### D-033 · Hero image: one opaque PNG · 2026-12-06 · Accepted
+### D-033 · Hero image: one opaque PNG · 2026-12-06 · Accepted · Amended by Log 2026-12-06
 **Context:** D-019 left open whether the README image needs separate light and dark versions. The planned image is large text on a solid or simple background, in a cutout style.
 **Decision:** one fully opaque PNG, `images/hero.png`, about 1280 × 640 px and under about 500 KB, with no transparency (including inside cutout letters). Its text is the tagline, and its alt text repeats it: "cityskills: Find NYC data, know its limits, tell your story."
 **Rejected:** separate light and dark images with `<picture>` (two files to keep in step; an opaque banner reads correctly in both themes); transparent backgrounds or letters (text can disappear in dark mode).

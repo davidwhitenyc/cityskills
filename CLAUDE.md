@@ -6,7 +6,12 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 
 1. Read the **"Now"** section of `DEVLOG.md`: current focus, next steps, blockers, things still to verify.
 2. For structural questions, `STRUCTURE.md` is the reference (file tree, design notes, pre-release checklist in note 3).
-3. When I make a decision or finish a step, draft the `DEVLOG.md` entry (next D-number: context, decision, rejected, consequences; or a dated Log line) for me to approve. Never edit an accepted decision; supersede it. Update "Now" in place.
+3. When I make a decision or finish a step, draft the `DEVLOG.md` entry (next D-number: context, decision, rejected, consequences; or a dated Log line) for me to approve. Update "Now" in place.
+   - **Decision or Log line?** A D-number only when the choice would be costly to undo or someone would reasonably ask "why not X?". Smaller choices are Log lines.
+   - **Changing a decision:** never edit an accepted decision's text. A change of direction gets a new decision that supersedes the old one. A small change made while implementing it (a file name, a wording) gets a Log line, plus "Amended by Log YYYY-MM-DD" on the old decision's status line. Update CLAUDE.md's summary in the same change.
+   - **Log lines record what was learned or verified** (findings, sources checked, test results, with versions and file paths), not what was done; commits already say that.
+   - **Order:** days newest first; entries within a day in the order they happened.
+   - If Decisions passes about 50 entries, raise splitting them into one file each; don't do it unasked.
 
 ## Repo files right now
 
@@ -71,6 +76,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - **D-033** Hero image: one opaque PNG, `images/cityskills-hero-image.png` (1280 × 640, under ~500 KB, no transparency), showing the wordmark only; alt text "cityskills". Its Illustrator source is gitignored. Tagline (README bold line): "Find NYC data, know its limits, tell your story."
 - **D-034** v1 ships with the two servers only. When `how_to_query` names another BetaNYC server (NYC311, Council, NYS Senate, Comptroller, City Record, MTA), the hub says it's a separate install; missingness labels it "available through another tool, not queryable here". Adding them is post-v1 (DEVLOG "After v1").
 - **D-035** A fourth skill, `cityskills-data-biography`: main path wonderings → missingness → data-biography → framing; notes file adds `## Data biographies` between Data map and Framing notes (six sections). Nine biography questions written independently; unknowns are "Open question". README credits Heather Krause and We All Count (not affiliated or endorsed) and *Data Feminism*.
+- **D-036** Devlog rules (refines D-014): D-numbers only for choices costly to undo or likely to prompt "why not X?"; small implementation changes are Log lines plus "Amended by Log" on the decision; Log lines record findings. Details in "Start of every session".
 ## Design rules
 
 **Ownership.** Users own their own skill folders (anything without the `cityskills-` prefix) and `cityskills-profile.md` and `cityskills-notes.md` at their project root. I own every `cityskills-*` folder and the server entries in `.mcp.json`. Updates replace only my files. Users' skills declare their place in their own comes-after / goes-to sections, never by editing the hub.
