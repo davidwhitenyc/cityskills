@@ -76,7 +76,7 @@ Things to know:
 
 ### 3. Create your profile (optional)
 
-The profile tells the skills about your organization or project goals, so their work fits what you're doing.
+The profile tells the skills about your organization, so their work fits what you're doing. It has six short, optional sections: your organization, your goals and issues, any area you always focus on, who you report to, how much detail you want to see, and anything to avoid.
 
 Copy `cityskills-core/assets/profile.example.md` from your skills folder to **`cityskills-profile.md` in your project root**, and fill it in. Updates never touch it, because it lives outside the skills folder.
 

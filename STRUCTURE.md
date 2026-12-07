@@ -114,7 +114,8 @@ cityskills/
 │   │   │                        in their own comes-after / goes-to sections), the rules for using the MCP servers,
 │   │   │                        reading the profile (cityskills-profile.md at the project root, if present; continue
 │   │   │                        with defaults if not and offer to create it; NEVER put its contents into a server
-│   │   │                        query), the working file (cityskills-notes.md at the project root, D-028: create it
+│   │   │                        query; adjust detail to "How much detail", respect "Things to avoid", and let the
+│   │   │                        notes file's place win over "Focus area" when they differ), the working file (cityskills-notes.md at the project root, D-028: create it
 │   │   │                        from assets/notes.example.md if missing and tell the user it may hold confidential
 │   │   │                        details; every skill reads and updates it; send the servers ONLY what's under
 │   │   │                        "Search terms", and ask before adding to that list), the main path (wonderings →
@@ -132,8 +133,11 @@ cityskills/
 │   │   ├── VERSION              The one place the set's version lives (e.g. 1.2.0)
 │   │   ├── assets/
 │   │   │   ├── profile.example.md   THE profile template (D-021). Users copy it to cityskills-profile.md at their
-│   │   │   │                        PROJECT ROOT, not in the skills folder, where no update can touch it. Holds the
-│   │   │   │                        user's organization or project goals; no "my skills" section. Tells users it is never
+│   │   │   │                        PROJECT ROOT, not in the skills folder, where no update can touch it. Six headed
+│   │   │   │                        sections, each optional, in plain prose (D-029): Organization, Goals and issues,
+│   │   │   │                        Focus area, Audiences, How much detail, Things to avoid. The headings are a
+│   │   │   │                        CONTRACT (note 4). A note beside "Things to avoid" says it may be the most
+│   │   │   │                        sensitive field. No "my skills" section. Tells users it is never
 │   │   │   │                        sent to the data portals but that their AI agent reads it (so the agent's own
 │   │   │   │                        privacy terms apply) and it shapes what the agent searches for, and that a pointer to their
 │   │   │   │                        own CLAUDE.md or AGENTS.md is enough if they already describe this there

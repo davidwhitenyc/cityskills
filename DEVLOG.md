@@ -11,8 +11,8 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
-2. **Author's decisions** (block steps 4–6): Claude.ai support (provisionally out). Decided: scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028).
-   - Still to decide, in order: profile fields; server rules for the hub (including rules for combining public data with an organization's own data, for public data that names individuals, and for requests about places outside NYC); pre-release tag and VERSION; hero image (single, or light and dark).
+2. **Author's decisions** (block steps 4–6): Claude.ai support (provisionally out). Decided: scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029).
+   - Still to decide, in order: server rules for the hub (including rules for combining public data with an organization's own data, for public data that names individuals, and for requests about places outside NYC); pre-release tag and VERSION; hero image (single, or light and dark).
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
@@ -24,6 +24,19 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-029 · Profile fields · 2026-12-06 · Accepted
+**Context:** D-021 made the profile hold the user's organization or project goals; D-028 moved project work into `cityskills-notes.md`. The profile keeps only what is stable and shapes every session.
+**Decision:** `profile.example.md` has six headed sections, each optional, in plain prose:
+- **Organization:** who you are or your role, in a sentence.
+- **Goals and issues:** what you work on.
+- **Focus area:** a standing place focus, if any. A project-specific area goes in the notes file's Questions section, and the notes file wins when the two differ.
+- **Audiences:** who you report to (e.g. the public, members, officials, funders).
+- **How much detail:** how much query detail, method and caveats you want to see.
+- **Things to avoid:** topics, data or framings that are off-limits for your organization.
+
+**Rejected:** a strict form (more predictable for the skills, but more work and off-putting for less technical users, against D-026); places only in the profile, or only in the notes (a standing focus and a project area are different things); "Technical level" as a heading (asks users to label themselves; "How much detail" describes what they want).
+**Consequences:** the six headings are a contract (note 4); renaming one is a major release. The hub adjusts detail to "How much detail" and respects "Things to avoid". Like everything outside "Search terms", the profile is never sent to the servers. "Things to avoid" may be the most sensitive field, so the template says so beside it. Narrows D-021's "nothing else" to these six fields.
 
 ### D-028 · How the skills connect: a main path and a shared working file · 2026-12-06 · Accepted
 **Context:** with the three skills defined (D-027), they need a shape and a way to pass work on. The work spans sessions, and the agent needs a guide for what it may send to the servers.
@@ -199,3 +212,5 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Decided the audience: people doing data work for civic change, with varied technical skill; the skills are nonpartisan (D-026). Rewrote the README's audience lines in neutral terms.
 - Defined the first three skills: wonderings, missingness and framing (D-027). Checked trabianshorters.com: the term appears as "Asset-Framing®", so the third skill is named `framing` and its guidance is written from the general asset-based idea, with Shorters and *Data Feminism* credited as influences.
 - Decided how the skills connect (D-028): a main path that any skill can join, and a shared `cityskills-notes.md` working file, created automatically, whose "Search terms" section is the only thing sent to the servers. Updated STRUCTURE.md, CLAUDE.md, `.gitignore`, INSTALL.md and ADAPTING.md to match.
+- Rewrote the README to lead with the project's goals, audience and three skills; corrected the privacy wording in the README and INSTALL.md (the agent reads the profile and notes; only search terms go to the portals); added *Data Feminism*, *Democracy's Data* and *DataStory* as influences.
+- Decided the profile's six fields (D-029), with "How much detail" in place of a technical-level label.
