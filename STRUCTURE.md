@@ -43,9 +43,9 @@ cityskills/
 ├── DEVLOG.md                    COMMITTED and public (D-014): how the set is designed and built. Three sections:
 │                                Now (focus, next steps, blockers; edited in place), Decisions (D-001…, context /
 │                                decision / rejected / consequences; never edited after acceptance, superseded by new
-│                                entries), Log (dated, append-only; days newest first, in order within a day).
-│                                Explains WHY; CHANGELOG says WHAT changed for users. Never holds tokens, personal
-│                                details or client information
+│                                entries; small changes are amended on the status line, D-036), Log (dated,
+│                                append-only; days newest first, in order within a day). Explains WHY; CHANGELOG says
+│                                WHAT changed for users. Never holds tokens, personal details or client information
 ├── STRUCTURE.md                 COMMITTED and public (D-016): THIS FILE. The planned file tree and design notes; the
 │                                reference for every structural question and home of the pre-release checklist (note 3).
 │                                Maintainer-facing: users don't need it. Updated when a decision changes the structure
