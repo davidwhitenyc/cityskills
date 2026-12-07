@@ -1,6 +1,6 @@
 ---
 name: cityskills-core
-description: Shared rules and starting point for the cityskills set, for New York City public data in civic work. Use for any request to find, check, query or report on NYC open data with the ny-data-registry-mcp and socrata servers, and before using any other cityskills skill (wonderings, missingness, framing) or a skill built on them. Sets up the project's notes file, reads the user's profile, and holds the rules for what may be sent to the servers.
+description: Shared rules and starting point for the cityskills set, for New York City public data in civic work. Use for any request to find, check, query or report on NYC open data with the ny-data-registry-mcp and socrata servers, and before using any other cityskills skill (wonderings, missingness, data-biography, framing) or a skill built on them. Sets up the project's notes file, reads the user's profile, and holds the rules for what may be sent to the servers.
 license: MIT
 compatibility: Needs Node.js 22.16+ and two local MCP servers, ny-data-registry-mcp and socrata, configured as in the cityskills .mcp.json.
 ---
@@ -27,13 +27,14 @@ The hub of cityskills. Every cityskills skill, and every skill a user builds on 
 
 ## The workflow
 
-The main path is **wonderings → missingness → framing**:
+The main path is **wonderings → missingness → data-biography → framing**:
 
 - **wonderings:** frame the user's questions so public data can answer them.
 - **missingness:** show what data is available, where it has gaps, and what isn't there.
+- **data-biography:** describe where each chosen dataset came from and what it can support.
 - **framing:** report findings without deficit framing.
 
-Any skill can be used on its own; if it needs something an earlier step would have produced, it asks. Two backward links: from missingness to wonderings when the data isn't there and the question needs reframing, and from missingness to framing when what isn't there is itself the story. Other skills say where they fit in their own "Comes after / goes to" sections.
+Any skill can be used on its own; if it needs something an earlier step would have produced, it asks. Other links: from missingness to wonderings when the data isn't there and the question needs reframing; from missingness to framing when what isn't there is itself the story; and from data-biography back to missingness when a dataset can't support the question. Other skills say where they fit in their own "Comes after / goes to" sections.
 
 ## Rules for the servers
 
@@ -59,4 +60,4 @@ When a user asks to add their own skill, copy `assets/SKILL.template.md` and `as
 ## Comes after / goes to
 
 - **Comes after:** nothing; this is the starting point.
-- **Goes to:** wonderings for a new question, missingness for a known topic or dataset, framing for a draft or findings to report.
+- **Goes to:** wonderings for a new question, missingness for a known topic, data-biography for a dataset the user already has, framing for a draft or findings to report.

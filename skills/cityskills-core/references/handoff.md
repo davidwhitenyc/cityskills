@@ -10,13 +10,14 @@ If the notes file doesn't exist, copy `../assets/notes.example.md` to `cityskill
 
 ## The sections
 
-The file has five sections, always in this order and with these exact headings. Other skills find their input by these headings, so never rename, reorder or remove them.
+The file has six sections, always in this order and with these exact headings. Other skills find their input by these headings, so never rename, reorder or remove them.
 
 | Section | Written by | Read by |
 |---|---|---|
 | `## Questions` | wonderings | every skill |
 | `## Search terms` | any skill, with the user's approval | every skill, before any server call |
-| `## Data map` | missingness | wonderings, framing |
+| `## Data map` | missingness | wonderings, data-biography, framing |
+| `## Data biographies` | data-biography | framing, and the user |
 | `## Framing notes` | framing | framing, and the user |
 | `## Log` | every skill | every skill, to pick up where the last session stopped |
 
@@ -66,6 +67,26 @@ What the data looks like for each question. One block per question, with one lin
 
 `<status>` is one of the missingness skill's categories: `Available`, `Available elsewhere`, `Has gaps (<kind>)`, `Not found`, `Not published (lead)` or `Not collected (lead)`. Kinds of gap: missing years, missing places, too coarse, empty fields, withheld, not updated. Every line names its portal, dataset ID or link, and as-of date, so the citation rule in `../SKILL.md` can be met from the notes alone.
 
+### Data biographies
+
+One block per dataset, headed with its name, portal and ID, answering the data-biography skill's questions. Each answer names its source; an unknown answer is `Open question`.
+
+```markdown
+### <dataset name> (<portal>, <dataset ID>)
+- For: Q1, Q2
+- Who: <who collected it; who publishes it now>
+- Why: <the program, law, service or purpose it was collected for>
+- How: <how it was collected; who decided what to record>
+- Covers: <what, where and when; who or what isn't counted>
+- Definitions: <how key terms are defined; any changes>
+- Changes: <updates, breaks, changes in method or coverage>
+- Before publication: <cleaning, combining, summarizing, values withheld>
+- Whose view: <whose needs shaped it; whose experience it might miss>
+- Fit: <what it can and can't support for these questions>
+- Open questions: <what's unknown; what to ask the publisher>
+- Sources: <where each answer came from>
+```
+
 ### Framing notes
 
 Notes for reporting the findings, one block per question or finding.
@@ -87,10 +108,11 @@ One line per piece of work, newest last, so the next session can see where thing
 
 ## How the skills connect
 
-The main path is wonderings → missingness → framing; any skill can be used on its own. Two backward links:
+The main path is wonderings → missingness → data-biography → framing; any skill can be used on its own. Three backward or skipping links:
 
 - **missingness → wonderings:** when the data isn't there and the question needs reframing. Add a note under the question and a Log line; wonderings revises it under the same number.
 - **missingness → framing:** when what isn't there is itself the story. Note it in the Data map line, so framing can use it.
+- **data-biography → missingness:** when a dataset can't support the question. Note it under "Fit", so missingness can look for another source.
 
 ## Sections for your own skills
 

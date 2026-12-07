@@ -86,7 +86,7 @@ The profile is never sent to the data portals: the skills use it to decide what 
 
 Commit your skills folder, your MCP settings file, `skills-lock.json` (if you used npx) and, if you chose to, `cityskills-profile.md`. Teammates who clone your project then get the same setup.
 
-Once you start using the skills, they create **`cityskills-notes.md`** in your project root: a working file where they record your questions, the data they find and your framing notes. Like the profile, it may hold confidential project details, so committing it is your choice. Only its "Search terms" section is ever sent to the servers; your AI agent reads the rest, under its own privacy terms.
+Once you start using the skills, they create **`cityskills-notes.md`** in your project root: a working file where they record your questions, the data they find, the history of the datasets you choose and your framing notes. Like the profile, it may hold confidential project details, so committing it is your choice. Only its "Search terms" section is ever sent to the servers; your AI agent reads the rest, under its own privacy terms.
 
 ### 5. Check it works
 

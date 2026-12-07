@@ -22,9 +22,10 @@ cityskills starts where people start. It helps you work out what you want to kno
 
 1. **Start from your questions, not from a dataset.** *Wonderings* is a short conversation that helps you work out what you want to know and why, then turns it into exploratory questions (what to count, where, over what period, compared with what) and the words datasets actually use.
 2. **See what's there, and what isn't.** *Missingness* shows what data is available, where it has gaps and what is absent altogether. Often the story is in what isn't there.
-3. **Tell the story without deficit framing.** *Framing* helps you report what you find without reducing communities to their problems.
+3. **Know where your data comes from.** *Data-biography* describes each dataset you choose: who collected it and why, how, what it leaves out, and what it can and can't support.
+4. **Tell the story without deficit framing.** *Framing* helps you report what you find without reducing communities to their problems.
 
-Use them in that order or on their own. A fourth skill, *cityskills-core*, holds the rules they share; every skill starts there.
+Use them in that order or on their own. One more skill, *cityskills-core*, holds the rules they share; every skill starts there.
 
 ## How it works
 
@@ -33,7 +34,7 @@ cityskills runs inside an AI agent that supports skills and MCP, the standard wa
 - [BetaNYC's ny-data-registry-mcp](https://github.com/BetaNYC/ny-data-registry-mcp) finds datasets across New York's data portals.
 - [socrata-mcp-server](https://github.com/npstorey/socrata-mcp-server) reads live dataset details and runs queries on portals such as NYC Open Data.
 
-As you work, the skills keep a notes file in your project, `cityskills-notes.md`, with your questions, the data they find and your framing notes, so you can pick up where you left off. An optional profile, `cityskills-profile.md`, tells them about your organization's goals.
+As you work, the skills keep a notes file in your project, `cityskills-notes.md`, with your questions, the data they find, the history of the datasets you choose and your framing notes, so you can pick up where you left off. An optional profile, `cityskills-profile.md`, tells them about your organization's goals.
 
 The skills are plain files you copy into your project. They're yours to use as they are, adapt, or build on with skills of your own.
 
@@ -54,4 +55,4 @@ Only the search terms listed in your notes file are sent to public data portals,
 - [ny-data-registry-mcp](https://github.com/BetaNYC/ny-data-registry-mcp) by BetaNYC. Registry data is licensed CC BY-SA 4.0.
 - [socrata-mcp-server](https://github.com/npstorey/socrata-mcp-server) by npstorey, MIT licence.
 - Project structure inspired by Yan Holtz's [dataviz-skills](https://github.com/holtzy/dataviz-skills).
-- Influences: *Data Feminism* by Catherine D'Ignazio and Lauren F. Klein; *Democracy's Data* by Dan Bouk; *DataStory* by Nancy Duarte.
+- Influences: *Data Feminism* by Catherine D'Ignazio and Lauren F. Klein; *Democracy's Data* by Dan Bouk; *DataStory* by Nancy Duarte; the data biography, from Heather Krause and We All Count.

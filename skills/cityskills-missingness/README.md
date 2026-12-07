@@ -13,7 +13,7 @@ For each of your questions, missingness searches New York's data portals, checks
 
 Each finding says how sure it is. Often the story is in what isn't there, so missingness is careful never to claim more than it can show.
 
-The results go in your project's notes file, with a citation for every dataset, ready for the framing skill.
+The results go in your project's notes file, with a citation for every dataset, ready for the data-biography and framing skills.
 
 ## What it doesn't do
 

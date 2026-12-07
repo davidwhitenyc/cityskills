@@ -16,7 +16,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
    - ~~Full tool parameter schemas for both servers from source, including what `how_to_query` returns.~~ Done 2026-12-06.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
 4. ~~**Hub and contract files**~~ Done 2026-12-06. In drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → in the hub's `assets/`: `profile.example.md`, `notes.example.md`, `SKILL.template.md`, `README.template.md` → the hub's README.md and LICENSE copy. Done already: `.mcp.json`, VERSION (`0.0.0`).
-5. **The skills:** SKILL.md and README.md for `cityskills-wonderings`, `cityskills-missingness` and `cityskills-framing`.
+5. **The skills:** SKILL.md and README.md for each. Done: `cityskills-wonderings`, `cityskills-missingness`, `cityskills-data-biography` (D-035). Still to write: `cityskills-framing`.
 6. **Root docs:** drafted: README.md, INSTALL.md, ADAPTING.md, AGENTS.md, CHANGELOG.md. Still to finish: their TODOs (example prompts, Socrata token steps, template and handoff details), skill links and AGENTS.md rows once the skills exist, and the hero image.
 7. **Release v1.0.0:** pre-release checklist (STRUCTURE.md note 3), manual install test, trial requests, tag, `gh release create`.
 
@@ -26,6 +26,12 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-035 · A fourth skill: data-biography · 2026-12-06 · Accepted
+**Context:** once users have chosen datasets, knowing where each came from (who collected it, why, how, what it leaves out) helps them use it fairly and explain it honestly. The data biography comes from Heather Krause and We All Count, and fits *Data Feminism*'s attention to how data is made. A web search found no trademark on the term, and the author checked We All Count's course page: no mark.
+**Decision:** v1 adds `cityskills-data-biography`. The main path becomes wonderings → missingness → data-biography → framing, with a new link from data-biography back to missingness when a dataset can't support the question. The notes file gains a sixth section, `## Data biographies`, between Data map and Framing notes. Each biography answers nine questions written independently for cityskills (who, why, how, coverage, definitions, changes, before publication, whose view, fit), cites a source for each answer, and records unknowns as "Open question". Its README credits Heather Krause and We All Count, says the skill is not affiliated with or endorsed by them, and credits *Data Feminism*.
+**Rejected:** a separate biography file per dataset (more files and a naming scheme); reproducing a published biography template (written independently instead); shipping it after v1 (it completes the path, and the notes file's contract is free to change before v1).
+**Consequences:** amends D-027 (four skills) and D-028 (six notes sections). `handoff.md`, `notes.example.md`, the hub's SKILL.md and README, missingness, the root README, INSTALL.md, AGENTS.md and STRUCTURE.md updated to match.
 
 ### D-034 · v1 ships with two servers; other BetaNYC servers come later · 2026-12-06 · Accepted
 **Context:** the registry's `how_to_query` can hand off to six other BetaNYC servers (`data/handoffs.json` at v0.4.0): NYC311, NYC Council, NYS Senate, NYC Comptroller, NYC City Record and MTA. Several fit the NYC civic audience, but each adds setup (some need API keys), testing and an `.mcp.json` entry.
@@ -77,7 +83,7 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 **Rejected:** a strict form (more predictable for the skills, but more work and off-putting for less technical users, against D-026); places only in the profile, or only in the notes (a standing focus and a project area are different things); "Technical level" as a heading (asks users to label themselves; "How much detail" describes what they want).
 **Consequences:** the six headings are a contract (note 4); renaming one is a major release. The hub adjusts detail to "How much detail" and respects "Things to avoid". Like everything outside "Search terms", the profile is never sent to the servers. "Things to avoid" may be the most sensitive field, so the template says so beside it. Narrows D-021's "nothing else" to these six fields.
 
-### D-028 · How the skills connect: a main path and a shared working file · 2026-12-06 · Accepted
+### D-028 · How the skills connect: a main path and a shared working file · 2026-12-06 · Accepted · Path and sections amended by D-035
 **Context:** with the three skills defined (D-027), they need a shape and a way to pass work on. The work spans sessions, and the agent needs a guide for what it may send to the servers.
 **Decision:**
 - **Shape:** wonderings → missingness → framing is the main path, but each skill also works alone and asks for what it's missing. Two backward links: missingness → wonderings (reframe when data is absent) and missingness → framing (when absence is the story).
@@ -88,7 +94,7 @@ Decisions D-001 to D-008 were made in earlier planning sessions and recorded her
 **Rejected:** a strict pipeline (forces every user through every step); independent tools with no order (loses the arc); handoffs in the conversation only (lost between sessions); saving only when the user asks (the file is what guides the servers, so it should always exist); one file per investigation (a folder and a choice each time; can come later).
 **Consequences:** the user owns the file; updates never touch it. Its section names join the contract files (via `handoff.md` and `assets/notes.example.md`), so changing them is a major release. This repo's `.gitignore` ignores `cityskills-notes.md`, so a test file is never committed. The profile holds who the user is; the notes file holds what they're working on.
 
-### D-027 · The first three skills · 2026-12-06 · Accepted
+### D-027 · The first three skills · 2026-12-06 · Accepted · A fourth added by D-035
 **Context:** with scope (D-025) and audience (D-026) settled, the author defined the skills for v1.
 **Decision:** v1 has three skills besides the hub:
 - `cityskills-wonderings`: helps users frame questions about their project in a way that helps them locate data.
@@ -266,3 +272,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Wrote the hub's README.md (for people: the two project-root files, ownership, the update reminder, the ADAPTING.md link) and copied LICENSE into the hub. The hub is complete.
 - Wrote `cityskills-wonderings` (SKILL.md and README.md): an inquiry conversation in five moves (story, wonder, why, shape and translate, choose and hand on) that ends with exploratory data questions and approved search terms in the data's own vocabulary. Extended `handoff.md`'s question format (Why, Data question, Measure, Compare with, Likely publishers). Checked the claim that dataset search is keyword-based against the servers' source: the registry adds stems, a 32-entry synonym list and 24 topics, so the README says search "works from the words you type" and credits that help. Added a "Why" section to the README and wonderings' row to AGENTS.md.
 - Wrote `cityskills-missingness` (SKILL.md and README.md): six statuses (Available, Available elsewhere, Has gaps, Not found, and two leads: Not published, Not collected) with how sure each can be; six kinds of gap; metadata checks plus aggregate summary queries; respectful wording about absence; a single neutral mention of asking the agency or a public records request. Its README credits *Data Feminism*. `handoff.md` now lists the statuses, completing the notes file's contract.
+- Added a fourth skill, `cityskills-data-biography` (D-035). A web search found no trademark on "data biography"; We All Count's site refused automated fetches, so the author checked its course page directly (no mark). Wrote its SKILL.md and README.md, added the "Data biographies" section to the notes file, and updated the main path everywhere.

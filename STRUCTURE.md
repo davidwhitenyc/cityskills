@@ -123,7 +123,8 @@ cityskills/
 │   │   │                        from assets/notes.example.md if missing and tell the user it may hold confidential
 │   │   │                        details; every skill reads and updates it; send the servers ONLY what's under
 │   │   │                        "Search terms", and ask before adding to that list), the main path (wonderings →
-│   │   │                        missingness → framing, any skill usable alone), and adding a skill (scaffold it
+│   │   │                        missingness → data-biography → framing, any skill usable alone), and adding a
+│   │   │                        skill (scaffold it
 │   │   │                        from assets/)
 │   │   ├── README.md            For PEOPLE, not agents (see note 9): what the hub is and why every other skill needs it,
 │   │   │                        how to set up cityskills-profile.md at the project root, the ownership rule (which files
@@ -150,7 +151,8 @@ cityskills/
 │   │   │   │                        cityskills-notes.md at the user's PROJECT ROOT, automatically, one per project;
 │   │   │   │                        updates never touch the copy. Fixed sections, in order: Questions (wonderings),
 │   │   │   │                        Search terms (the ONLY text sent to the servers), Data map (missingness),
-│   │   │   │                        Framing notes (framing), Log (dated one-liners from every skill). Users' own skills
+│   │   │   │                        Data biographies (data-biography, D-035), Framing notes (framing), Log (dated
+│   │   │   │                        one-liners from every skill). Users' own skills
 │   │   │   │                        add sections below these. Section names are a CONTRACT (note 4): renaming one is a
 │   │   │   │                        major release. Says at the top that the file may hold confidential project details
 │   │   │   │                        and that committing it is the user's choice
@@ -167,8 +169,8 @@ cityskills/
 │   │       ├── handoff.md       How skills pass work on (D-028), users' skills included: the format of
 │   │       │                    cityskills-notes.md (each section's purpose, who writes it, what an entry looks
 │   │       │                    like), the rule that only "Search terms" is sent to the servers, how users' skills
-│   │       │                    add their own sections, and the main path with its two backward links
-│   │       │                    (missingness → wonderings, missingness → framing)
+│   │       │                    add their own sections, and the main path with its other links
+│   │       │                    (missingness → wonderings, missingness → framing, data-biography → missingness)
 │   │       └── <shared-topic>.md
 │   │
 │   ├── cityskills-wonderings/   (D-027) Helps users frame questions about their project in a way that helps them
@@ -211,6 +213,16 @@ cityskills/
 │   │   │                        needed. What kinds of missingness it distinguishes (e.g. not found in the sources
 │   │   │                        searched, not published, not collected) is settled when it's designed. Its README may
 │   │   │                        credit Data Feminism (D'Ignazio and Klein), decided when the README is written
+│   │   ├── SKILL.md
+│   │   └── README.md
+│   │
+│   ├── cityskills-data-biography/  (D-035) Writes a data biography for each dataset the user chooses: who collected
+│   │   │                        it, why, how, what it covers and leaves out, definitions, changes, what was done
+│   │   │                        before publication, whose view shaped it, and fit for the question. Unknown answers
+│   │   │                        are "Open question", never guesses. Writes to the notes file's "Data biographies"
+│   │   │                        section. Same layout as wonderings. Its README credits the data biography to Heather
+│   │   │                        Krause and We All Count (questions written independently; not affiliated or
+│   │   │                        endorsed) and Data Feminism
 │   │   ├── SKILL.md
 │   │   └── README.md
 │   │
@@ -289,7 +301,7 @@ Changes to these follow the versioning promise in ADAPTING.md and are listed und
 
 - The hub's SKILL.md holds the workflow map. It covers the set's own skills; users' skills declare their place in their own comes-after / goes-to sections (D-021).
 - Every skill opens by sending the agent to the hub and ends with comes-after / goes-to.
-- The main path is wonderings → missingness → framing, and any skill can be used alone (D-028).
+- The main path is wonderings → missingness → data-biography → framing, and any skill can be used alone (D-028, D-035).
 - Skills pass work on through `cityskills-notes.md` at the project root, whose format `handoff.md` defines. Only its "Search terms" section is sent to the servers.
 - MCP tool names appear only in `mcp-tools.md` (checked by hand before release; see note 3).
 

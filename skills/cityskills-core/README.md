@@ -17,7 +17,7 @@ You don't use it directly. Your agent reads it whenever it uses one of the other
 
 **Your profile (optional):** copy `assets/profile.example.md` to `cityskills-profile.md` in your project's root folder and fill in what you want: your organization, your goals and issues, any area you always focus on, who you report to, how much detail you want to see, and anything to avoid.
 
-**Your notes file:** the skills create `cityskills-notes.md` in your project root the first time they need it. It holds your questions, the search terms you've approved, the data they find and your framing notes.
+**Your notes file:** the skills create `cityskills-notes.md` in your project root the first time they need it. It holds your questions, the search terms you've approved, the data they find, the history of the datasets you choose and your framing notes.
 
 Neither file is ever sent to the data portals; only the search terms you approve are. Your AI agent does read both, so its own privacy terms apply. Both may hold confidential details, so committing them is your choice.
 

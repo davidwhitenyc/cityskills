@@ -60,11 +60,12 @@ Describe absence as a property of the data, never as a failing of the agency tha
 
 Offer the user whichever fits:
 
-- **framing**, when what isn't there is part of the story, or to report what was found;
+- **data-biography**, for the datasets they choose to use, to see where each came from and what it can support;
+- **framing**, when what isn't there is part of the story;
 - **wonderings**, to reframe a question the data can't answer, under the same question number;
 - **getting the data:** if the user wants data that isn't published, they may choose to ask the agency that holds it, or make a public records request. Mention this once, neutrally; don't press it.
 
 ## Comes after / goes to
 
-- **Comes after:** wonderings, or nothing if the user arrives with a question.
-- **Goes to:** framing; or back to wonderings to reframe a question.
+- **Comes after:** wonderings, or nothing if the user arrives with a question; or data-biography, when a dataset can't support the question.
+- **Goes to:** data-biography; framing when what isn't there is the story; or back to wonderings to reframe a question.
