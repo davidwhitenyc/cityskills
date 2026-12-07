@@ -11,7 +11,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
-2. **Author's decisions** (block steps 4–6): Claude.ai support (provisionally out). Decided: scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029); server rules for the hub (D-030).
+2. **Author's decisions** (block steps 4–6). Decided: chat apps out of scope (D-031); scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028); profile fields (D-029); server rules for the hub (D-030).
    - Still to decide, in order: pre-release tag and VERSION; hero image (single, or light and dark).
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
@@ -24,6 +24,12 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-031 · Chat apps are out of scope · 2026-12-06 · Accepted
+**Context:** Claude.ai and the chat side of desktop apps install skills one at a time as uploads (descriptions of 200 characters or fewer), and "skills can't explicitly reference other skills" (support.claude.com, "Creating custom skills"). They also have no project folder. Desktop apps that include a coding agent load project skills like any coding agent (code.claude.com/docs/en/desktop).
+**Decision:** cityskills supports agents that load skills from a project folder and run local MCP servers, whether in a terminal or a desktop app. Chat apps, on the web or desktop, are out of scope.
+**Rejected:** a separate chat edition (self-contained skills with short descriptions and no hub, notes file or profile: a second product to maintain).
+**Consequences:** INSTALL.md's "Not supported" section names chat apps and gives the reasons in one line. Coding agents with a desktop interface are covered by the general instructions, which lowers the setup floor for less technical users (D-026) without naming a specific app (D-006). Unverified: whether a desktop coding mode loads a project `.mcp.json`; check in the manual install test before release.
 
 ### D-030 · Server rules the hub enforces · 2026-12-06 · Accepted
 **Context:** every skill shares the same standing rules for using the servers and handling what they return. They follow from scope (D-025), audience (D-026), the notes file (D-028) and known server limits.
@@ -228,3 +234,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Rewrote the README to lead with the project's goals, audience and three skills; corrected the privacy wording in the README and INSTALL.md (the agent reads the profile and notes; only search terms go to the portals); added *Data Feminism*, *Democracy's Data* and *DataStory* as influences.
 - Decided the profile's six fields (D-029), with "How much detail" in place of a technical-level label.
 - Decided the six server rules the hub enforces (D-030): places outside NYC, combining with an organization's own data, data naming individuals, ArcGIS results, freshness checks and citing sources.
+- Checked Claude's docs on desktop apps. The chat side uploads skills one at a time (200-character descriptions) and skills "can't explicitly reference other skills"; a desktop coding mode loads project skills like any coding agent. Chat apps are out of scope (D-031); whether a desktop coding mode loads `.mcp.json` goes on the install test.

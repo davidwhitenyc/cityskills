@@ -270,7 +270,7 @@ The layout of the repo *is* the install, so check these rules by hand before eve
 13. `.mcp.json` pins exact server versions and has no `SOCRATA_APP_TOKEN` entry.
 14. No `.gitkeep` files left in `skills/` (placeholders from development; everything in `skills/` is copied to users).
 
-A quick manual install test before tagging: copy `skills/*` into an empty project's skills folder, open a few skills, and confirm their links resolve.
+A quick manual install test before tagging: copy `skills/*` into an empty project's skills folder, open a few skills, and confirm their links resolve. Also open that project in a desktop app's coding mode and check that it loads the project `.mcp.json` servers (unverified in the docs, D-031).
 
 ### 4. Contract files
 

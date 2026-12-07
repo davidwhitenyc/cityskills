@@ -104,4 +104,4 @@ Same steps, but copy into your agent's **personal** skills folder (with npx, add
 
 ## Not supported
 
-Claude.ai and other web chat apps. The skills need two servers running locally on your computer.
+Chat apps, on the web or desktop. Skills there are added one at a time and can't refer to each other, and there's no project folder for your notes file. Coding agents with a desktop interface work like any other coding agent.
