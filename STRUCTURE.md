@@ -1,6 +1,6 @@
 # cityskills: repo structure
 
-**Status:** planned structure, revised 2026-12-06. Most files in the tree don't exist yet; this document is the plan they're built from. What the skills do has **not** been decided. The set is named **cityskills** (D-018): the repo name and the prefix on every skill folder. `<skill-a>` and `<skill-b>` are placeholders the author fills in. The reasoning behind each decision is in DEVLOG.md (cited as D-numbers).
+**Status:** planned structure, revised 2026-12-06. The root files exist (several as drafts); the files inside `skills/` don't yet. This document is the plan they're built from. The set is named **cityskills** (D-018): the repo name and the prefix on every skill folder. It covers New York City (D-025), for people doing data work for civic change (D-026). The first three skills are named and defined in one line each (D-027); what goes inside each one is designed next. The reasoning behind each decision is in DEVLOG.md (cited as D-numbers).
 
 **The author's decisions:**
 
@@ -141,10 +141,13 @@ cityskills/
 │   │       ├── handoff.md       The format skills use to pass results to each other (users' skills included)
 │   │       └── <shared-topic>.md
 │   │
-│   ├── cityskills-<skill-a>/    Shared prefix, so names never clash with users' skills. Shown with ALL FOUR kinds of
-│   │   │                        content the Agent Skills spec allows, plus README.md. Only SKILL.md and README.md are
-│   │   │                        required in this set; a skill includes scripts/, references/ or assets/ only when it
-│   │   │                        has something to put there (see note 9)
+│   ├── cityskills-wonderings/   (D-027) Helps users frame questions about their project in a way that helps them
+│   │   │                        locate data. Shared prefix, so names never clash with users' skills.
+│   │   │                        Shown here with ALL FOUR kinds of content the Agent Skills spec allows, plus
+│   │   │                        README.md, as the reference layout for every skill. Only SKILL.md and README.md are
+│   │   │                        required in this set; which optional folders wonderings actually uses is decided when
+│   │   │                        it's designed (a skill includes scripts/, references/ or assets/ only when it has
+│   │   │                        something to put there; see note 9)
 │   │   │
 │   │   ├── SKILL.md             1. REQUIRED (spec). The instructions the agent loads when the skill activates.
 │   │   │                        Frontmatter: portable fields only. Body under 500 lines (spec: < 5,000 tokens recommended).
@@ -172,8 +175,23 @@ cityskills/
 │   │       └── <file>              guidance: templates (e.g. an output or report template), images, data files
 │   │                               (lookup tables, schemas). Third-party content here needs its own LICENSE.txt
 │   │
-│   └── cityskills-<skill-b>/    Same layout as <skill-a>: SKILL.md and README.md always; scripts/, references/,
-│       ├── SKILL.md             assets/ only when needed
+│   ├── cityskills-missingness/  (D-027) Shows what data is available, what data has gaps and what is absent
+│   │   │                        altogether; often the story of the data is that it is absent. Same layout as
+│   │   │                        wonderings: SKILL.md and README.md always; scripts/, references/, assets/ only when
+│   │   │                        needed. What kinds of missingness it distinguishes (e.g. not found in the sources
+│   │   │                        searched, not published, not collected) is settled when it's designed. Its README may
+│   │   │                        credit Data Feminism (D'Ignazio and Klein), decided when the README is written
+│   │   ├── SKILL.md
+│   │   └── README.md
+│   │
+│   └── cityskills-framing/      (D-027) Helps users avoid deficit framing when they report on data. Guidance is written
+│       │                        in general terms from the broad asset-based approach, not from any single proprietary
+│       │                        framework. Same layout as wonderings: SKILL.md and README.md always; optional folders
+│       │                        only when needed. Its README credits two influences: Trabian Shorters' Asset-Framing®,
+│       │                        with a line saying the skill is not affiliated with or endorsed by him or BMe
+│       │                        Community, and Data Feminism by Catherine D'Ignazio and Lauren F. Klein. Never named
+│       │                        or described as "Asset-Framing" (a registered trademark)
+│       ├── SKILL.md
 │       └── README.md
 ```
 
