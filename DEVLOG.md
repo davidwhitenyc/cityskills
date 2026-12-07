@@ -7,7 +7,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 ## Now
 
-**Focus:** v1.0.0 release commit made; next, the author tags `v1.0.0` and creates the GitHub release. The desktop check and live trial requests are deferred.
+**Focus:** v1.0.0 is released. Next: the deferred checks (desktop coding mode loading `.mcp.json`, D-031; live trial requests), then the "After v1" list. Fixes from those go out as patch or minor releases.
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
@@ -18,7 +18,7 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 4. ~~**Hub and contract files**~~ Done 2026-12-06. In drafting order: hub SKILL.md → `mcp-tools.md` → `handoff.md` → in the hub's `assets/`: `profile.example.md`, `notes.example.md`, `SKILL.template.md`, `README.template.md` → the hub's README.md and LICENSE copy. Done already: `.mcp.json`, VERSION (`0.0.0`).
 5. ~~**The skills:**~~ Done 2026-12-06: `cityskills-wonderings`, `cityskills-missingness`, `cityskills-data-biography` (D-035), `cityskills-framing`.
 6. ~~**Root docs:**~~ Done 2026-12-06: README.md (with the hero image), INSTALL.md, ADAPTING.md, AGENTS.md, CHANGELOG.md.
-7. **Release v1.0.0:** done 2026-12-06: pre-release checklist, copy-install test, npx install from the commit SHA. Deferred: the desktop coding-mode check (D-031) and trial requests with a live agent. Release commit done 2026-12-06 (VERSION, CHANGELOG, README tag and setup steps). Still to run by the author: `git tag v1.0.0`, push the tag, `gh release create`.
+7. **Release v1.0.0:** done 2026-12-06: pre-release checklist, copy-install test, npx install from the commit SHA. Deferred: the desktop coding-mode check (D-031) and trial requests with a live agent. Released 2026-12-06: tag `v1.0.0`, GitHub release, install from the tag verified.
 
 **After v1 (not blocking the release):**
 - Consider adding some of the six other BetaNYC servers the registry hands off to (D-034): NYC311 (`@betanyc/nyc-311-mcp`), NYC Council (`@betanyc/nyc-council-mcp`), NYS Senate (`@betanyc/nys-openlegislation-mcp`), NYC Comptroller (`@betanyc/nyc-checkbook-mcp`), NYC City Record (`@betanyc/nyc-record-mcp`) and MTA (`mta-mcp`). Each needs checking (package, version, keys, licence) and adds setup and testing; each addition is a minor release.
@@ -280,3 +280,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Added the hero image as `images/cityskills-hero-image.png` (1280 × 640, 23 KB, solid black background) in place of D-033's planned `hero.png`. It shows the wordmark only, so its alt text is "cityskills" and the README's bold line carries the tagline; this avoids a screen reader reading the tagline twice. The Illustrator source (`images/*.ai`) is gitignored. Removed `images/.gitkeep`.
 - Final check before v1: pre-release checks, root-doc links and anchors, outdated wording, neutrality and respectful wording, sizes. All pass. Fixed two items: CLAUDE.md's outdated "most planned files don't exist yet", and the hub's rule 4 example "voter … lists", now "contact, member or donor lists" so the hub reads as neutral.
 - Release commit for v1.0.0: VERSION 1.0.0, the CHANGELOG 1.0.0 entry, the README's "Get started" with the real tag (replacing "Not released yet"), and the draft notes removed from INSTALL.md and ADAPTING.md. For this first release only, the README's real tag goes in before tagging (CLAUDE.md's step 7 puts it after), so the tagged README shows the install command.
+- **Released v1.0.0.** Tag `v1.0.0` on `e113922`; GitHub release https://github.com/davidwhitenyc/cityskills/releases/tag/v1.0.0, with the CHANGELOG entry as its notes (a wrapped paste first created it without a title or notes; fixed with `gh release edit`). Verified as a user would: `npx skills add davidwhitenyc/cityskills@v1.0.0 --copy -a claude-code` pinned to the tag and installed all five skills, VERSION 1.0.0.
