@@ -1,10 +1,13 @@
 # cityskills
 
-<!-- HERO IMAGE: insert here, e.g. ![cityskills](images/hero.png) (images live in images/, D-019) -->
+<!-- HERO IMAGE (D-033): replace this comment with
+     ![cityskills: Find NYC data, know its limits, tell your story.](images/hero.png)
+     and delete images/.gitkeep in the same commit. -->
+
 
 By **David White** · [david.white@changemakerdata.nyc](mailto:david.white@changemakerdata.nyc) · [changemakerdata.nyc](https://changemakerdata.nyc)
 
-**Find New York City public data, see what's missing, and tell its story with care.**
+**Find NYC data, know its limits, tell your story.**
 
 cityskills is a set of skills for AI agents. It's made for organizers, advocates and data teams working for civic change, from community groups to unions and nonprofits. The skills help them use public data to strengthen their communities and tell the story of the data to the public, stakeholders and officials.
 
