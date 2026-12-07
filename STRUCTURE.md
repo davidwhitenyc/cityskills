@@ -84,7 +84,7 @@ cityskills/
 │                                and git, both with <tag>); add the MCP servers (merging into an existing .mcp.json; other agents use
 │                                the same values); using your own Socrata app token (optional); commit; check it works;
 │                                create cityskills-profile.md at your project root (optional, D-021); install for
-│                                yourself in every project; not supported (Claude.ai and web chat apps).
+│                                yourself in every project; not supported (chat apps, web or desktop, D-031).
 │                                Covers GETTING SET UP only; adding skills and updating live in ADAPTING.md
 ├── ADAPTING.md                  For users, LIVING WITH THE SKILLS after install: writing their own skills on the two
 │                                servers (scaffolded from the hub's assets/ templates, never the cityskills- prefix; each
@@ -304,7 +304,7 @@ Changes to these follow the versioning promise in ADAPTING.md and are listed und
   - Source: https://agentskills.io/specification
 - **Claude Code:** `description` plus `when_to_use` is cut off at 1,536 characters. It loads skills only from `.claude/skills/` (project), `~/.claude/skills/`, `--add-dir` folders, plugins and claude.ai. It does **not** read `.agents/skills/`, even as a fallback. Sources: https://code.claude.com/docs/en/skills and https://code.claude.com/docs/en/memory
 - **npx skills:** finds `skills/<name>/SKILL.md`. Project installs default to the agent's project folder (`.claude/skills/` for Claude Code). `--copy` installs real files instead of symlinks. Source: https://github.com/vercel-labs/skills
-- **Claude.ai:** one skill per ZIP, and descriptions of 200 characters or fewer. Both servers run locally, so they can't be reached from Claude.ai on the web. Currently out of scope.
+- **Chat apps (Claude.ai and desktop chat):** one skill per ZIP upload, descriptions of 200 characters or fewer, and "skills can't explicitly reference other skills"; no project folder for the notes file or profile. Out of scope (D-031). Source: https://support.claude.com/en/articles/12512198-creating-custom-skills. A desktop app's coding mode loads project skills like any coding agent (https://code.claude.com/docs/en/desktop); whether it loads a project `.mcp.json` is checked in the install test (note 3).
 
 ### 7. Agent-neutral support policy
 
