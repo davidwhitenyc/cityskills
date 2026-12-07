@@ -1,8 +1,6 @@
 # cityskills
 
-<!-- HERO IMAGE (D-033): replace this comment with
-     ![cityskills: Find NYC data, know its limits, tell your story.](images/hero.png)
-     and delete images/.gitkeep in the same commit. -->
+![cityskills](images/cityskills-hero-image.png)
 
 By **David White** · [david.white@changemakerdata.nyc](mailto:david.white@changemakerdata.nyc) · [changemakerdata.nyc](https://changemakerdata.nyc)
 

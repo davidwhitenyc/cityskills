@@ -11,5 +11,8 @@ cityskills-notes.md
 .env
 .env.*
 
+# Source artwork for README images (Illustrator); only the exported PNG ships (D-033).
+images/*.ai
+
 # macOS folder metadata.
 .DS_Store

@@ -19,7 +19,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - `.mcp.json`: both servers, pinned and verified.
 - `skills/cityskills-core/`: the hub, complete (SKILL.md, README.md, LICENSE, VERSION `0.0.0`, four assets, `references/mcp-tools.md` and `handoff.md`).
 - `skills/cityskills-wonderings/`, `cityskills-missingness/`, `cityskills-data-biography/`, `cityskills-framing/`: SKILL.md and README.md each.
-- `images/`: `.gitkeep` until the hero image arrives (D-033).
+- `images/`: `cityskills-hero-image.png`, the README banner (D-033); its `.ai` source stays local (gitignored).
 - `.gitignore`, `LICENSE` (MIT).
 
 ## How to work with me
@@ -68,7 +68,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - **D-030** Hub rules for every skill: (a) outside NYC, say so and offer only general registry help; (b) never combine with an organization's own data without explicit confirmation each time; (c) aggregate by default, names only on request, never in "Search terms"; (d) ArcGIS results reported with their FeatureServer link, "available but not queryable here"; (e) confirm freshness or existence live through Socrata before relying on the registry's snapshot; (f) cite portal, dataset ID and as-of date.
 - **D-031** Supported: agents that load skills from a project folder and run local MCP servers (terminal or desktop). Chat apps, web or desktop, are out of scope.
 - **D-032** No pre-release: the first tag is v1.0.0. Before tagging, test with `npx skills add davidwhitenyc/cityskills@<full-commit-sha> --copy -a <agent>`. VERSION is `0.0.0` until the release commit.
-- **D-033** Hero image: one opaque PNG, `images/hero.png` (~1280 × 640, under ~500 KB, no transparency). Tagline and alt text: "Find NYC data, know its limits, tell your story."
+- **D-033** Hero image: one opaque PNG, `images/cityskills-hero-image.png` (1280 × 640, under ~500 KB, no transparency), showing the wordmark only; alt text "cityskills". Its Illustrator source is gitignored. Tagline (README bold line): "Find NYC data, know its limits, tell your story."
 - **D-034** v1 ships with the two servers only. When `how_to_query` names another BetaNYC server (NYC311, Council, NYS Senate, Comptroller, City Record, MTA), the hub says it's a separate install; missingness labels it "available through another tool, not queryable here". Adding them is post-v1 (DEVLOG "After v1").
 - **D-035** A fourth skill, `cityskills-data-biography`: main path wonderings → missingness → data-biography → framing; notes file adds `## Data biographies` between Data map and Framing notes (six sections). Nine biography questions written independently; unknowns are "Open question". README credits Heather Krause and We All Count (not affiliated or endorsed) and *Data Feminism*.
 ## Design rules
