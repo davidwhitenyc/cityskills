@@ -57,9 +57,10 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - **D-025** Scope: New York City's five boroughs, defined by subject not portal (NYC Open Data, data.ny.gov and other sources covering the city). Place-specific guidance and release testing are NYC only.
 - **D-026** Audience: people doing data work for civic change (data staff, analysts, organizers, advocates and trainers at community groups, advocacy organizations, nonprofits, unions and their vendors), with varied technical skill. The skills are nonpartisan: public data only, no side taken. Public-facing wording stays neutral.
 - **D-027** v1 skills besides the hub: `cityskills-wonderings` (frame project questions to locate data), `cityskills-missingness` (what data is available, has gaps, or is absent), `cityskills-framing` (avoid deficit framing in reporting; general asset-based guidance, not a proprietary framework; its README credits Trabian Shorters' Asset-Framing®, not affiliated, and *Data Feminism*). No querying skill: the agent queries, guided by the hub.
+- **D-028** Main path wonderings → missingness → framing; any skill can be used alone. Every skill reads and updates `cityskills-notes.md` at the project root (one per project, created automatically; sections Questions, Search terms, Data map, Framing notes, Log; format in `handoff.md`, starter in `assets/notes.example.md`). Only "Search terms" is sent to the servers.
 ## Design rules
 
-**Ownership.** Users own their own skill folders (anything without the `cityskills-` prefix) and `cityskills-profile.md` at their project root. I own every `cityskills-*` folder and the server entries in `.mcp.json`. Updates replace only my files. Users' skills declare their place in their own comes-after / goes-to sections, never by editing the hub.
+**Ownership.** Users own their own skill folders (anything without the `cityskills-` prefix) and `cityskills-profile.md` and `cityskills-notes.md` at their project root. I own every `cityskills-*` folder and the server entries in `.mcp.json`. Updates replace only my files. Users' skills declare their place in their own comes-after / goes-to sections, never by editing the hub.
 
 **Clone-and-copy requirements** (checked by hand before each release; full checklist in `STRUCTURE.md` note 3):
 
@@ -69,11 +70,11 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - Releases are tags; never install from `main`.
 - LICENSE and VERSION live in the hub.
 - `.mcp.json` works unchanged in another project.
-- `cityskills-profile.md` is gitignored.
+- `cityskills-profile.md` and `cityskills-notes.md` are gitignored.
 - The user templates are named `SKILL.template.md` and `README.template.md`, in the hub's `assets/`.
 - Every skill uses the `cityskills-` prefix.
 
-**Contract files** (users' skills depend on them): `skills/cityskills-core/SKILL.md`, `references/handoff.md`, `references/mcp-tools.md`, `assets/profile.example.md`.
+**Contract files** (users' skills depend on them): `skills/cityskills-core/SKILL.md`, `references/handoff.md`, `references/mcp-tools.md`, `assets/profile.example.md`, `assets/notes.example.md`.
 
 **How the skills connect:** every skill opens with "read the `cityskills-core` skill first" and ends with a comes-after / goes-to section.
 

@@ -14,9 +14,9 @@ Wherever this guide says `<tag>`, use the release tag shown in the [README](READ
 | Yours | Mine (replaced on every update) |
 |---|---|
 | Your own skill folders: anything not starting with `cityskills-` | Every `cityskills-*` folder, including `cityskills-core` |
-| `cityskills-profile.md` in your project root | The two server entries in your MCP settings |
+| `cityskills-profile.md` and `cityskills-notes.md` in your project root | The two server entries in your MCP settings |
 
-An update writes only to `cityskills-*` folders. It never touches your own folders or your profile.
+An update writes only to `cityskills-*` folders. It never touches your own folders, your profile or your working file.
 
 ## Adding your own skill
 
@@ -26,6 +26,8 @@ An update writes only to `cityskills-*` folders. It never touches your own folde
    - the opening line telling the agent to read `cityskills-core` first;
    - the pointer to `cityskills-core/references/mcp-tools.md`. Refer to that file rather than naming server tools yourself, so a server update I document doesn't break your skill;
    - the comes-after / goes-to section at the end. This is how your skill declares where it fits in the workflow. There's nothing to register anywhere else.
+
+   Your skill can also read the working file, `cityskills-notes.md`, and add a section of its own below the standard ones. `cityskills-core/references/handoff.md` describes the format. Send the servers only what's under "Search terms".
 4. **Fill in `README.md`** for the people who'll use or maintain the skill.
 5. **Try it** with a few requests, then commit.
 

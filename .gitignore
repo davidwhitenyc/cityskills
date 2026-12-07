@@ -1,6 +1,9 @@
 # The maintainer's test profile; only assets/profile.example.md ships (D-021).
 cityskills-profile.md
 
+# The maintainer's test working file; only assets/notes.example.md ships (D-028).
+cityskills-notes.md
+
 # Personal Claude Code settings for this project.
 .claude/settings.local.json
 

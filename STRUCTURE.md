@@ -26,8 +26,9 @@ The repo is a **starter kit**. Users copy the contents of `skills/` (at a releas
 ```
 cityskills/
 │
-├── .gitignore                   cityskills-profile.md (the maintainer's test profile; a user's profile lives in their
-│                                own project and is never shipped from here), .DS_Store, .claude/settings.local.json
+├── .gitignore                   cityskills-profile.md and cityskills-notes.md (the maintainer's test copies; a user's
+│                                profile and working file live in their own project and are never shipped from here),
+│                                .DS_Store, .claude/settings.local.json
 │                                (personal Claude Code settings), .env and .env.* (local secrets, e.g. a Socrata token
 │                                used while testing)
 ├── .claude/                     Local only: holds the maintainer's gitignored settings.local.json. Nothing in it is
@@ -111,7 +112,12 @@ cityskills/
 │   │   │                        in their own comes-after / goes-to sections), the rules for using the MCP servers,
 │   │   │                        reading the profile (cityskills-profile.md at the project root, if present; continue
 │   │   │                        with defaults if not and offer to create it; NEVER put its contents into a server
-│   │   │                        query), and adding a skill (scaffold it from assets/)
+│   │   │                        query), the working file (cityskills-notes.md at the project root, D-028: create it
+│   │   │                        from assets/notes.example.md if missing and tell the user it may hold confidential
+│   │   │                        details; every skill reads and updates it; send the servers ONLY what's under
+│   │   │                        "Search terms", and ask before adding to that list), the main path (wonderings →
+│   │   │                        missingness → framing, any skill usable alone), and adding a skill (scaffold it
+│   │   │                        from assets/)
 │   │   ├── README.md            For PEOPLE, not agents (see note 9): what the hub is and why every other skill needs it,
 │   │   │                        how to set up cityskills-profile.md at the project root, the ownership rule (which files
 │   │   │                        updates replace), a short update reminder (commit before updating; updating replaces
@@ -128,6 +134,14 @@ cityskills/
 │   │   │   │                        user's organization or project goals; no "my skills" section. Tells users it stays
 │   │   │   │                        on their machine but shapes what agents search for, and that a pointer to their
 │   │   │   │                        own CLAUDE.md or AGENTS.md is enough if they already describe this there
+│   │   │   ├── notes.example.md     Starter for the WORKING FILE (D-028). The first skill that needs it copies it to
+│   │   │   │                        cityskills-notes.md at the user's PROJECT ROOT, automatically, one per project;
+│   │   │   │                        updates never touch the copy. Fixed sections, in order: Questions (wonderings),
+│   │   │   │                        Search terms (the ONLY text sent to the servers), Data map (missingness),
+│   │   │   │                        Framing notes (framing), Log (dated one-liners from every skill). Users' own skills
+│   │   │   │                        add sections below these. Section names are a CONTRACT (note 4): renaming one is a
+│   │   │   │                        major release. Says at the top that the file may hold confidential project details
+│   │   │   │                        and that committing it is the user's choice
 │   │   │   ├── SKILL.template.md    Starter for users' own skills (D-020). Not named SKILL.md, so no tool mistakes it
 │   │   │   │                        for a skill. Fixed parts filled in: frontmatter, "read the cityskills-core skill
 │   │   │   │                        first", pointer to mcp-tools.md, comes-after / goes-to section. The hub points
@@ -138,7 +152,11 @@ cityskills/
 │   │       ├── mcp-tools.md     The ONLY file that names MCP tools. Starts with which server to use for what,
 │   │       │                    then every tool on both servers (parameters, return fields, quirks),
 │   │       │                    then common tool sequences
-│   │       ├── handoff.md       The format skills use to pass results to each other (users' skills included)
+│   │       ├── handoff.md       How skills pass work on (D-028), users' skills included: the format of
+│   │       │                    cityskills-notes.md (each section's purpose, who writes it, what an entry looks
+│   │       │                    like), the rule that only "Search terms" is sent to the servers, how users' skills
+│   │       │                    add their own sections, and the main path with its two backward links
+│   │       │                    (missingness → wonderings, missingness → framing)
 │   │       └── <shared-topic>.md
 │   │
 │   ├── cityskills-wonderings/   (D-027) Helps users frame questions about their project in a way that helps them
@@ -215,7 +233,7 @@ Copying the skills into the user's project solves all four. What's lost: Claude 
 | Owned by the user | Owned by me, the author (replaced on update) |
 |---|---|
 | Their own skill folders (anything without the `cityskills-` prefix) | Every `cityskills-*` folder, including the hub |
-| `cityskills-profile.md` at their project root (D-021; gitignored in my repo, so never shipped) | `.mcp.json` entries for the two servers |
+| `cityskills-profile.md` (D-021) and `cityskills-notes.md` (D-028, created by the skills) at their project root; both gitignored in my repo, so never shipped | `.mcp.json` entries for the two servers |
 
 - **An update replaces only my files.** Users' folders are never touched, because `cp` writes only to folders with my names and never deletes.
 - **Users' skills declare their own place** in their comes-after / goes-to sections. Nothing registers them in the hub or the profile (D-021).
@@ -233,7 +251,7 @@ The layout of the repo *is* the install, so check these rules by hand before eve
 5. The license travels with the skills (`skills/cityskills-core/LICENSE` and `license:` in each SKILL.md's frontmatter).
 6. The version travels with the skills (`skills/cityskills-core/VERSION`).
 7. `.mcp.json` works unchanged in another project.
-8. A filled-in `cityskills-profile.md` is never committed.
+8. A filled-in `cityskills-profile.md` or `cityskills-notes.md` is never committed.
 9. The user templates are named `SKILL.template.md` and `README.template.md`, in the hub's `assets/`.
 10. Every skill uses the `cityskills-` prefix.
 11. No symlinks anywhere in the repo, because they break when cloned on Windows.
@@ -251,6 +269,7 @@ Users' skills depend on some of my files, so changing them can break users' skil
 - `references/handoff.md`
 - `references/mcp-tools.md`
 - `assets/profile.example.md`: section names and fields
+- `assets/notes.example.md`: the working file's section names (D-028)
 
 Changes to these follow the versioning promise in ADAPTING.md and are listed under "Affects custom skills" in the CHANGELOG. The release steps live in the committed `CLAUDE.md` (D-013), so they're public without being a separate guide. Add a fuller maintainer guide only if a co-maintainer joins or organizations start maintaining forks.
 
@@ -258,7 +277,8 @@ Changes to these follow the versioning promise in ADAPTING.md and are listed und
 
 - The hub's SKILL.md holds the workflow map. It covers the set's own skills; users' skills declare their place in their own comes-after / goes-to sections (D-021).
 - Every skill opens by sending the agent to the hub and ends with comes-after / goes-to.
-- `handoff.md` defines the format results take between skills.
+- The main path is wonderings → missingness → framing, and any skill can be used alone (D-028).
+- Skills pass work on through `cityskills-notes.md` at the project root, whose format `handoff.md` defines. Only its "Search terms" section is sent to the servers.
 - MCP tool names appear only in `mcp-tools.md` (checked by hand before release; see note 3).
 
 **Resolved by the portability rule (note 7):** the hub is a normal skill that can be loaded on its own, and serves as the entry point. `disable-model-invocation` is Claude Code-only, so it isn't used. The hub's description stays broad and the other skills' descriptions stay narrow, so they don't compete for the same requests.

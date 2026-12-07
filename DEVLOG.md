@@ -11,8 +11,8 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 
 **Road to v1:**
 1. ~~Repo setup: git init, first commit, public GitHub repo.~~ Done 2026-12-06.
-2. **Author's decisions** (block steps 4–6): Claude.ai support (provisionally out). Decided: scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027).
-   - Still to decide, in order: how the skills connect; profile fields; server rules for the hub (including rules for combining public data with an organization's own data, for public data that names individuals, and for requests about places outside NYC); pre-release tag and VERSION; hero image (single, or light and dark).
+2. **Author's decisions** (block steps 4–6): Claude.ai support (provisionally out). Decided: scope, NYC only (D-025); audience (D-026); the first three skills, wonderings, missingness and framing (D-027); how they connect, with a shared `cityskills-notes.md` working file (D-028).
+   - Still to decide, in order: profile fields; server rules for the hub (including rules for combining public data with an organization's own data, for public data that names individuals, and for requests about places outside NYC); pre-release tag and VERSION; hero image (single, or light and dark).
 3. **Verification** (not blocked; can run now):
    - Full tool parameter schemas for both servers from source, including what `how_to_query` returns.
    - ~~`npx skills add`: whether `@<tag>` pinning works, and what `add` does when the folders already exist.~~ Done 2026-12-06 (D-024).
@@ -24,6 +24,17 @@ Conventions: ISO dates. Decisions are numbered permanently and never edited afte
 ## Decisions
 
 Decisions D-001 to D-008 were made in earlier planning sessions and recorded here retroactively on 2026-12-06. Decisions before D-018 write the set's name as the placeholder `<set>`; read it as `cityskills`.
+
+### D-028 · How the skills connect: a main path and a shared working file · 2026-12-06 · Accepted
+**Context:** with the three skills defined (D-027), they need a shape and a way to pass work on. The work spans sessions, and the agent needs a guide for what it may send to the servers.
+**Decision:**
+- **Shape:** wonderings → missingness → framing is the main path, but each skill also works alone and asks for what it's missing. Two backward links: missingness → wonderings (reframe when data is absent) and missingness → framing (when absence is the story).
+- **Working file:** every skill reads and updates one file per project, `cityskills-notes.md` at the project root, created automatically by the first skill that needs it. It has fixed sections: Questions, Search terms, Data map, Framing notes and Log. Users' own skills may add sections below these. `handoff.md` defines the format; a starter copy lives at `assets/notes.example.md` in the hub.
+- **Search terms:** the agent sends the servers only what's listed under "Search terms" and asks before adding to it. Everything else in the file stays local.
+- When a skill creates the file, it tells the user, and says the file may hold confidential project details, so committing it is their choice.
+
+**Rejected:** a strict pipeline (forces every user through every step); independent tools with no order (loses the arc); handoffs in the conversation only (lost between sessions); saving only when the user asks (the file is what guides the servers, so it should always exist); one file per investigation (a folder and a choice each time; can come later).
+**Consequences:** the user owns the file; updates never touch it. Its section names join the contract files (via `handoff.md` and `assets/notes.example.md`), so changing them is a major release. This repo's `.gitignore` ignores `cityskills-notes.md`, so a test file is never committed. The profile holds who the user is; the notes file holds what they're working on.
 
 ### D-027 · The first three skills · 2026-12-06 · Accepted
 **Context:** with scope (D-025) and audience (D-026) settled, the author defined the skills for v1.
@@ -187,3 +198,4 @@ Querying and analysing data is left to the agent's general ability, guided by th
 - Listed the remaining author decisions in dependency order: scope, audience, the skills, how they connect, profile fields, server rules, Claude.ai, pre-release, hero image. Decided scope: NYC only, defined by subject rather than portal (D-025).
 - Decided the audience: people doing data work for civic change, with varied technical skill; the skills are nonpartisan (D-026). Rewrote the README's audience lines in neutral terms.
 - Defined the first three skills: wonderings, missingness and framing (D-027). Checked trabianshorters.com: the term appears as "Asset-Framing®", so the third skill is named `framing` and its guidance is written from the general asset-based idea, with Shorters and *Data Feminism* credited as influences.
+- Decided how the skills connect (D-028): a main path that any skill can join, and a shared `cityskills-notes.md` working file, created automatically, whose "Search terms" section is the only thing sent to the servers. Updated STRUCTURE.md, CLAUDE.md, `.gitignore`, INSTALL.md and ADAPTING.md to match.
