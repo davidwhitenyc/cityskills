@@ -25,6 +25,6 @@ You end up with a few clear questions and a list of search terms you've approved
 
 The search terms it proposes describe the data, not your organization or plans, and none is sent anywhere until you approve it.
 
-## Credits and licence
+## Credits and license
 
-By David White, part of cityskills, under the MIT licence (see `../cityskills-core/LICENSE`).
+By David White, part of cityskills, under the MIT license (see `../cityskills-core/LICENSE`).

@@ -45,7 +45,7 @@ Help them choose a few wonderings to pursue (three to five is usually enough). F
 - **Measure:** what is counted or measured.
 - **Place and level:** the area, and the unit to break it down by: borough, community district, council district, census tract, or building or lot. NYC data is usually cut at these levels. If the profile has a "Focus area", offer it as the default.
 - **Period, and compared with what:** another place, time or group, if it helps.
-- **Likely publishers:** agencies that might hold the data, labelled as guesses for missingness to check.
+- **Likely publishers:** agencies that might hold the data, labeled as guesses for missingness to check.
 - **Search vocabulary:** the words datasets actually use for this, including official terms and common synonyms. Choose words that describe the data, never the user's own plans, organization or strategy; that way the search terms reveal nothing about who is asking or why.
 
 To match the data's own vocabulary, you may look up the registry's list of topics and the join keys described in `../cityskills-core/references/mcp-tools.md`. Don't search for datasets here: that's missingness's job.

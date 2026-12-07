@@ -10,7 +10,7 @@ Part of cityskills. Read the `cityskills-core` skill first (`../cityskills-core/
 
 ## Why this skill exists
 
-How findings are framed shapes how people see a community. Data about hardship, told carelessly, can define a neighbourhood by its problems, imply its residents are to blame, or treat one group as the standard others fall short of. This skill helps users tell what the data shows, fully and accurately, in a way that respects the people in it.
+How findings are framed shapes how people see a community. Data about hardship, told carelessly, can define a neighborhood by its problems, imply its residents are to blame, or treat one group as the standard others fall short of. This skill helps users tell what the data shows, fully and accurately, in a way that respects the people in it.
 
 ## What it works with
 
@@ -26,7 +26,7 @@ If there's no draft and no notes, ask what they want to report.
 2. **People, not problems.** Describe residents by who they are and what they do and want, not only by their hardships. Don't define a group by a single statistic.
 3. **Systems, not blame.** Where the data reflects policy, investment, access or how services are run, say so rather than implying individual failings. Don't claim causes the data can't show.
 4. **No default norm.** When comparing groups or places, say what is being compared, without treating one as the standard the others fall short of.
-5. **Specific, not labels.** Replace labels such as "at-risk", "underserved", "vulnerable" or "disadvantaged" with what is actually meant, for example "neighbourhoods with fewer clinics per 10,000 residents".
+5. **Specific, not labels.** Replace labels such as "at-risk", "underserved", "vulnerable" or "disadvantaged" with what is actually meant, for example "neighborhoods with fewer clinics per 10,000 residents".
 6. **What isn't counted.** When missingness found data isn't there, describe it as what isn't measured or published, never as something the community lacks.
 7. **Say what the data can't tell us.** Carry the open questions from the Data biographies and the gaps from the Data map into a short, plain note.
 

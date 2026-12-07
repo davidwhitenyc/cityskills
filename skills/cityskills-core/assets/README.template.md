@@ -16,6 +16,6 @@
 - The two cityskills MCP servers (ny-data-registry-mcp and socrata), set up as in cityskills' `.mcp.json`.
 <!-- Add anything else it needs, e.g. a script's runtime. -->
 
-## Credits and licence
+## Credits and license
 
-<!-- Who wrote it, anything it builds on, and its licence. -->
+<!-- Who wrote it, anything it builds on, and its license. -->

@@ -27,8 +27,8 @@ The results go in your project's notes file, with a citation for every dataset, 
 - The two cityskills MCP servers, set up as in cityskills' `.mcp.json`.
 - Questions and approved search terms in your notes file, usually from the wonderings skill. If you don't have them, it will ask.
 
-## Credits and licence
+## Credits and license
 
-By David White, part of cityskills, under the MIT licence (see `../cityskills-core/LICENSE`).
+By David White, part of cityskills, under the MIT license (see `../cityskills-core/LICENSE`).
 
 Influenced by *Data Feminism* by Catherine D'Ignazio and Lauren F. Klein, which writes about missing data and what goes uncounted.

@@ -6,7 +6,7 @@ By **David White** · [david.white@changemakerdata.nyc](mailto:david.white@chang
 
 **Find NYC data, know its limits, tell your story.**
 
-Every row in a city dataset is a person. A tenant who called about the heat. A family on a waitlist. Neighbours who have waited years for a street tree. cityskills helps you find those people in New York City's public data, see what the data can and can't tell you, and tell their story honestly.
+Every row in a city dataset is a person. A tenant who called about the heat. A family on a waitlist. Neighbors who have waited years for a street tree. cityskills helps you find those people in New York City's public data, see what the data can and can't tell you, and tell their story honestly.
 
 It's made for organizers, advocates and data teams working for civic change, from community groups to unions and nonprofits. You don't need to think of yourself as a "data person" (yet). If you know your community and want to find the evidence behind what you see, you have what you need to start.
 
@@ -73,7 +73,7 @@ Only the search terms listed in your notes file are sent to public data portals,
 cityskills stands on other people's work, and I'm grateful for it.
 
 - **BetaNYC** built [ny-data-registry-mcp](https://github.com/BetaNYC/ny-data-registry-mcp) and the registry of New York's data portals behind it. It's what lets an agent find NYC data at all. Registry data is licensed CC BY-SA 4.0.
-- **npstorey** built [socrata-mcp-server](https://github.com/npstorey/socrata-mcp-server), which lets an agent read the data itself (MIT licence).
+- **npstorey** built [socrata-mcp-server](https://github.com/npstorey/socrata-mcp-server), which lets an agent read the data itself (MIT license).
 - **Yan Holtz**'s [dataviz-skills](https://github.com/holtzy/dataviz-skills) inspired the project's structure.
 - **Influences:** *Data Feminism* by Catherine D'Ignazio and Lauren F. Klein; *Democracy's Data* by Dan Bouk; *DataStory* by Nancy Duarte; and the data biography, from Heather Krause and We All Count.
 

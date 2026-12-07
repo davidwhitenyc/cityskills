@@ -33,7 +33,7 @@ Answer each, in plain words, with its source. When the answer isn't available, w
 
 ## Where to find answers
 
-- **The registry:** the dataset's publisher, licence, distributions, column descriptions and per-field provenance, and its own record of where its data comes from and whether it is official.
+- **The registry:** the dataset's publisher, license, distributions, column descriptions and per-field provenance, and its own record of where its data comes from and whether it is official.
 - **The Socrata server:** the dataset's description, last update, row count and column descriptions.
 - **The dataset's own documentation:** data dictionaries, methodology notes and attachments linked from its portal page, if the user can share them or the agent can read them.
 - **The user:** people who work with the data often know its history. Ask.

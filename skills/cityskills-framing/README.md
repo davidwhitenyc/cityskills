@@ -30,8 +30,8 @@ If your profile lists your audiences, it suits the wording to them; if not, it a
 - The `cityskills-core` skill, in the same skills folder.
 - A draft, or findings in your notes file (usually from missingness and data-biography).
 
-## Credits and licence
+## Credits and license
 
-By David White, part of cityskills, under the MIT licence (see `../cityskills-core/LICENSE`).
+By David White, part of cityskills, under the MIT license (see `../cityskills-core/LICENSE`).
 
 Its guidance draws on widely shared strengths-based practice and on *Data Feminism* by Catherine D'Ignazio and Lauren F. Klein. It was also inspired by Trabian Shorters' Asset-Framing®. Asset-Framing® is a registered trademark; this skill is not affiliated with or endorsed by Trabian Shorters or BMe Community, and its guidance is written independently.

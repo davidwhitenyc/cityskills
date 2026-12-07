@@ -10,7 +10,7 @@ Checked against ny-data-registry-mcp 0.4.0 and socrata-mcp-server 0.9.2.
 |---|---|
 | Find which portals or agencies publish data about a place or topic | Registry: `find_sources`, `list_sources_for_place` |
 | Find datasets by topic, keyword, place, format or date | Registry: `search_datasets` |
-| See a dataset's columns, formats, licence or publisher | Registry: `get_dataset_columns` |
+| See a dataset's columns, formats, license or publisher | Registry: `get_dataset_columns` |
 | Find datasets that share a join key (BBL, district, tract…) | Registry: `find_joinable` |
 | Learn how to get data from a source, and which server handles it | Registry: `how_to_query` |
 | Check that a dataset still exists and how fresh it is | Socrata: `get_data` with `type: "metadata"` or `"metrics"` |
@@ -60,7 +60,7 @@ Searches dataset titles, descriptions, tags and column names across the harveste
 - `dataset` (required): the registry's `dataset_id`, a Socrata 4x4, an ArcGIS item ID or the dataset URL.
 - `standard`: `croissant` or `dcat-us` returns the description in that standard instead.
 - `limit` (default 100, max 500), `offset`.
-- Returns column names, types and descriptions, every distribution (format and URL), licence, publisher, extent and per-field provenance. **A licence is never inferred**: where the portal gives none, it may link a terms page, labelled "terms page, not a license". Report it that way.
+- Returns column names, types and descriptions, every distribution (format and URL), license, publisher, extent and per-field provenance. **A license is never inferred**: where the portal gives none, it may link a terms page, labeled "terms page, not a license". Report it that way.
 
 ### `find_joinable`
 - `dataset` (required), `column` (one key, e.g. `BBL`), `limit_per_key` (default 10, max 50).

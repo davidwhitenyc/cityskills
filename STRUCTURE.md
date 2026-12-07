@@ -35,7 +35,7 @@ cityskills/
 │                                committed or shipped
 ├── CLAUDE.md                    COMMITTED and public (D-013): the maintainer's instructions for Claude sessions in this
 │                                repo. Current rules only: how to work, decisions as rules citing their D-numbers,
-│                                design rules, release process, server behaviour to document. Under 200 lines (Claude Code memory docs).
+│                                design rules, release process, server behavior to document. Under 200 lines (Claude Code memory docs).
 │                                Names DEVLOG.md in backticks, not as an @ import, so the growing log isn't loaded
 │                                into every session; tells Claude to read DEVLOG's "Now" at the start of a session and
 │                                to draft entries when a decision is made. Nothing personal: personal preferences stay
@@ -164,7 +164,7 @@ cityskills/
 │   │   │                            named README.md, so GitHub doesn't show it as this folder's README
 │   │   └── references/
 │   │       ├── mcp-tools.md     The ONLY file that names MCP tools. Starts with which server to use for what,
-│   │       │                    then every tool on both servers (parameters, return fields, behaviour to know),
+│   │       │                    then every tool on both servers (parameters, return fields, behavior to know),
 │   │       │                    then common tool sequences
 │   │       ├── handoff.md       How skills pass work on (D-028), users' skills included: the format of
 │   │       │                    cityskills-notes.md (each section's purpose, who writes it, what an entry looks
@@ -190,7 +190,7 @@ cityskills/
 │   │   │
 │   │   ├── README.md            REQUIRED in this set (not part of the spec). For PEOPLE, never instructions: what the
 │   │   │                        skill does and doesn't do, what it needs (servers, scripts' runtime), credits and the
-│   │   │                        licence of any third-party content. Agents don't load it. GitHub shows it when someone
+│   │   │                        license of any third-party content. Agents don't load it. GitHub shows it when someone
 │   │   │                        opens the folder, and the root README's skill list links here
 │   │   │
 │   │   ├── scripts/             2. OPTIONAL (spec: "executable code that agents can run"). Self-contained, or with
@@ -348,7 +348,7 @@ The author supports **one install sequence that works for any agent** and docume
 
   The steps are in INSTALL.md ("Using your own Socrata app token"). README.md links there.
 - **Updating:** ADAPTING.md's update steps tell users to edit their MCP settings by hand rather than copying `.mcp.json` over them, so their token entry survives.
-- **Server behaviour** that goes in `mcp-tools.md`:
+- **Server behavior** that goes in `mcp-tools.md`:
   - `get_data` with `type: "metrics"` fetches the row count with a direct, anonymous request, so that count always uses the anonymous rate limit.
   - The server sends the token exactly as given, so it must have no surrounding spaces.
 

@@ -53,7 +53,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 - **D-014** DEVLOG.md records focus, decisions and a dated log.
 - **D-015** No default Socrata portal; every Socrata call passes `domain`. The server is named `socrata`.
 - **D-016** This repo grew out of the planning folder; STRUCTURE.md is committed.
-- **D-017** MIT licence, copyright David White. `license: MIT` in every SKILL.md; the hub carries a copy of LICENSE. Quoted BetaNYC registry content stays CC BY-SA 4.0 with its own `LICENSE.txt` in that folder.
+- **D-017** MIT license, copyright David White. `license: MIT` in every SKILL.md; the hub carries a copy of LICENSE. Quoted BetaNYC registry content stays CC BY-SA 4.0 with its own `LICENSE.txt` in that folder.
 - **D-018** The set is named cityskills: the repo name and the prefix on every skill folder (`cityskills-core`, `cityskills-<name>`). Fixed after v1.
 - **D-019** README images live in a root `images/` folder, referenced with relative links. In v1, only the root README has images.
 - **D-020** The templates for users' skills (`SKILL.template.md`, `README.template.md`) live in the hub's `assets/`, so they travel with every install. No root `templates/` folder.
@@ -135,7 +135,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 5. Major release if tools were renamed or removed or users must change their setup; otherwise minor.
 6. Always add an "Action required" line telling users to update their MCP settings.
 
-## Server behaviour to document (for `mcp-tools.md`)
+## Server behavior to document (for `mcp-tools.md`)
 
 - `get_data` with `type: "metrics"` fetches its row count anonymously, without the token.
 - The token is sent exactly as given, so it must have no surrounding spaces.
@@ -151,7 +151,7 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 
 - Public open data only. Ask before combining it with any non-public source.
 - Search queries sent to the servers leave the user's machine. The skills tell the agent to keep private details out of search terms.
-- The maintainers of both servers, BetaNYC and other data publishers may read this repo. Describe their tools and data factually and respectfully, as behaviour to know, never as faults or gaps in their work. Absence in public data is a property of the data, not a failing of whoever publishes it.
+- The maintainers of both servers, BetaNYC and other data publishers may read this repo. Describe their tools and data factually and respectfully, as behavior to know, never as faults or gaps in their work. Absence in public data is a property of the data, not a failing of whoever publishes it.
 - This repo is public: no tokens, personal paths, personal details or client information in any file, including this one and DEVLOG.md. The one exception is the author credit at the top of README.md (name, work email, website).
 
 ## Reference

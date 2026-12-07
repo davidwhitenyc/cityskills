@@ -22,8 +22,8 @@ The biographies go in your project's notes file, ready for the framing skill.
 - The two cityskills MCP servers, set up as in cityskills' `.mcp.json`.
 - Datasets chosen for your questions, usually from the missingness skill.
 
-## Credits and licence
+## Credits and license
 
-By David White, part of cityskills, under the MIT licence (see `../cityskills-core/LICENSE`).
+By David White, part of cityskills, under the MIT license (see `../cityskills-core/LICENSE`).
 
 The idea of a data biography comes from Heather Krause and We All Count. This skill's questions are written independently, and the skill is not affiliated with or endorsed by We All Count. Also influenced by *Data Feminism* by Catherine D'Ignazio and Lauren F. Klein.

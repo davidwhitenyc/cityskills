@@ -11,7 +11,7 @@ You don't use it directly. Your agent reads it whenever it uses one of the other
 - `references/handoff.md`: the format of your project's notes file.
 - `assets/`: templates for your profile, your notes file and your own skills.
 - `VERSION`: which cityskills release you have.
-- `LICENSE`: the MIT licence for cityskills.
+- `LICENSE`: the MIT license for cityskills.
 
 ## Two files in your project root
 
@@ -31,4 +31,4 @@ To add your own skills, change these, or update to a new version, see [ADAPTING.
 
 ## Credits
 
-cityskills is by David White, under the MIT licence (see `LICENSE`). It's built on [BetaNYC's ny-data-registry-mcp](https://github.com/BetaNYC/ny-data-registry-mcp) (registry data licensed CC BY-SA 4.0) and npstorey's [socrata-mcp-server](https://github.com/npstorey/socrata-mcp-server) (MIT).
+cityskills is by David White, under the MIT license (see `LICENSE`). It's built on [BetaNYC's ny-data-registry-mcp](https://github.com/BetaNYC/ny-data-registry-mcp) (registry data licensed CC BY-SA 4.0) and npstorey's [socrata-mcp-server](https://github.com/npstorey/socrata-mcp-server) (MIT).

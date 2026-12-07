@@ -22,11 +22,11 @@ you're happy for everyone with access to your project to read it.
 
 ## Focus area
 
-<!-- A place you always focus on, if any: a borough, community district, council district or neighbourhood. Leave blank if it changes from project to project; the notes file holds each project's place. -->
+<!-- A place you always focus on, if any: a borough, community district, council district or neighborhood. Leave blank if it changes from project to project; the notes file holds each project's place. -->
 
 ## Audiences
 
-<!-- Who you share your findings with: e.g. members, neighbours, the public, officials, funders, partners. -->
+<!-- Who you share your findings with: e.g. members, neighbors, the public, officials, funders, partners. -->
 
 ## How much detail
 
