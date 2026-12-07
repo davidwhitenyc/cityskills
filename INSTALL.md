@@ -1,9 +1,7 @@
 # Installing cityskills
 
 <!-- DRAFT, not yet ready for users. This is the full guide; README.md carries only the essentials and links here.
-     <tag> stays as written: README.md is the only file with the real release tag (D-011).
-     TODO: verify the Socrata token steps against Socrata's current docs.
-     ADAPTING.md doesn't exist yet; the links to it resolve once it does. -->
+     <tag> stays as written: README.md is the only file with the real release tag (D-011). -->
 
 The cityskills skills work as a set, on top of two MCP servers:
 
@@ -60,9 +58,9 @@ My `.mcp.json` has no token in it and works as-is, anonymously.
 
 ### Using your own Socrata app token (optional)
 
-Without a token, Socrata portals apply a stricter anonymous rate limit. With one, you get a higher limit. Nothing else changes.
+Without a token, your requests share a pool of limits with everyone else on your IP address, so they can be slowed down when the portal is busy. With one, Socrata gives much higher limits ([Socrata: App Tokens](https://dev.socrata.com/docs/app-tokens.html)). Nothing else changes.
 
-1. **Get a token.** Sign in to a Socrata portal (e.g. data.cityofnewyork.us) and create a free app token in your account's developer settings.
+1. **Get a token.** Register for an app token in your Socrata profile. Socrata's article [Generating an App Token](https://support.socrata.com/hc/en-us/articles/210138558-Generating-an-App-Token) has the steps.
 2. **Store it in an environment variable** named `SOCRATA_APP_TOKEN`, e.g. in your shell profile.
 3. **Add an `env` block with `SOCRATA_APP_TOKEN` to the `socrata` server** in your MCP settings (my entry has no `env` block). Point it at the environment variable, using your agent's syntax for that (see its docs).
 4. **Never write the token itself into a file you commit**, such as a project `.mcp.json`. If your agent can't refer to environment variables in project settings, add the Socrata server to your **user-level** MCP settings instead, which aren't committed.
