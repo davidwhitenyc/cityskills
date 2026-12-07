@@ -1,6 +1,6 @@
 # CLAUDE.md: cityskills
 
-A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP servers, published as a starter kit. Users **keep the two servers** and **write or adapt their own skills** on top of them. One maintainer. Pre-v1: most planned files don't exist yet.
+A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP servers, published as a starter kit. Users **keep the two servers** and **write or adapt their own skills** on top of them. One maintainer. Pre-v1: all planned files exist; the release is next.
 
 ## Start of every session
 
