@@ -100,7 +100,14 @@ cityskills/
 │                                from this repo (a clone or the GitHub URL). Never copied into users' projects. Says
 │                                "read skills/cityskills-core/SKILL.md first", then a table: skill / when to use /
 │                                link to its SKILL.md. One row per skill (note 3, item 12)
-├── CHANGELOG.md                 One version for the set; includes a section on changes that affect users' own skills
+├── CHANGELOG.md                 One version for the set; includes a section on changes that affect users' own skills.
+│                                For users: what changed in each release and what they must do. Entry format in
+│                                CLAUDE.md's release process; "Affects custom skills" and "Action required" whenever they
+│                                apply. The heading format `## [X.Y.Z] - YYYY-MM-DD` is load-bearing: release step 6
+│                                extracts the entry with awk into the annotated tag message, and `gh release create
+│                                --notes-from-tag` turns that into the GitHub release notes. One text, three places. The
+│                                top entry must match VERSION and the tag in README.md (note 3). Says WHAT changed;
+│                                DEVLOG.md says why
 ├── LICENSE                      MIT, Copyright (c) 2026 David White (D-017). A copy also goes in the hub, because the root
 │                                file isn't copied. Files quoting BetaNYC registry content stay CC BY-SA 4.0 and get their
 │                                own LICENSE.txt with the credit, in that skill's folder
@@ -240,7 +247,7 @@ cityskills/
 │       └── README.md
 ```
 
-**Not in this version:** evals and CI (no `evals/`, no `.github/workflows/`). The rules they would have enforced are checked by hand before each release (note 3), and the GitHub release is made by hand from the CHANGELOG entry.
+**Not in this version:** evals and CI (no `evals/`, no `.github/workflows/`). The rules they would have enforced are checked by hand before each release (note 3), and the GitHub release is made from the annotated tag, whose message is the CHANGELOG entry (CLAUDE.md release steps 6–7).
 
 ## Notes
 
@@ -285,6 +292,7 @@ The layout of the repo *is* the install, so check these rules by hand before eve
 12. Every skill folder has a `SKILL.md` and a `README.md`, and is listed in the root README, AGENTS.md and the hub's workflow map. When a skill's description changes, its AGENTS.md "When to use" text is updated to match.
 13. `.mcp.json` pins exact server versions and has no `SOCRATA_APP_TOKEN` entry.
 14. No `.gitkeep` files left in `skills/` (placeholders from development; everything in `skills/` is copied to users).
+15. The version matches everywhere it appears: `skills/cityskills-core/VERSION`, the top CHANGELOG heading and the tag in README.md.
 
 A quick manual install test before tagging: copy `skills/*` into an empty project's skills folder, open a few skills, and confirm their links resolve. Then, in another empty project, run the real install against the commit about to be tagged: `npx skills add davidwhitenyc/cityskills@<full-commit-sha> --copy -a <agent>` (the CLI pins to a full SHA, D-032). Also open that project in a desktop app's coding mode and check that it loads the project `.mcp.json` servers (unverified in the docs, D-031).
 

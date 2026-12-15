@@ -240,6 +240,10 @@ Querying and analysing data is left to the agent's general ability, guided by th
 
 ## Log
 
+### 2026-12-14
+- STRUCTURE.md didn't describe CHANGELOG.md's part in the release: its `## [X.Y.Z] - YYYY-MM-DD` heading is extracted by `awk` into the annotated tag message, which becomes the GitHub release notes (CLAUDE.md release steps 6–7). Its "Not in this version" paragraph still described the manual release used before `a5f090f`, and note 3 had no check that VERSION, the top CHANGELOG heading and the README tag match.
+- `v1.0.0` is a lightweight tag and `v1.0.1` is annotated (`git cat-file -t`), because the tag-message step was added after v1.0.0. Left as is: released tags are never moved.
+
 ### 2026-12-07
 - Fixed ADAPTING.md's "What version numbers mean": its list of files custom skills depend on left out `assets/notes.example.md`, which CLAUDE.md and the 1.0.0 CHANGELOG include. Patch-level wording fix, on `main` until the next release.
 - Reworded the Log convention to match how entries are written: days newest first, entries within a day in the order they happened. The 2026-12-06 entries run in order, and some refer to the one before ("Reversed that release commit…").
