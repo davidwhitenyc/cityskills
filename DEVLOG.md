@@ -243,6 +243,7 @@ Querying and analysing data is left to the agent's general ability, guided by th
 ### 2026-12-14
 - STRUCTURE.md didn't describe CHANGELOG.md's part in the release: its `## [X.Y.Z] - YYYY-MM-DD` heading is extracted by `awk` into the annotated tag message, which becomes the GitHub release notes (CLAUDE.md release steps 6–7). Its "Not in this version" paragraph still described the manual release used before `a5f090f`, and note 3 had no check that VERSION, the top CHANGELOG heading and the README tag match.
 - `v1.0.0` is a lightweight tag and `v1.0.1` is annotated (`git cat-file -t`), because the tag-message step was added after v1.0.0. Left as is: released tags are never moved.
+- Several maintainer-file descriptions still described the pre-v1 state after v1.0.0 shipped: CLAUDE.md's "Repo files right now" (README "pre-v1", INSTALL and ADAPTING "drafts", CHANGELOG "no entries until 1.0.0", VERSION `0.0.0` though it is `1.0.1`), and STRUCTURE.md's status line and its README, INSTALL.md and VERSION tree comments.
 
 ### 2026-12-07
 - Fixed ADAPTING.md's "What version numbers mean": its list of files custom skills depend on left out `assets/notes.example.md`, which CLAUDE.md and the 1.0.0 CHANGELOG include. Patch-level wording fix, on `main` until the next release.

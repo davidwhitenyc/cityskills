@@ -1,6 +1,6 @@
 # cityskills: repo structure
 
-**Status:** planned structure, revised 2026-12-06. The root files exist (several as drafts), and so do the hub and all four skills. This document is the plan they're built from and the reference for changing them. The set is named **cityskills** (D-018): the repo name and the prefix on every skill folder. It covers New York City (D-025), for people doing data work for civic change (D-026). There are four skills besides the hub: wonderings, missingness, data-biography and framing (D-027, D-035). The reasoning behind each decision is in DEVLOG.md (cited as D-numbers).
+**Status:** the released structure (v1.0.0 and later), revised 2026-12-14. The root files, the hub and all four skills exist. This document is the plan they were built from and the reference for changing them. The set is named **cityskills** (D-018): the repo name and the prefix on every skill folder. It covers New York City (D-025), for people doing data work for civic change (D-026). There are four skills besides the hub: wonderings, missingness, data-biography and framing (D-027, D-035). The reasoning behind each decision is in DEVLOG.md (cited as D-numbers).
 
 **The author's decisions:**
 
@@ -77,9 +77,9 @@ cityskills/
 │                                Democracy's Data, DataStory).
 │                                THE ONLY FILE THAT HOLDS THE REAL RELEASE TAG: every other doc writes <tag> and says
 │                                "use the tag shown in the README", so a release updates the tag in one place.
-│                                Images come from images/ with relative links (D-019). Until v1 ships, it says the set
-│                                is pre-release and not ready to install, and has no install command
-├── INSTALL.md                   The full install guide (exists as a draft; its header comment lists what's left to do).
+│                                Images come from images/ with relative links (D-019). Before v1 shipped, it said the set
+│                                was pre-release and not ready to install, and had no install command
+├── INSTALL.md                   The full install guide (its header comment says <tag> stays as written, D-011).
 │                                Sections: before you start (review before installing; where agents keep skills, the one
 │                                allowed hint); copy the skills (npx `add …@<tag> --copy -a <agent>` only, D-024,
 │                                and git, both with <tag>); add the MCP servers (merging into an existing .mcp.json; other agents use
@@ -143,8 +143,8 @@ cityskills/
 │   │   │                        second place holding the real tag, against D-011). GitHub shows it when someone opens
 │   │   │                        the folder
 │   │   ├── LICENSE              Travels with the copied skills
-│   │   ├── VERSION              The one place the set's version lives (e.g. 1.2.0). Holds 0.0.0 (unreleased) until
-│   │   │                        the v1.0.0 release commit (D-032)
+│   │   ├── VERSION              The one place the set's version lives (e.g. 1.2.0). Held 0.0.0 (unreleased) until
+│   │   │                        the v1.0.0 release commit (D-032); bumped only in release commits
 │   │   ├── assets/
 │   │   │   ├── profile.example.md   THE profile template (D-021). Users copy it to cityskills-profile.md at their
 │   │   │   │                        PROJECT ROOT, not in the skills folder, where no update can touch it. Six headed

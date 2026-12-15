@@ -17,12 +17,12 @@ A set of agent skills (Agent Skills / `SKILL.md` format) built on two MCP server
 
 - `CLAUDE.md` (this file): current rules only. Keep it under 200 lines; reasoning goes in the devlog.
 - `DEVLOG.md`: Now / Decisions (D-001…) / Log.
-- `STRUCTURE.md`: the planned tree and notes. Update it when a decision changes the structure.
-- `README.md`: pre-v1 landing page (no setup steps until v1 is tagged; the only file that will hold the real tag).
-- `INSTALL.md`, `ADAPTING.md`: draft user guides; each header comment lists what's left.
-- `AGENTS.md`: fallback index (D-023). `CHANGELOG.md`: no entries until 1.0.0.
+- `STRUCTURE.md`: the tree and design notes. Update it when a decision changes the structure.
+- `README.md`: landing page with the setup steps; the only file that holds the real release tag.
+- `INSTALL.md`, `ADAPTING.md`: user guides; each header comment says `<tag>` stays as written.
+- `AGENTS.md`: fallback index (D-023). `CHANGELOG.md`: one entry per release, newest first.
 - `.mcp.json`: both servers, pinned and verified.
-- `skills/cityskills-core/`: the hub, complete (SKILL.md, README.md, LICENSE, VERSION `0.0.0`, four assets, `references/mcp-tools.md` and `handoff.md`).
+- `skills/cityskills-core/`: the hub, complete (SKILL.md, README.md, LICENSE, VERSION (the released version), four assets, `references/mcp-tools.md` and `handoff.md`).
 - `skills/cityskills-wonderings/`, `cityskills-missingness/`, `cityskills-data-biography/`, `cityskills-framing/`: SKILL.md and README.md each.
 - `images/`: `cityskills-hero-image.png`, the README banner (D-033); its `.ai` source stays local (gitignored).
 - `.gitignore`, `LICENSE` (MIT).
